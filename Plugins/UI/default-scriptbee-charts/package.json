@@ -33,7 +33,7 @@
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
     "@eslint/js": "^10.0.1",
-    "@softarc/native-federation-orchestrator": "^4.9.0",
+    "@softarc/native-federation-orchestrator": "^4.10.2",
     "@vitest/browser-playwright": "^5.0.5",
     "angular-eslint": "^22.6.0",
     "es-module-shims": "^2.8.4",
