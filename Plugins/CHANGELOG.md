@@ -9,14 +9,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- update `@angular/common` to 22.2.6
-- update `@angular/compiler` to 22.2.6
-- update `@angular/core` to 22.2.6
-- update `@angular/forms` to 22.2.6
-- update `@angular/platform-browser` to 22.2.6
-- update `@angular/router` to 22.2.6
+- update `@angular/common` to 22.3.0
+- update `@angular/compiler` to 22.3.0
+- update `@angular/core` to 22.3.0
+- update `@angular/forms` to 22.3.0
+- update `@angular/platform-browser` to 22.3.0
+- update `@angular/router` to 22.3.0
 - update `CsvHelper` to 34.1.0
-- update `Jint` to 4.18.1
+- update `Jint` to 4.18.2
 - update `Microsoft.CodeAnalysis` to 5.12.0
 
 ## [2.4.0]

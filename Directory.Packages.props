@@ -4,8 +4,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Docker.DotNet" Version="3.125.15" />
-    <PackageVersion Include="DotNetDiag.HealthChecks.MongoDb" Version="10.0.16" />
-    <PackageVersion Include="DotNetDiag.HealthChecks.UI.Client" Version="10.0.16" />
+    <PackageVersion Include="DotNetDiag.HealthChecks.MongoDb" Version="11.0.1" />
+    <PackageVersion Include="DotNetDiag.HealthChecks.UI.Client" Version="11.0.1" />
     <PackageVersion Include="DxWorks.Hub.Sdk" Version="2.0.0" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
@@ -32,18 +32,18 @@
     <PackageVersion Include="Refit.HttpClientFactory" Version="16.4.0" />
     <PackageVersion Include="Refitter.SourceGenerator" Version="2.3.1" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.0" />
-    <PackageVersion Include="Serilog.Expressions" Version="5.0.0" />
+    <PackageVersion Include="Serilog.Expressions" Version="5.1.0" />
     <PackageVersion Include="Serilog.Settings.Configuration" Version="11.0.0" />
     <PackageVersion Include="Slugify.Core" Version="5.2.0" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
     <PackageVersion Include="Westwind.Utilities" Version="5.3.8" />
-    <PackageVersion Include="WireMock.Net" Version="2.32.0" />
+    <PackageVersion Include="WireMock.Net" Version="2.35.0" />
     <PackageVersion Include="YamlDotNet" Version="18.1.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis" Version="5.12.0" />
     <PackageVersion Include="CsvHelper" Version="34.1.0" />
-    <PackageVersion Include="Jint" Version="4.18.1" />
+    <PackageVersion Include="Jint" Version="4.18.2" />
     <PackageVersion Include="IronPython" Version="3.4.2" />
-    <PackageVersion Include="KubernetesClient" Version="21.0.8" />
+    <PackageVersion Include="KubernetesClient" Version="21.0.41" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
