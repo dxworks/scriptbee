@@ -5,10 +5,10 @@ import * as fs from 'fs/promises';
 import * as os from 'os';
 import axiosMockAdapter from 'axios-mock-adapter';
 import axiosInstance from '../../../api/axiosInstance';
-import { scriptSyncService } from '../../../services/scriptSyncService';
-import { connectionService } from '../../../services/connectionService';
+import {scriptSyncService} from '../../../services/scriptSyncService';
+import {connectionService} from '../../../services/connectionService';
 import * as workspaceUtils from '../../../utils/workspaceUtils';
-import { storage } from '../../../utils/storage';
+import {storage} from '../../../utils/storage';
 
 suite('ScriptSyncService Test Suite', () => {
   let mock: axiosMockAdapter;
@@ -16,8 +16,8 @@ suite('ScriptSyncService Test Suite', () => {
   let getProjectSrcPathStub: sinon.SinonStub;
   let getConnectionsStub: sinon.SinonStub;
   let getScriptMetaStub: sinon.SinonStub;
-  let saveScriptMetaStub: sinon.SinonStub;
-  let deleteScriptMetaStub: sinon.SinonStub;
+  let _saveScriptMetaStub: sinon.SinonStub;
+  let _deleteScriptMetaStub: sinon.SinonStub;
 
   const baseUrl = 'http://test-url';
   const projectId = 'test-project';
@@ -34,8 +34,8 @@ suite('ScriptSyncService Test Suite', () => {
     getProjectSrcPathStub.returns(tmpDir);
 
     getScriptMetaStub = sinon.stub(storage, 'getScriptMeta');
-    saveScriptMetaStub = sinon.stub(storage, 'saveScriptMeta');
-    deleteScriptMetaStub = sinon.stub(storage, 'deleteScriptMeta');
+    _saveScriptMetaStub = sinon.stub(storage, 'saveScriptMeta');
+    _deleteScriptMetaStub = sinon.stub(storage, 'deleteScriptMeta');
   });
 
   teardown(async () => {

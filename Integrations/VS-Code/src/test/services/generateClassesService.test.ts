@@ -6,7 +6,7 @@ import * as os from 'os';
 import * as vscode from 'vscode';
 import axiosInstance from '../../api/axiosInstance';
 import MockAdapter from 'axios-mock-adapter';
-import { generateClassesService } from '../../services/generateClassesService';
+import {generateClassesService} from '../../services/generateClassesService';
 import * as workspaceUtils from '../../utils/workspaceUtils';
 
 suite('GenerateClassesService Tests', function () {
@@ -40,7 +40,9 @@ suite('GenerateClassesService Tests', function () {
       if (testRoot) {
         await fs.rm(testRoot, { recursive: true, force: true });
       }
-    } catch (e) {}
+    } catch (err) {
+      console.error('Failed to clean up test directory', err);
+    }
   });
 
   function createBinaryFile(filePath: string, content: string): Buffer {

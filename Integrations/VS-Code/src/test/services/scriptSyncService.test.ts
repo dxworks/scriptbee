@@ -4,11 +4,11 @@ import * as sinon from 'sinon';
 import * as fs from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
-import { scriptSyncService } from '../../services/scriptSyncService';
+import {scriptSyncService} from '../../services/scriptSyncService';
 import * as projectFiles from '../../api/projectFiles';
-import { storage } from '../../utils/storage';
-import { connectionService } from '../../services/connectionService';
-import { liveUpdatesService } from '../../services/liveUpdatesService';
+import {storage} from '../../utils/storage';
+import {connectionService} from '../../services/connectionService';
+import {liveUpdatesService} from '../../services/liveUpdatesService';
 
 suite('ScriptSyncService Tests', function () {
   this.timeout(10000);
@@ -44,7 +44,9 @@ suite('ScriptSyncService Tests', function () {
       if (testRoot) {
         await fs.rm(testRoot, { recursive: true, force: true });
       }
-    } catch (e) {}
+    } catch (err) {
+      console.error('Failed to clean up test directory', err);
+    }
   });
 
   async function createLocalFile(relativePath: string, content: string = 'test') {

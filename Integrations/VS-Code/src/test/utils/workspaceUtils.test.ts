@@ -1,15 +1,15 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
-import { hideMetaFiles } from '../../utils/workspaceUtils';
+import {hideMetaFiles} from '../../utils/workspaceUtils';
 
 suite('Workspace Utils Tests', () => {
-  let getConfigurationStub: sinon.SinonStub;
+  let _getConfigurationStub: sinon.SinonStub;
   let updateStub: sinon.SinonStub;
 
   setup(() => {
     updateStub = sinon.stub();
-    getConfigurationStub = sinon.stub(vscode.workspace, 'getConfiguration').returns({
+    _getConfigurationStub = sinon.stub(vscode.workspace, 'getConfiguration').returns({
       get: (key: string) => {
         if (key === 'exclude') {
           return { node_modules: true };
