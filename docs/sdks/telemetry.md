@@ -123,18 +123,18 @@ Bootstrap the OpenTelemetry SDK before initializing your server, and attach the 
 
 ```typescript
 // instrumentation.ts
-import { createTelemetrySdk } from '@dxworks/scriptbee-analysis-sdk';
+import { createTelemetrySdk } from "@dxworks/scriptbee-analysis-sdk";
 
 const sdk = createTelemetrySdk({
-  serviceName: 'custom-ts-analysis',
+  serviceName: "custom-ts-analysis",
 });
 sdk?.start();
 ```
 
 ```typescript
 // index.ts
-import { Hono } from 'hono';
-import { applyOtelMiddleware, createAnalysisSdkRouter } from '@dxworks/scriptbee-analysis-sdk';
+import { Hono } from "hono";
+import { applyOtelMiddleware, createAnalysisSdkRouter } from "@dxworks/scriptbee-analysis-sdk";
 
 const app = new Hono();
 
@@ -142,7 +142,7 @@ const app = new Hono();
 applyOtelMiddleware(app);
 
 // Mount SDK router
-app.route('/', createAnalysisSdkRouter(container));
+app.route("/", createAnalysisSdkRouter(container));
 
 export default app;
 ```

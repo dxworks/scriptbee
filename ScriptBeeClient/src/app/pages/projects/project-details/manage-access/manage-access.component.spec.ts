@@ -1,14 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ManageAccessComponent } from './manage-access.component';
-import { ProjectService } from '../../../../services/projects/project.service';
-import { ProjectStateService } from '../../../../services/projects/project-state.service';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { of } from 'rxjs';
-import { By } from '@angular/platform-browser';
-import { Project } from '../../../../types/project';
-import { signal } from '@angular/core';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { ManageAccessComponent } from "./manage-access.component";
+import { ProjectService } from "../../../../services/projects/project.service";
+import { ProjectStateService } from "../../../../services/projects/project-state.service";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { of } from "rxjs";
+import { By } from "@angular/platform-browser";
+import { Project } from "../../../../types/project";
+import { signal } from "@angular/core";
 
-describe('ManageAccessComponent', () => {
+describe("ManageAccessComponent", () => {
   let fixture: ComponentFixture<ManageAccessComponent>;
 
   const projectServiceSpy = {
@@ -19,9 +19,9 @@ describe('ManageAccessComponent', () => {
   };
 
   const mockProject: Project = {
-    id: 'project-1',
-    name: 'Test Project',
-    creationDate: '2024-02-08',
+    id: "project-1",
+    name: "Test Project",
+    creationDate: "2024-02-08",
     savedFiles: [],
     loadedFiles: {},
     linkers: [],
@@ -50,9 +50,9 @@ describe('ManageAccessComponent', () => {
     await fixture.whenStable();
   });
 
-  it('should render both project members and tokens sections', () => {
-    const membersElement = fixture.debugElement.query(By.css('app-project-members'));
-    const tokensElement = fixture.debugElement.query(By.css('app-project-tokens'));
+  it("should render both project members and tokens sections", () => {
+    const membersElement = fixture.debugElement.query(By.css("app-project-members"));
+    const tokensElement = fixture.debugElement.query(By.css("app-project-tokens"));
 
     expect(membersElement).toBeTruthy();
     expect(tokensElement).toBeTruthy();

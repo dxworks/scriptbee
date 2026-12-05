@@ -1,7 +1,10 @@
 @if (projectContextResource.isLoading()) {
   <app-loading-progress-bar title="Loading Context..."></app-loading-progress-bar>
 } @else if (projectContextResourceError()) {
-  <app-error-state [error]="projectContextResourceError()!" (retry)="projectContextResource.reload()"></app-error-state>
+  <app-error-state
+    [error]="projectContextResourceError()!"
+    (retry)="projectContextResource.reload()"
+  ></app-error-state>
 } @else {
   <div class="context-actions-row">
     @if (projectContextResource.value()?.length === 0) {
@@ -23,7 +26,8 @@
       mat-button
       (click)="onReloadModelsClick()"
       [disabled]="isReloadContextLoading()"
-      matTooltip="Reload all models for this instance">
+      matTooltip="Reload all models for this instance"
+    >
       <mat-icon>refresh</mat-icon>
       Reload Models
     </button>
@@ -33,7 +37,8 @@
       color="warn"
       (click)="onClearContextButtonClick()"
       [disabled]="isClearContextLoading()"
-      matTooltip="Clear all loaded models">
+      matTooltip="Clear all loaded models"
+    >
       <mat-icon>delete</mat-icon>
       Clear Context
     </button>
@@ -42,12 +47,18 @@
   <mat-tab-group>
     <mat-tab label="List View">
       <div class="tab-content">
-        <app-selectable-tree [data]="context()" [displayNameAccessor]="displayNameAccessor"></app-selectable-tree>
+        <app-selectable-tree
+          [data]="context()"
+          [displayNameAccessor]="displayNameAccessor"
+        ></app-selectable-tree>
       </div>
     </mat-tab>
     <mat-tab label="Graph View">
       <div class="tab-content graph-tab">
-        <app-project-context-graph [projectId]="projectId()" [instanceId]="instanceId()"></app-project-context-graph>
+        <app-project-context-graph
+          [projectId]="projectId()"
+          [instanceId]="instanceId()"
+        ></app-project-context-graph>
       </div>
     </mat-tab>
   </mat-tab-group>

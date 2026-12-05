@@ -1,30 +1,30 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
-import { ProjectService } from '../../../../../services/projects/project.service';
-import { CreateTokenResponse, ProjectToken, RoleInfo } from '../../../../../types/project';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatCardModule } from '@angular/material/card';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatChipsModule } from '@angular/material/chips';
-import { LoadingProgressBarComponent } from '../../../../../components/loading-progress-bar/loading-progress-bar.component';
-import { ErrorStateComponent } from '../../../../../components/error-state/error-state.component';
-import { DatePipe } from '@angular/common';
+import { Component, effect, inject, input, signal } from "@angular/core";
+import { ProjectService } from "../../../../../services/projects/project.service";
+import { CreateTokenResponse, ProjectToken, RoleInfo } from "../../../../../types/project";
+import { rxResource } from "@angular/core/rxjs-interop";
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { MatTableModule } from "@angular/material/table";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatSelectModule } from "@angular/material/select";
+import { MatCardModule } from "@angular/material/card";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatNativeDateModule } from "@angular/material/core";
+import { MatChipsModule } from "@angular/material/chips";
+import { LoadingProgressBarComponent } from "../../../../../components/loading-progress-bar/loading-progress-bar.component";
+import { ErrorStateComponent } from "../../../../../components/error-state/error-state.component";
+import { DatePipe } from "@angular/common";
 
 @Component({
-  selector: 'app-project-tokens',
-  templateUrl: './project-tokens.component.html',
-  styleUrl: './project-tokens.component.scss',
+  selector: "app-project-tokens",
+  templateUrl: "./project-tokens.component.html",
+  styleUrl: "./project-tokens.component.scss",
   imports: [
     ReactiveFormsModule,
     MatTableModule,
@@ -46,7 +46,7 @@ import { DatePipe } from '@angular/common';
   ],
 })
 export class ProjectTokensComponent {
-  readonly displayedColumns = ['description', 'role', 'createdAt', 'expiresAt', 'actions'];
+  readonly displayedColumns = ["description", "role", "createdAt", "expiresAt", "actions"];
 
   projectId = input.required<string>();
 
@@ -63,7 +63,7 @@ export class ProjectTokensComponent {
   });
 
   createTokenForm = new FormGroup({
-    description: new FormControl<string>('', { nonNullable: true }),
+    description: new FormControl<string>("", { nonNullable: true }),
     role: new FormControl<RoleInfo | null>(null, { validators: [Validators.required] }),
     expiresAt: new FormControl<Date | null>(null, { validators: [Validators.required] }),
   });
@@ -106,11 +106,11 @@ export class ProjectTokensComponent {
         next: (created) => {
           this.newlyCreatedToken.set(created);
           this.tokensResource.reload();
-          this.createTokenForm.reset({ description: '', role: null, expiresAt: null });
-          this.snackbar.open('Token created.', 'Dismiss', { duration: 3000 });
+          this.createTokenForm.reset({ description: "", role: null, expiresAt: null });
+          this.snackbar.open("Token created.", "Dismiss", { duration: 3000 });
         },
         error: () => {
-          this.snackbar.open('Failed to create token.', 'Dismiss', { duration: 4000 });
+          this.snackbar.open("Failed to create token.", "Dismiss", { duration: 4000 });
         },
         complete: () => {
           this.isSaving.set(false);
@@ -124,10 +124,10 @@ export class ProjectTokensComponent {
     this.projectService.deleteProjectToken(this.projectId(), token.id).subscribe({
       next: () => {
         this.tokensResource.reload();
-        this.snackbar.open('Token deleted.', 'Dismiss', { duration: 3000 });
+        this.snackbar.open("Token deleted.", "Dismiss", { duration: 3000 });
       },
       error: () => {
-        this.snackbar.open('Failed to delete token.', 'Dismiss', { duration: 4000 });
+        this.snackbar.open("Failed to delete token.", "Dismiss", { duration: 4000 });
       },
       complete: () => {
         this.deletingTokenId.set(null);
@@ -137,7 +137,7 @@ export class ProjectTokensComponent {
 
   onCopyToken(tokenValue: string) {
     navigator.clipboard.writeText(tokenValue).then(() => {
-      this.snackbar.open('Token copied to clipboard.', 'Dismiss', { duration: 2000 });
+      this.snackbar.open("Token copied to clipboard.", "Dismiss", { duration: 2000 });
     });
   }
 

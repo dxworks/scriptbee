@@ -1,26 +1,26 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from "@angular/core";
 
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatChipsModule } from '@angular/material/chips';
-import { PluginService } from '../../../../../services/plugin/plugin.service';
-import { PluginDetailsHeaderComponent } from './components/plugin-details-header/plugin-details-header.component';
-import { PluginDetailsVersionsTableComponent } from './components/plugin-details-versions-table/plugin-details-versions-table.component';
-import { PluginDetailsBundleNavigatorComponent } from './components/plugin-details-bundle-navigator/plugin-details-bundle-navigator.component';
-import { PluginDetailsInfoComponent } from './components/plugin-details-info/plugin-details-info.component';
-import { PluginDetailsExtensionsComponent } from './components/plugin-details-extensions/plugin-details-extensions.component';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
-import { ErrorStateComponent } from '../../../../../components/error-state/error-state.component';
-import { convertError } from '../../../../../utils/api';
+import { ActivatedRoute, RouterModule } from "@angular/router";
+import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatChipsModule } from "@angular/material/chips";
+import { PluginService } from "../../../../../services/plugin/plugin.service";
+import { PluginDetailsHeaderComponent } from "./components/plugin-details-header/plugin-details-header.component";
+import { PluginDetailsVersionsTableComponent } from "./components/plugin-details-versions-table/plugin-details-versions-table.component";
+import { PluginDetailsBundleNavigatorComponent } from "./components/plugin-details-bundle-navigator/plugin-details-bundle-navigator.component";
+import { PluginDetailsInfoComponent } from "./components/plugin-details-info/plugin-details-info.component";
+import { PluginDetailsExtensionsComponent } from "./components/plugin-details-extensions/plugin-details-extensions.component";
+import { rxResource, takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { finalize } from "rxjs";
+import { ErrorStateComponent } from "../../../../../components/error-state/error-state.component";
+import { convertError } from "../../../../../utils/api";
 
 @Component({
-  selector: 'app-plugin-details',
-  templateUrl: './plugin-details.component.html',
-  styleUrls: ['./plugin-details.component.scss'],
+  selector: "app-plugin-details",
+  templateUrl: "./plugin-details.component.html",
+  styleUrls: ["./plugin-details.component.scss"],
   imports: [
     RouterModule,
     MatSnackBarModule,
@@ -47,7 +47,8 @@ export class PluginDetailsComponent {
 
   pluginResource = rxResource({
     params: () => ({ pluginId: this.pluginId(), projectId: this.projectId() }),
-    stream: ({ params: { pluginId, projectId } }) => this.pluginService.getPlugin(pluginId!, projectId),
+    stream: ({ params: { pluginId, projectId } }) =>
+      this.pluginService.getPlugin(pluginId!, projectId),
   });
   pluginResourceError = computed(() => convertError(this.pluginResource.error()));
 
@@ -63,7 +64,11 @@ export class PluginDetailsComponent {
     if (!plugin || !installedPlugins) {
       return undefined;
     }
-    const version = plugin.versions.find((v) => installedPlugins.find((ip) => ip.id === plugin.id && ip.version === v.version) !== undefined);
+    const version = plugin.versions.find(
+      (v) =>
+        installedPlugins.find((ip) => ip.id === plugin.id && ip.version === v.version) !==
+        undefined,
+    );
     return version ? version.version : undefined;
   });
 
@@ -85,15 +90,15 @@ export class PluginDetailsComponent {
     let currentRoute: ActivatedRoute | null = this.route;
     while (currentRoute) {
       currentRoute.params.pipe(takeUntilDestroyed()).subscribe((params) => {
-        if (params['id'] && !this.projectId()) {
-          this.projectId.set(params['id']);
+        if (params["id"] && !this.projectId()) {
+          this.projectId.set(params["id"]);
         }
       });
       currentRoute = currentRoute.parent;
     }
 
     this.route.params.pipe(takeUntilDestroyed()).subscribe((params) => {
-      this.pluginId.set(params['pluginId']);
+      this.pluginId.set(params["pluginId"]);
     });
   }
 
@@ -113,10 +118,14 @@ export class PluginDetailsComponent {
         next: () => {
           this.pluginResource.reload();
           this.installedPlugins.reload();
-          this.snackbar.open(`${plugin.type} v${targetVersion} installed successfully`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`${plugin.type} v${targetVersion} installed successfully`, "Dismiss", {
+            duration: 4000,
+          });
         },
         error: () => {
-          this.snackbar.open(`Could not install ${plugin.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`Could not install ${plugin.type.toLowerCase()}`, "Dismiss", {
+            duration: 4000,
+          });
         },
       });
   }
@@ -137,10 +146,14 @@ export class PluginDetailsComponent {
         next: () => {
           this.pluginResource.reload();
           this.installedPlugins.reload();
-          this.snackbar.open(`${plugin.type} uninstalled successfully`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`${plugin.type} uninstalled successfully`, "Dismiss", {
+            duration: 4000,
+          });
         },
         error: () => {
-          this.snackbar.open(`Could not uninstall ${plugin.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`Could not uninstall ${plugin.type.toLowerCase()}`, "Dismiss", {
+            duration: 4000,
+          });
         },
       });
   }

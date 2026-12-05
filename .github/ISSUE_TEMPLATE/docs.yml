@@ -27,7 +27,7 @@ body:
     attributes:
       label: "Suggested New Content"
       description: "If you have suggested content, please add it here."
-      placeholder: "e.g. \"Change the word 'foo' to 'bar' in the ... paragraph\""
+      placeholder: 'e.g. "Change the word ''foo'' to ''bar'' in the ... paragraph"'
     validations:
       required: false
   - type: checkboxes

@@ -8,12 +8,20 @@
   }
 
   <div class="upload-files-container">
-    <button mat-flat-button [disabled]="files.length === 0 || isUploadLoading()" (click)="onUploadFilesClick()">Upload Files</button>
+    <button
+      mat-flat-button
+      [disabled]="files.length === 0 || isUploadLoading()"
+      (click)="onUploadFilesClick()"
+    >
+      Upload Files
+    </button>
   </div>
 
   <mat-divider></mat-divider>
 
-  <div class="project-model-section-title project-model-content-after-divider">Uploaded Project Files</div>
+  <div class="project-model-section-title project-model-content-after-divider">
+    Uploaded Project Files
+  </div>
 
   @if (savedFiles().length === 0) {
     <div class="empty-state-message">No files uploaded yet.</div>
@@ -24,7 +32,13 @@
           <mat-icon matListItemIcon>description</mat-icon>
           <div matListItemTitle>{{ file.name }}</div>
           <div matListItemMeta>
-            <button mat-icon-button color="warn" matTooltip="Delete file" [disabled]="deletingFileId() === file.id" (click)="onDeleteFile(file)">
+            <button
+              mat-icon-button
+              color="warn"
+              matTooltip="Delete file"
+              [disabled]="deletingFileId() === file.id"
+              (click)="onDeleteFile(file)"
+            >
               <mat-icon>delete</mat-icon>
             </button>
           </div>

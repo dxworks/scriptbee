@@ -1,7 +1,20 @@
-<div class="dropzone" appFileDrop (filesHovered)="toggleHover($event)" (filesDropped)="addFiles($event)" [class.hovering]="isHovering">
+<div
+  class="dropzone"
+  appFileDrop
+  (filesHovered)="toggleHover($event)"
+  (filesDropped)="addFiles($event)"
+  [class.hovering]="isHovering"
+>
   <p class="drag-and-drop-text">Drag and Drop Files</p>
 
-  <input #modelFileInput id="modelFile" hidden multiple type="file" (change)="onFileChange($event)" />
+  <input
+    #modelFileInput
+    id="modelFile"
+    hidden
+    multiple
+    type="file"
+    (change)="onFileChange($event)"
+  />
   <button mat-flat-button (click)="openBrowseFilesDialog()">
     <mat-icon aria-hidden="false" aria-label="Edit Icon">publish</mat-icon>
     <span>Browse Files</span>

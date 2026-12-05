@@ -2,7 +2,11 @@
 <div mat-dialog-content>
   <h2>Parameters</h2>
 
-  <app-script-parameters-list [parameters]="parameters()" (parametersChange)="onParametersChange($event)" (hasParameterErrors)="onHasParameterErrors($event)" />
+  <app-script-parameters-list
+    [parameters]="parameters()"
+    (parametersChange)="onParametersChange($event)"
+    (hasParameterErrors)="onHasParameterErrors($event)"
+  />
 
   @if (isUpdateLoading()) {
     <app-loading-progress-bar title="Updating parameters..."></app-loading-progress-bar>

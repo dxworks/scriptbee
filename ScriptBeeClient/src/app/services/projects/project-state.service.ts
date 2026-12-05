@@ -1,11 +1,11 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
-import { Project } from '../../types/project';
-import { ProjectService } from './project.service';
+import { inject, Injectable, signal } from "@angular/core";
+import { NavigationEnd, Router } from "@angular/router";
+import { filter } from "rxjs";
+import { Project } from "../../types/project";
+import { ProjectService } from "./project.service";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class ProjectStateService {
   currentProjectId = signal<string | null>(null);
@@ -21,7 +21,7 @@ export class ProjectStateService {
       const match = path.match(/\/projects\/([^/]+)/);
       if (match) {
         const projectId = match[1];
-        if (projectId !== 'new') {
+        if (projectId !== "new") {
           this.currentProjectId.set(projectId);
         } else {
           this.currentProjectId.set(null);

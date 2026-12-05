@@ -1,11 +1,11 @@
-import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-import { InstanceInfo } from '../../types/instance';
-import { WebResponse } from '../../types/web-response';
+import { inject, Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable, map } from "rxjs";
+import { InstanceInfo } from "../../types/instance";
+import { WebResponse } from "../../types/web-response";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class InstanceService {
   private http = inject(HttpClient);
@@ -17,10 +17,10 @@ export class InstanceService {
         null,
 
         {
-          observe: 'response',
-        }
+          observe: "response",
+        },
       )
-      .pipe(map((response) => response.headers.get('Location') ?? ''));
+      .pipe(map((response) => response.headers.get("Location") ?? ""));
   }
 
   getInstanceStatus(url: string): Observable<InstanceInfo> {
@@ -28,7 +28,9 @@ export class InstanceService {
   }
 
   getProjectInstances(projectId: string): Observable<InstanceInfo[]> {
-    return this.http.get<WebResponse<InstanceInfo[]>>(`/api/projects/${projectId}/instances`).pipe(map((r) => r.data));
+    return this.http
+      .get<WebResponse<InstanceInfo[]>>(`/api/projects/${projectId}/instances`)
+      .pipe(map((r) => r.data));
   }
 
   deallocateInstance(projectId: string, instanceId: string): Observable<void> {

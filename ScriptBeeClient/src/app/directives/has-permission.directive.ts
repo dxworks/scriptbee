@@ -1,9 +1,9 @@
-import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { PermissionsService } from '../services/auth/permissions.service';
-import { Permission } from '../types/permissions';
+import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from "@angular/core";
+import { PermissionsService } from "../services/auth/permissions.service";
+import { Permission } from "../types/permissions";
 
 @Directive({
-  selector: '[hasPermission]',
+  selector: "[hasPermission]",
 })
 export class HasPermissionDirective {
   hasPermission = input.required<Permission>();

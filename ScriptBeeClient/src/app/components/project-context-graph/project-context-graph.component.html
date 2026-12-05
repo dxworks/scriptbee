@@ -112,7 +112,12 @@
     </mat-sidenav>
   </mat-sidenav-container>
 
-  <div style="visibility: hidden; position: fixed" [style.left]="menuPosition.x" [style.top]="menuPosition.y" [matMenuTriggerFor]="contextMenu"></div>
+  <div
+    style="visibility: hidden; position: fixed"
+    [style.left]="menuPosition.x"
+    [style.top]="menuPosition.y"
+    [matMenuTriggerFor]="contextMenu"
+  ></div>
   <mat-menu #contextMenu="matMenu">
     <ng-template matMenuContent let-nodeId="nodeId">
       <button mat-menu-item (click)="expandNeighbors(nodeId)">

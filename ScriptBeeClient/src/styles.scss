@@ -1,6 +1,6 @@
-@use '@angular/material' as mat;
-@use './styles/common';
-@use 'themes/yellow_deep-orange_theme-colors';
+@use "@angular/material" as mat;
+@use "./styles/common";
+@use "themes/yellow_deep-orange_theme-colors";
 
 html {
   color-scheme: light;
@@ -33,5 +33,5 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }

@@ -1,15 +1,17 @@
-import { inject, Injectable } from '@angular/core';
-import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { map } from 'rxjs';
-import { AuthService } from './AuthService';
+import { inject, Injectable } from "@angular/core";
+import { OidcSecurityService } from "angular-auth-oidc-client";
+import { map } from "rxjs";
+import { AuthService } from "./AuthService";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class OidcAuthService implements AuthService {
   private readonly oidcSecurityService = inject(OidcSecurityService);
 
-  isAuthenticated$ = this.oidcSecurityService.isAuthenticated$.pipe(map((result) => result.isAuthenticated));
+  isAuthenticated$ = this.oidcSecurityService.isAuthenticated$.pipe(
+    map((result) => result.isAuthenticated),
+  );
 
   userData$ = this.oidcSecurityService.userData$.pipe(map((result) => result.userData));
 

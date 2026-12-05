@@ -2,14 +2,14 @@ name: VS Code Extension CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
     paths:
-      - 'Integrations/VS-Code/**'
-      - '.github/workflows/vs-code-ci.yml'
+      - "Integrations/VS-Code/**"
+      - ".github/workflows/vs-code-ci.yml"
   pull_request:
     paths:
-      - 'Integrations/VS-Code/**'
-      - '.github/workflows/vs-code-ci.yml'
+      - "Integrations/VS-Code/**"
+      - ".github/workflows/vs-code-ci.yml"
 
 jobs:
   build-and-test:

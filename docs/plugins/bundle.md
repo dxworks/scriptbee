@@ -11,7 +11,7 @@ An example can be seen below:
 ```yaml title="manifest.yaml"
 apiVersion: 1.0.0
 author: ScriptBee
-description: 'Bundle Plugin'
+description: "Bundle Plugin"
 name: Bundle Plugin
 extensionPoints:
   - kind: HelperFunctions

@@ -1,26 +1,34 @@
-import { inject, Injectable } from '@angular/core';
-import { Observable, switchMap } from 'rxjs';
-import { AuthService } from './AuthService';
-import { AuthConfig, ConfigService } from './config-auth.service';
-import { DevAuthService } from './dev-auth.service';
-import { OidcAuthService } from './oidc-auth.service';
+import { inject, Injectable } from "@angular/core";
+import { Observable, switchMap } from "rxjs";
+import { AuthService } from "./AuthService";
+import { AuthConfig, ConfigService } from "./config-auth.service";
+import { DevAuthService } from "./dev-auth.service";
+import { OidcAuthService } from "./oidc-auth.service";
 
-@Injectable({ providedIn: 'root' })
+@Injectable({ providedIn: "root" })
 export class AppAuthService implements AuthService {
   private configService = inject(ConfigService);
   private devAuthService = inject(DevAuthService);
   private oidcAuthService = inject(OidcAuthService);
 
   isAuthenticated$: Observable<boolean> = this.configService.config$.pipe(
-    switchMap((config) => (this.isDevAuth(config) ? this.devAuthService.isAuthenticated$ : this.oidcAuthService.isAuthenticated$))
+    switchMap((config) =>
+      this.isDevAuth(config)
+        ? this.devAuthService.isAuthenticated$
+        : this.oidcAuthService.isAuthenticated$,
+    ),
   );
 
   userData$: Observable<unknown> = this.configService.config$.pipe(
-    switchMap((config) => (this.isDevAuth(config) ? this.devAuthService.userData$ : this.oidcAuthService.userData$))
+    switchMap((config) =>
+      this.isDevAuth(config) ? this.devAuthService.userData$ : this.oidcAuthService.userData$,
+    ),
   );
 
   accessToken$: Observable<string | null> = this.configService.config$.pipe(
-    switchMap((config) => (this.isDevAuth(config) ? this.devAuthService.accessToken$ : this.oidcAuthService.accessToken$))
+    switchMap((config) =>
+      this.isDevAuth(config) ? this.devAuthService.accessToken$ : this.oidcAuthService.accessToken$,
+    ),
   );
 
   checkAuth() {
@@ -31,7 +39,7 @@ export class AppAuthService implements AuthService {
         } else {
           return this.oidcAuthService.checkAuth();
         }
-      })
+      }),
     );
   }
 
@@ -53,11 +61,11 @@ export class AppAuthService implements AuthService {
         } else {
           return this.oidcAuthService.logout();
         }
-      })
+      }),
     );
   }
 
   private isDevAuth(config: AuthConfig) {
-    return config.authMode === 'Development';
+    return config.authMode === "Development";
   }
 }

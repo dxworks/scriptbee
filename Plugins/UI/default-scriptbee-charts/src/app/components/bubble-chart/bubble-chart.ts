@@ -1,11 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
-import * as echarts from 'echarts/core';
-import { ScatterChart } from 'echarts/charts';
-import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
-import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
-import { BubbleChartInput, Theme } from '../../types/ChartInput';
-import { EChartsCoreOption } from 'echarts';
+import { Component, computed, input, output } from "@angular/core";
+import * as echarts from "echarts/core";
+import { ScatterChart } from "echarts/charts";
+import { GridComponent, LegendComponent, TooltipComponent } from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
+import { NgxEchartsDirective, provideEchartsCore } from "ngx-echarts";
+import { BubbleChartInput, Theme } from "../../types/ChartInput";
+import { EChartsCoreOption } from "echarts";
 
 echarts.use([ScatterChart, GridComponent, CanvasRenderer, LegendComponent, TooltipComponent]);
 
@@ -19,10 +19,10 @@ interface BubbleSeriesConfig {
 }
 
 @Component({
-  selector: 'app-bubble-chart',
+  selector: "app-bubble-chart",
   imports: [NgxEchartsDirective],
-  templateUrl: './bubble-chart.html',
-  styleUrl: './bubble-chart.scss',
+  templateUrl: "./bubble-chart.html",
+  styleUrl: "./bubble-chart.scss",
   providers: [provideEchartsCore({ echarts })],
 })
 export class BubbleChart {
@@ -34,7 +34,7 @@ export class BubbleChart {
     const input = this.input();
 
     return {
-      ...(input.options),
+      ...input.options,
       series: (input.series ?? []).map((s) => {
         const config = s as typeof s & BubbleSeriesConfig;
         const sizeIndex = config.sizeIndex;
@@ -44,17 +44,22 @@ export class BubbleChart {
 
         return {
           ...s,
-          type: 'scatter',
+          type: "scatter",
           symbolSize: (data: BubbleDataPoint) => {
             let size: number | string | undefined = defaultSize;
 
             if (sizeIndex !== undefined && Array.isArray(data)) {
               size = data[sizeIndex];
-            } else if (sizeKey !== undefined && typeof data === 'object' && data !== null && !Array.isArray(data)) {
+            } else if (
+              sizeKey !== undefined &&
+              typeof data === "object" &&
+              data !== null &&
+              !Array.isArray(data)
+            ) {
               size = data[sizeKey];
             }
 
-            const numericSize = typeof size === 'number' ? size : Number(size);
+            const numericSize = typeof size === "number" ? size : Number(size);
             return (isNaN(numericSize) ? defaultSize : numericSize) * sizeMultiplier;
           },
         };

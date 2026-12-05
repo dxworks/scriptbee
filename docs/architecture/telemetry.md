@@ -52,20 +52,20 @@ services:
     image: otel/opentelemetry-collector-contrib:latest
     container_name: scriptbee-otel-collector
     restart: unless-stopped
-    command: ['--config=/etc/otelcol-contrib/config.yaml']
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
     volumes:
       - ./otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
     ports:
-      - '4317:4317' # OTLP gRPC receiver
-      - '4318:4318' # OTLP HTTP receiver
+      - "4317:4317" # OTLP gRPC receiver
+      - "4318:4318" # OTLP HTTP receiver
 
   jaeger:
     image: jaegertracing/all-in-one:latest
     container_name: scriptbee-jaeger
     restart: unless-stopped
     ports:
-      - '16686:16686' # Jaeger Web UI
-      - '14250:14250' # Jaeger gRPC model
+      - "16686:16686" # Jaeger Web UI
+      - "14250:14250" # Jaeger gRPC model
 ```
 
 ### Example `otel-collector-config.yaml`

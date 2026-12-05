@@ -27,7 +27,7 @@
           <div class="instance-info">
             <span>{{ instance.id.substring(0, 12) }}...</span>
             <span class="instance-status-text" [class]="getStatusClass(instance.status)">
-              {{ instance.status }} - {{ instance.creationDate | date: 'short' }}
+              {{ instance.status }} - {{ instance.creationDate | date: "short" }}
             </span>
           </div>
         </button>
@@ -36,7 +36,8 @@
           mat-icon-button
           (click)="onDeallocateInstance($event, instance)"
           matTooltip="Deallocate Instance"
-          class="deallocate-button">
+          class="deallocate-button"
+        >
           <mat-icon color="warn">delete</mat-icon>
         </button>
       </div>

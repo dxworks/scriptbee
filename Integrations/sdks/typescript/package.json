@@ -2,12 +2,15 @@
   "name": "@dxworks/scriptbee-analysis-sdk",
   "version": "1.0.0",
   "description": "Server SDK for developing ScriptBee Analysis Services.",
+  "keywords": [
+    "analysis",
+    "scriptbee",
+    "sdk"
+  ],
   "license": "Apache-2.0",
   "author": "dxworks",
-  "keywords": [
-    "scriptbee",
-    "analysis",
-    "sdk"
+  "files": [
+    "dist"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -18,9 +21,6 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",

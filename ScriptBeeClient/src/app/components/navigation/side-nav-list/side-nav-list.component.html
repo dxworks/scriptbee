@@ -1,5 +1,9 @@
 <mat-nav-list>
   @for (navItem of navItems(); track navItem.name) {
-    <app-side-nav-list-item [navItem]="navItem" [linkPrefix]="linkPrefix()" [isCollapsed]="isCollapsed()" />
+    <app-side-nav-list-item
+      [navItem]="navItem"
+      [linkPrefix]="linkPrefix()"
+      [isCollapsed]="isCollapsed()"
+    />
   }
 </mat-nav-list>

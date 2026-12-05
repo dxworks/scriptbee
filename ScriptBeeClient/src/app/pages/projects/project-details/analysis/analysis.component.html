@@ -7,7 +7,8 @@
             *hasPermission="'script:view'"
             [projectId]="projectId()!"
             [selectedFileId]="selectedFileId()"
-            (fileSelected)="onFileSelected($event)" />
+            (fileSelected)="onFileSelected($event)"
+          />
         </as-split-area>
 
         <as-split-area size="75">
@@ -16,15 +17,25 @@
             [projectId]="projectId()!"
             [instanceId]="instanceId()!"
             [fileId]="selectedFileId()"
-            (analysisFinished)="onAnalysisFinished($event)" />
+            (analysisFinished)="onAnalysisFinished($event)"
+          />
         </as-split-area>
       </as-split>
     </as-split-area>
 
     <as-split-area size="35">
-      <app-analysis-selector *hasPermission="'analysis:view'" [projectId]="projectId()!" [(analysisId)]="analysisId" #selector />
+      <app-analysis-selector
+        *hasPermission="'analysis:view'"
+        [projectId]="projectId()!"
+        [(analysisId)]="analysisId"
+        #selector
+      />
       @if (analysisId()) {
-        <app-analysis-output *hasPermission="'analysis:view'" [projectId]="projectId()!" [analysisId]="analysisId()!" />
+        <app-analysis-output
+          *hasPermission="'analysis:view'"
+          [projectId]="projectId()!"
+          [analysisId]="analysisId()!"
+        />
       } @else {
         <div class="no-analysis-message">There are no results since no analysis was run yet</div>
       }

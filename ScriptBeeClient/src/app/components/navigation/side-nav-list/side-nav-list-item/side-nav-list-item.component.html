@@ -6,7 +6,8 @@
   routerLinkActive="selected-menu-item"
   #rla="routerLinkActive"
   [activated]="rla.isActive"
-  class="nav-list-item">
+  class="nav-list-item"
+>
   <mat-icon matListItemIcon>{{ navItem().icon }}</mat-icon>
 
   @if (!isCollapsed()) {
@@ -35,7 +36,8 @@
         #rla="routerLinkActive"
         [activated]="rla.isActive"
         class="nav-list-item"
-        [style.padding-left]="nestedMenuPadding()">
+        [style.padding-left]="nestedMenuPadding()"
+      >
         <mat-icon matListItemIcon>{{ childNavItem.icon }}</mat-icon>
 
         @if (!isCollapsed()) {

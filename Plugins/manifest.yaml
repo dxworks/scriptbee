@@ -44,7 +44,7 @@ extensionPoints:
     remoteEntry: remoteEntry.json
     outlets:
       - type: file-previewer
-        exposedModule: './ChartsPreviewer'
+        exposedModule: "./ChartsPreviewer"
         label: Chart
         supportedFileExtensions:
           - visualization

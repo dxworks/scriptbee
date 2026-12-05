@@ -15,11 +15,20 @@
       <span class="file-name" [title]="file.name">{{ file.name }}</span>
 
       @if (fileViewerService.getAvailablePreviewersForFile(file).length > 1) {
-        <button mat-icon-button class="file-preview-button" [matMenuTriggerFor]="pluginMenu" (click)="$event.stopPropagation()" title="Preview">
+        <button
+          mat-icon-button
+          class="file-preview-button"
+          [matMenuTriggerFor]="pluginMenu"
+          (click)="$event.stopPropagation()"
+          title="Preview"
+        >
           <mat-icon>visibility</mat-icon>
         </button>
         <mat-menu #pluginMenu="matMenu">
-          @for (previewer of fileViewerService.getAvailablePreviewersForFile(file); track previewer.id) {
+          @for (
+            previewer of fileViewerService.getAvailablePreviewersForFile(file);
+            track previewer.id
+          ) {
             <button mat-menu-item (click)="openWithPreviewer(previewer, file)">
               @if (previewer.icon) {
                 <mat-icon>{{ previewer.icon }}</mat-icon>
@@ -29,12 +38,22 @@
           }
         </mat-menu>
       } @else {
-        <button mat-icon-button class="file-preview-button" (click)="onPreviewFileClick(file)" title="Preview">
+        <button
+          mat-icon-button
+          class="file-preview-button"
+          (click)="onPreviewFileClick(file)"
+          title="Preview"
+        >
           <mat-icon>visibility</mat-icon>
         </button>
       }
 
-      <button mat-icon-button class="download-icon-button" (click)="onDownloadFileButtonClick(file, $event)" title="Download">
+      <button
+        mat-icon-button
+        class="download-icon-button"
+        (click)="onDownloadFileButtonClick(file, $event)"
+        title="Download"
+      >
         <mat-icon>download</mat-icon>
       </button>
     </div>

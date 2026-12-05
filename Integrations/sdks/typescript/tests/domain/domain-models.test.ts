@@ -8,10 +8,7 @@ import {
 import { SampleCodeFileSchema } from "../../src/domain/code-generation.js";
 import { AnalysisInfoSchema, ResultType } from "../../src/domain/analysis.js";
 import { PluginIdSchema, PluginKind } from "../../src/domain/plugins.js";
-import {
-  ContextSliceSchema,
-  ContextGraphNodeSchema,
-} from "../../src/domain/context.js";
+import { ContextSliceSchema, ContextGraphNodeSchema } from "../../src/domain/context.js";
 
 describe("ProjectId", () => {
   it("accepts a non-empty value", () => {
@@ -56,17 +53,13 @@ describe("InstanceId", () => {
 
 describe("SampleCodeFile", () => {
   it("accepts a valid file", () => {
-    expect(
-      SampleCodeFileSchema.safeParse({ name: "Model.ts", content: "export {}" })
-        .success,
-    ).toBe(true);
+    expect(SampleCodeFileSchema.safeParse({ name: "Model.ts", content: "export {}" }).success).toBe(
+      true,
+    );
   });
 
   it("rejects an empty name", () => {
-    expect(
-      SampleCodeFileSchema.safeParse({ name: "", content: "export {}" })
-        .success,
-    ).toBe(false);
+    expect(SampleCodeFileSchema.safeParse({ name: "", content: "export {}" }).success).toBe(false);
   });
 });
 

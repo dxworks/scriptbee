@@ -1,15 +1,23 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { NavItem } from '../../navItem';
-import { MatIcon } from '@angular/material/icon';
-import { MatListItem, MatListItemMeta, MatListItemTitle } from '@angular/material/list';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { HasPermissionDirective } from '../../../../directives/has-permission.directive';
+import { Component, computed, effect, inject, input, signal } from "@angular/core";
+import { NavItem } from "../../navItem";
+import { MatIcon } from "@angular/material/icon";
+import { MatListItem, MatListItemMeta, MatListItemTitle } from "@angular/material/list";
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { HasPermissionDirective } from "../../../../directives/has-permission.directive";
 
 @Component({
-  selector: 'app-side-nav-list-item',
-  imports: [MatIcon, MatListItem, MatListItemTitle, RouterLinkActive, RouterLink, MatListItemMeta, HasPermissionDirective],
-  templateUrl: './side-nav-list-item.component.html',
-  styleUrl: './side-nav-list-item.component.scss',
+  selector: "app-side-nav-list-item",
+  imports: [
+    MatIcon,
+    MatListItem,
+    MatListItemTitle,
+    RouterLinkActive,
+    RouterLink,
+    MatListItemMeta,
+    HasPermissionDirective,
+  ],
+  templateUrl: "./side-nav-list-item.component.html",
+  styleUrl: "./side-nav-list-item.component.scss",
 })
 export class SideNavListItemComponent {
   navItem = input.required<NavItem>();
@@ -27,7 +35,7 @@ export class SideNavListItemComponent {
   }
 
   nestedMenuPadding = computed(() => {
-    return this.isCollapsed() ? null : '48px';
+    return this.isCollapsed() ? null : "48px";
   });
 
   toggleNestedMenu() {
@@ -61,8 +69,8 @@ export class SideNavListItemComponent {
 }
 
 function concatenatePaths(part1: string, part2: string) {
-  const cleanedPart1 = part1.replace(/\/$/, '');
-  const cleanedPart2 = part2.replace(/^\//, '');
+  const cleanedPart1 = part1.replace(/\/$/, "");
+  const cleanedPart2 = part2.replace(/^\//, "");
 
   return `${cleanedPart1}/${cleanedPart2}`;
 }

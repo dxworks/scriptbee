@@ -1,6 +1,9 @@
 <div class="top-action-buttons">
   @if (statusUrl()) {
-    <app-run-script-loading [statusUrl]="statusUrl()" (analysisFinished)="analysisFinished.emit($event)" />
+    <app-run-script-loading
+      [statusUrl]="statusUrl()"
+      (analysisFinished)="analysisFinished.emit($event)"
+    />
   }
 
   <div class="flex-spacer"></div>
@@ -8,17 +11,37 @@
   @if (saveStatus()) {
     <span class="save-status" [class.error]="saveStatus() === 'Error'">{{ saveStatus() }}</span>
   }
-  <button mat-icon-button matTooltip="Copy path to clipboard" [cdkCopyToClipboard]="absoluteFilePath()" (click)="onCopyToClipboardButtonClick()">
+  <button
+    mat-icon-button
+    matTooltip="Copy path to clipboard"
+    [cdkCopyToClipboard]="absoluteFilePath()"
+    (click)="onCopyToClipboardButtonClick()"
+  >
     <mat-icon>content_copy</mat-icon>
   </button>
-  <a mat-icon-button matTooltip="Open in VS Code" [href]="'vscode://file/' + absoluteSrcPath() | safeUrl">
+  <a
+    mat-icon-button
+    matTooltip="Open in VS Code"
+    [href]="'vscode://file/' + absoluteSrcPath() | safeUrl"
+  >
     <mat-icon svgIcon="microsoft-visual-studio-code"></mat-icon>
   </a>
-  <button *hasPermission="'script:edit'" mat-icon-button matTooltip="Edit Parameters" (click)="onEditParametersButtonClick()">
+  <button
+    *hasPermission="'script:edit'"
+    mat-icon-button
+    matTooltip="Edit Parameters"
+    (click)="onEditParametersButtonClick()"
+  >
     <mat-icon>tune</mat-icon>
   </button>
 
-  <button *hasPermission="'analysis:run'" mat-icon-button matTooltip="Run script" (click)="onRunScriptButtonClick()" [disabled]="isLoadingResults()">
+  <button
+    *hasPermission="'analysis:run'"
+    mat-icon-button
+    matTooltip="Run script"
+    (click)="onRunScriptButtonClick()"
+    [disabled]="isLoadingResults()"
+  >
     @if (isLoadingResults()) {
       <mat-icon class="spinner">sync</mat-icon>
     } @else {

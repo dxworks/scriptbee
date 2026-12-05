@@ -1,13 +1,29 @@
-import { Component, computed, input, output } from '@angular/core';
-import * as echarts from 'echarts/core';
-import { CustomChart } from 'echarts/charts';
-import { GridComponent, LegendComponent, TooltipComponent, DataZoomComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
-import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
-import { GanttChartInput, Theme } from '../../types/ChartInput';
-import { EChartsCoreOption, CustomSeriesRenderItemParams, CustomSeriesRenderItemAPI } from 'echarts';
+import { Component, computed, input, output } from "@angular/core";
+import * as echarts from "echarts/core";
+import { CustomChart } from "echarts/charts";
+import {
+  GridComponent,
+  LegendComponent,
+  TooltipComponent,
+  DataZoomComponent,
+} from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
+import { NgxEchartsDirective, provideEchartsCore } from "ngx-echarts";
+import { GanttChartInput, Theme } from "../../types/ChartInput";
+import {
+  EChartsCoreOption,
+  CustomSeriesRenderItemParams,
+  CustomSeriesRenderItemAPI,
+} from "echarts";
 
-echarts.use([CustomChart, GridComponent, CanvasRenderer, LegendComponent, TooltipComponent, DataZoomComponent]);
+echarts.use([
+  CustomChart,
+  GridComponent,
+  CanvasRenderer,
+  LegendComponent,
+  TooltipComponent,
+  DataZoomComponent,
+]);
 
 interface GanttSeriesConfig {
   startIndex?: number;
@@ -23,10 +39,10 @@ interface GanttSeriesConfig {
 }
 
 @Component({
-  selector: 'app-gantt-chart',
+  selector: "app-gantt-chart",
   imports: [NgxEchartsDirective],
-  templateUrl: './gantt-chart.html',
-  styleUrl: './gantt-chart.scss',
+  templateUrl: "./gantt-chart.html",
+  styleUrl: "./gantt-chart.scss",
   providers: [provideEchartsCore({ echarts })],
 })
 export class GanttChart {
@@ -38,7 +54,7 @@ export class GanttChart {
     const input = this.input();
 
     return {
-      ...(input.options),
+      ...input.options,
       series: (input.series ?? []).map((s) => {
         const config = s as typeof s & GanttSeriesConfig;
         const startIndex = config.startIndex ?? 0;
@@ -51,15 +67,20 @@ export class GanttChart {
 
         return {
           ...s,
-          type: 'custom',
+          type: "custom",
           encode: config.encode ?? {
-            x: startKey !== undefined && endKey !== undefined ? [startKey, endKey] : [startIndex, endIndex],
+            x:
+              startKey !== undefined && endKey !== undefined
+                ? [startKey, endKey]
+                : [startIndex, endIndex],
             y: categoryKey ?? categoryIndex,
           },
           renderItem: (_params: CustomSeriesRenderItemParams, api: CustomSeriesRenderItemAPI) => {
-            const startValue = startKey !== undefined ? api.value(startKey) : api.value(startIndex ?? 0);
+            const startValue =
+              startKey !== undefined ? api.value(startKey) : api.value(startIndex ?? 0);
             const endValue = endKey !== undefined ? api.value(endKey) : api.value(endIndex ?? 1);
-            const categoryValue = categoryKey !== undefined ? api.value(categoryKey) : api.value(categoryIndex ?? 2);
+            const categoryValue =
+              categoryKey !== undefined ? api.value(categoryKey) : api.value(categoryIndex ?? 2);
 
             const startCoord = api.coord([startValue, categoryValue]);
             const endCoord = api.coord([endValue, categoryValue]);
@@ -70,8 +91,8 @@ export class GanttChart {
             const radius = config.borderRadius ?? 6;
 
             return {
-              type: 'rect',
-              transition: ['shape'],
+              type: "rect",
+              transition: ["shape"],
               shape: {
                 x: startCoord[0],
                 y: startCoord[1] - height / 2,
@@ -80,12 +101,12 @@ export class GanttChart {
                 r: radius,
               },
               style: {
-                fill: api.visual('color'),
+                fill: api.visual("color"),
                 shadowBlur: 4,
-                shadowColor: 'rgba(0,0,0,0.1)',
+                shadowColor: "rgba(0,0,0,0.1)",
                 shadowOffsetX: 0,
                 shadowOffsetY: 2,
-                ...(config.customStyle),
+                ...config.customStyle,
               },
             };
           },

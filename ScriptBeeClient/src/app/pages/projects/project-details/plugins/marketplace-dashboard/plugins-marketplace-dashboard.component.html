@@ -2,13 +2,22 @@
   <div class="search-container">
     <mat-form-field appearance="outline" class="search-field">
       <mat-label>Search plugins and bundles</mat-label>
-      <input matInput [ngModel]="searchText()" (ngModelChange)="searchText.set($event)" placeholder="E.g. Python, Standard Bundle..." />
+      <input
+        matInput
+        [ngModel]="searchText()"
+        (ngModelChange)="searchText.set($event)"
+        placeholder="E.g. Python, Standard Bundle..."
+      />
       <mat-icon matSuffix>search</mat-icon>
     </mat-form-field>
   </div>
 
   <div class="filter-container">
-    <mat-chip-listbox multiple [value]="selectedFilters()" (change)="selectedFilters.set($event.value)">
+    <mat-chip-listbox
+      multiple
+      [value]="selectedFilters()"
+      (change)="selectedFilters.set($event.value)"
+    >
       <mat-chip-option value="installed">Installed</mat-chip-option>
       <mat-chip-option value="not-installed">Not installed</mat-chip-option>
       <mat-chip-option value="plugins">Plugins</mat-chip-option>
@@ -23,7 +32,8 @@
       color="primary"
       matTooltip="Install Plugin from URL"
       [disabled]="uploading() || installingFromUrl()"
-      (click)="openInstallFromUrlDialog()">
+      (click)="openInstallFromUrlDialog()"
+    >
       @if (installingFromUrl()) {
         <mat-icon>hourglass_empty</mat-icon>
       } @else {
@@ -36,14 +46,21 @@
       color="primary"
       matTooltip="Install Plugin Manually"
       [disabled]="uploading() || installingFromUrl()"
-      (click)="fileInput.click()">
+      (click)="fileInput.click()"
+    >
       @if (uploading()) {
         <mat-icon>hourglass_empty</mat-icon>
       } @else {
         <mat-icon>upload</mat-icon>
       }
     </button>
-    <input #fileInput type="file" style="display: none" (change)="handleFileUpload($event)" accept=".zip" />
+    <input
+      #fileInput
+      type="file"
+      style="display: none"
+      (change)="handleFileUpload($event)"
+      accept=".zip"
+    />
   </div>
 </div>
 <mat-divider></mat-divider>
@@ -58,11 +75,17 @@
   <app-loading-progress-bar title="Uploading and installing plugin..."></app-loading-progress-bar>
 }
 @if (installingFromUrl()) {
-  <app-loading-progress-bar title="Downloading and installing plugin from URL..."></app-loading-progress-bar>
+  <app-loading-progress-bar
+    title="Downloading and installing plugin from URL..."
+  ></app-loading-progress-bar>
 }
 @if (getAllAvailablePluginsError()) {
   <div style="margin: 1rem" class="center-column">
-    <app-error-state style="width: 400px" [error]="getAllAvailablePluginsError()!" (retry)="getAllAvailablePlugins.reload()"></app-error-state>
+    <app-error-state
+      style="width: 400px"
+      [error]="getAllAvailablePluginsError()!"
+      (retry)="getAllAvailablePlugins.reload()"
+    ></app-error-state>
   </div>
 } @else {
   <div class="dashboard-content">
@@ -70,6 +93,7 @@
       [plugins]="filteredPlugins()"
       [installedPlugins]="installedPlugins.value() ?? []"
       [projectId]="projectId()"
-      (actionCompleted)="onActionCompleted()"></app-plugin-marketplace-dashboard-list>
+      (actionCompleted)="onActionCompleted()"
+    ></app-plugin-marketplace-dashboard-list>
   </div>
 }

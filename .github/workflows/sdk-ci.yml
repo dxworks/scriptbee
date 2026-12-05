@@ -2,18 +2,18 @@ name: SDK CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
     paths:
-      - 'Integrations/sdks/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - '.github/workflows/sdk-ci.yml'
+      - "Integrations/sdks/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/sdk-ci.yml"
   pull_request:
     paths:
-      - 'Integrations/sdks/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - '.github/workflows/sdk-ci.yml'
+      - "Integrations/sdks/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/sdk-ci.yml"
 
 jobs:
   csharp-sdk:
@@ -27,7 +27,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '11.0.x'
+          dotnet-version: "11.0.x"
 
       - name: Restore dependencies
         run: dotnet restore Integrations/sdks/csharp/DxWorks.ScriptBee.Analysis.Sdk.Tests/DxWorks.ScriptBee.Analysis.Sdk.Tests.csproj

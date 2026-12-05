@@ -1,4 +1,4 @@
-export type AnalysisStatusType = 'Started' | 'Running' | 'Finished' | 'Cancelled';
+export type AnalysisStatusType = "Started" | "Running" | "Finished" | "Cancelled";
 
 export interface AnalysisStatus {
   id: string;

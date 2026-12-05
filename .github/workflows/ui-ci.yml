@@ -2,14 +2,14 @@ name: UI CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
     paths:
-      - 'ScriptBeeClient/**'
-      - '.github/workflows/ui-ci.yml'
+      - "ScriptBeeClient/**"
+      - ".github/workflows/ui-ci.yml"
   pull_request:
     paths:
-      - 'ScriptBeeClient/**'
-      - '.github/workflows/ui-ci.yml'
+      - "ScriptBeeClient/**"
+      - ".github/workflows/ui-ci.yml"
 
 jobs:
   build-and-test:

@@ -7,10 +7,19 @@
   <mat-form-field appearance="outline" class="url-field">
     <mat-label>Plugin ZIP URL</mat-label>
     <mat-icon matPrefix>link</mat-icon>
-    <input matInput type="url" placeholder="https://example.com/plugin.zip" [ngModel]="url()" (ngModelChange)="url.set($event)" (keyup.enter)="confirm()" />
+    <input
+      matInput
+      type="url"
+      placeholder="https://example.com/plugin.zip"
+      [ngModel]="url()"
+      (ngModelChange)="url.set($event)"
+      (keyup.enter)="confirm()"
+    />
   </mat-form-field>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Cancel</button>
-  <button mat-flat-button color="primary" [disabled]="!url().trim()" (click)="confirm()">Install</button>
+  <button mat-flat-button color="primary" [disabled]="!url().trim()" (click)="confirm()">
+    Install
+  </button>
 </mat-dialog-actions>

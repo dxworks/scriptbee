@@ -1,4 +1,4 @@
-import { ScriptLanguage, ScriptParameter } from './script-types';
+import { ScriptLanguage, ScriptParameter } from "./script-types";
 
 export interface ProjectFile {
   id: string;

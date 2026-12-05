@@ -15,7 +15,7 @@ let project = new Project();
 
 // start script
 
-ConsoleWriteLine('Hello, JavaScript!');
+ConsoleWriteLine("Hello, JavaScript!");
 
 // end script
 ```
@@ -33,8 +33,8 @@ let scriptParameters = new ScriptParameters();
 
 // start script
 
-ConsoleWriteLine('Hello, JavaScript!');
-ConsoleWriteLine('Parameter: ' + scriptParameters.MyParameter);
+ConsoleWriteLine("Hello, JavaScript!");
+ConsoleWriteLine("Parameter: " + scriptParameters.MyParameter);
 
 // end script
 ```
@@ -53,9 +53,9 @@ let project = new Project();
 
 // start script
 
-var repos = ContextGetValue(project.Context, 'Repository', 'honeydew');
+var repos = ContextGetValue(project.Context, "Repository", "honeydew");
 
-ConsoleWriteLine('Repos: ' + repos.Count);
+ConsoleWriteLine("Repos: " + repos.Count);
 
 var projects = [];
 
@@ -78,8 +78,8 @@ for (var i = 0; i < keys.length; i++) {
 }
 
 ConsoleWriteLine(ConvertJson(projects));
-ConsoleWriteLine('It contained ' + projects.length + ' projects.');
-ExportJson('output.json', projects);
+ConsoleWriteLine("It contained " + projects.length + " projects.");
+ExportJson("output.json", projects);
 
 // end script
 ```

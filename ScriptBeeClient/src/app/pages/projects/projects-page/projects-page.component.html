@@ -37,7 +37,7 @@
       <tr mat-row (click)="onRowClick(row)" *matRowDef="let row; columns: displayedColumns"></tr>
 
       <tr class="mat-row" *matNoDataRow>
-        @if (input.value !== '') {
+        @if (input.value !== "") {
           <td class="mat-cell" colspan="3">No data matching the filter "{{ input.value }}"</td>
         } @else {
           <td class="mat-cell" colspan="3">No available projects</td>
@@ -45,12 +45,19 @@
       </tr>
     </table>
 
-    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of projects"></mat-paginator>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 100]"
+      aria-label="Select page of projects"
+    ></mat-paginator>
   </div>
 
   @if (getAllProjectsResourceError()) {
     <div style="margin: 1rem" class="center-column">
-      <app-error-state style="width: 400px" [error]="getAllProjectsResourceError()!" (retry)="getAllProjectsResource.reload()"></app-error-state>
+      <app-error-state
+        style="width: 400px"
+        [error]="getAllProjectsResourceError()!"
+        (retry)="getAllProjectsResource.reload()"
+      ></app-error-state>
     </div>
   }
 </div>

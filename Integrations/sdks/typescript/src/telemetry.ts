@@ -3,10 +3,7 @@ import { resourceFromAttributes } from "@opentelemetry/resources";
 import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-http";
-import {
-  ConsoleMetricExporter,
-  PeriodicExportingMetricReader,
-} from "@opentelemetry/sdk-metrics";
+import { ConsoleMetricExporter, PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
 import { ConsoleSpanExporter } from "@opentelemetry/sdk-trace";
 import { getNodeAutoInstrumentations } from "@opentelemetry/auto-instrumentations-node";
 import { httpInstrumentationMiddleware } from "@hono/otel";
@@ -19,15 +16,11 @@ export interface TelemetryOptions {
   readonly consoleExporterEnabled?: boolean;
 }
 
-export function createTelemetrySdk(
-  options: TelemetryOptions = {},
-): NodeSDK | null {
+export function createTelemetrySdk(options: TelemetryOptions = {}): NodeSDK | null {
   const isEnabled =
     options.enabled ??
     (process.env.SCRIPTBEE__TELEMETRY__ENABLED
-      ? ["true", "1", "yes"].includes(
-          process.env.SCRIPTBEE__TELEMETRY__ENABLED.toLowerCase(),
-        )
+      ? ["true", "1", "yes"].includes(process.env.SCRIPTBEE__TELEMETRY__ENABLED.toLowerCase())
       : true);
 
   if (!isEnabled) {

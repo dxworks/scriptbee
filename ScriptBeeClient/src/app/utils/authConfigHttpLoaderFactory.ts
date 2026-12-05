@@ -1,7 +1,7 @@
-import { map, Observable } from 'rxjs';
-import { OpenIdConfiguration, StsConfigHttpLoader } from 'angular-auth-oidc-client';
-import { ConfigService } from '../services/auth/config-auth.service';
-import { inject } from '@angular/core';
+import { map, Observable } from "rxjs";
+import { OpenIdConfiguration, StsConfigHttpLoader } from "angular-auth-oidc-client";
+import { ConfigService } from "../services/auth/config-auth.service";
+import { inject } from "@angular/core";
 
 export const httpLoaderFactory = () => {
   const configService = inject(ConfigService);
@@ -14,11 +14,11 @@ export const httpLoaderFactory = () => {
       scope: config.scope,
       redirectUrl: `${window.location.origin}/projects`,
       postLogoutRedirectUri: `${window.location.origin}/login`,
-      responseType: 'code',
+      responseType: "code",
       silentRenew: true,
       useRefreshToken: true,
-      secureRoutes: ['/api/'],
-    }))
+      secureRoutes: ["/api/"],
+    })),
   );
 
   return new StsConfigHttpLoader(config$);

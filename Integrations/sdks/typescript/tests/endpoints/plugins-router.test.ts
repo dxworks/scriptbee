@@ -1,8 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  invalidPluginError,
-  pluginInstallationError,
-} from "../../src/abstractions/errors.js";
+import { invalidPluginError, pluginInstallationError } from "../../src/abstractions/errors.js";
 import type { GetInstalledPluginsUseCase } from "../../src/abstractions/get-installed-plugins-use-case.js";
 import {
   success,
@@ -17,35 +14,33 @@ function createRouter(overrides?: {
   installPlugin?: InstallPluginUseCase;
   uninstallPlugin?: UninstallPluginUseCase;
 }) {
-  const getInstalledPlugins: GetInstalledPluginsUseCase =
-    overrides?.getInstalledPlugins ?? {
-      get: vi.fn().mockReturnValue([
-        {
-          id: { name: "test-plugin", version: "1.0.0" },
-          folderPath: "/plugins/test-plugin",
-          manifest: {
-            apiVersion: "1.0.0",
-            name: "test-plugin",
-            description: "Test plugin",
-            author: "ScriptBee",
-            extensionPoints: [
-              {
-                kind: PluginKind.LOADER,
-                name: "CustomLoader",
-                description: "Loader",
-              },
-            ],
-          },
+  const getInstalledPlugins: GetInstalledPluginsUseCase = overrides?.getInstalledPlugins ?? {
+    get: vi.fn().mockReturnValue([
+      {
+        id: { name: "test-plugin", version: "1.0.0" },
+        folderPath: "/plugins/test-plugin",
+        manifest: {
+          apiVersion: "1.0.0",
+          name: "test-plugin",
+          description: "Test plugin",
+          author: "ScriptBee",
+          extensionPoints: [
+            {
+              kind: PluginKind.LOADER,
+              name: "CustomLoader",
+              description: "Loader",
+            },
+          ],
         },
-      ]),
-    };
+      },
+    ]),
+  };
   const installPlugin: InstallPluginUseCase = overrides?.installPlugin ?? {
     installPlugin: vi.fn().mockReturnValue(success()),
   };
-  const uninstallPlugin: UninstallPluginUseCase =
-    overrides?.uninstallPlugin ?? {
-      uninstallPlugin: vi.fn(),
-    };
+  const uninstallPlugin: UninstallPluginUseCase = overrides?.uninstallPlugin ?? {
+    uninstallPlugin: vi.fn(),
+  };
 
   const router = makePluginsRouter({
     getInstalledPlugins: () => getInstalledPlugins,
@@ -95,9 +90,7 @@ describe("makePluginsRouter", () => {
     const installPlugin: InstallPluginUseCase = {
       installPlugin: vi
         .fn()
-        .mockReturnValue(
-          invalidPluginError({ name: "bad-plugin", version: "0.0.0" }),
-        ),
+        .mockReturnValue(invalidPluginError({ name: "bad-plugin", version: "0.0.0" })),
     };
     const { router } = createRouter({ installPlugin });
 
@@ -120,9 +113,7 @@ describe("makePluginsRouter", () => {
     const installPlugin: InstallPluginUseCase = {
       installPlugin: vi
         .fn()
-        .mockReturnValue(
-          pluginInstallationError({ name: "err-plugin", version: "1.0.0" }),
-        ),
+        .mockReturnValue(pluginInstallationError({ name: "err-plugin", version: "1.0.0" })),
     };
     const { router } = createRouter({ installPlugin });
 

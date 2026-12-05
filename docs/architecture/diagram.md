@@ -1,6 +1,6 @@
 ﻿# Architecture Diagram
 
-![architecture_diagram](../assets/ScriptBeeArchitecture.svg 'Architecture Diagram')
+![architecture_diagram](../assets/ScriptBeeArchitecture.svg "Architecture Diagram")
 
 The OIDC provider can be any provider that supports the OpenID Connect protocol, such as Azure AD, Auth0, or Keycloak.
 

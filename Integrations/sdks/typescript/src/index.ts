@@ -18,14 +18,8 @@ export type {
 } from "./abstractions/install-plugin-use-case.js";
 export { success } from "./abstractions/install-plugin-use-case.js";
 export type { UninstallPluginUseCase } from "./abstractions/uninstall-plugin-use-case.js";
-export type {
-  InvalidPluginError,
-  PluginInstallationError,
-} from "./abstractions/errors.js";
-export {
-  invalidPluginError,
-  pluginInstallationError,
-} from "./abstractions/errors.js";
+export type { InvalidPluginError, PluginInstallationError } from "./abstractions/errors.js";
+export { invalidPluginError, pluginInstallationError } from "./abstractions/errors.js";
 
 export type {
   AnalysisId,
@@ -42,18 +36,8 @@ export type {
   ContextGraphResult,
   ContextSlice,
 } from "./domain/context.js";
-export type {
-  FileId,
-  InstanceId,
-  ProjectId,
-  ScriptId,
-} from "./domain/project.js";
-export type {
-  Plugin,
-  PluginExtensionPoint,
-  PluginId,
-  PluginManifest,
-} from "./domain/plugins.js";
+export type { FileId, InstanceId, ProjectId, ScriptId } from "./domain/project.js";
+export type { Plugin, PluginExtensionPoint, PluginId, PluginManifest } from "./domain/plugins.js";
 export { PluginKind } from "./domain/plugins.js";
 
 export type { AnalysisResultService } from "./results/analysis-result-service.js";

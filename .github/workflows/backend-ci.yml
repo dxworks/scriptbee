@@ -2,24 +2,24 @@ name: Backend CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
     paths:
-      - 'ScriptBeeWebApp/**'
-      - 'Plugins/**'
-      - '!Plugins/UI/**'
-      - 'Integrations/MCP/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - '.github/workflows/backend-ci.yml'
+      - "ScriptBeeWebApp/**"
+      - "Plugins/**"
+      - "!Plugins/UI/**"
+      - "Integrations/MCP/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
-      - 'ScriptBeeWebApp/**'
-      - 'Plugins/**'
-      - '!Plugins/UI/**'
-      - 'Integrations/MCP/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - '.github/workflows/backend-ci.yml'
+      - "ScriptBeeWebApp/**"
+      - "Plugins/**"
+      - "!Plugins/UI/**"
+      - "Integrations/MCP/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/backend-ci.yml"
 
 jobs:
   build-and-test:
@@ -33,7 +33,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '11.0.x'
+          dotnet-version: "11.0.x"
 
       - name: Restore dependencies
         run: dotnet restore ScriptBee.slnx

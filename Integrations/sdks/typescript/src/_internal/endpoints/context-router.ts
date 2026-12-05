@@ -1,12 +1,12 @@
-import {Hono} from "hono";
-import type {ClearContextUseCase} from "../../abstractions/clear-context-use-case.js";
-import type {GenerateClassesUseCase} from "../../abstractions/generate-classes-use-case.js";
-import type {GetContextGraphUseCase} from "../../abstractions/get-context-graph-use-case.js";
-import type {GetContextUseCase} from "../../abstractions/get-context-use-case.js";
-import type {LinkContextUseCase} from "../../abstractions/link-context-use-case.js";
-import type {LoadContextUseCase} from "../../abstractions/load-context-use-case.js";
-import type {FileId} from "../../domain/project.js";
-import {FileBundler} from "../../file-bundler.js";
+import { Hono } from "hono";
+import type { ClearContextUseCase } from "../../abstractions/clear-context-use-case.js";
+import type { GenerateClassesUseCase } from "../../abstractions/generate-classes-use-case.js";
+import type { GetContextGraphUseCase } from "../../abstractions/get-context-graph-use-case.js";
+import type { GetContextUseCase } from "../../abstractions/get-context-use-case.js";
+import type { LinkContextUseCase } from "../../abstractions/link-context-use-case.js";
+import type { LoadContextUseCase } from "../../abstractions/load-context-use-case.js";
+import type { FileId } from "../../domain/project.js";
+import { FileBundler } from "../../file-bundler.js";
 import {
   webContextGraphEdgeFromDomain,
   webContextGraphNodeFromDomain,
@@ -37,10 +37,7 @@ export function makeContextRouter(options: {
     const parsed = WebLoadContextCommandSchema.safeParse(body);
 
     if (!parsed.success) {
-      return c.json(
-        { title: "Validation Failed", detail: parsed.error.message },
-        400,
-      );
+      return c.json({ title: "Validation Failed", detail: parsed.error.message }, 400);
     }
 
     const filesToLoad: Record<string, FileId[]> = {};
@@ -57,10 +54,7 @@ export function makeContextRouter(options: {
     const parsed = WebLinkContextCommandSchema.safeParse(body);
 
     if (!parsed.success) {
-      return c.json(
-        { title: "Validation Failed", detail: parsed.error.message },
-        400,
-      );
+      return c.json({ title: "Validation Failed", detail: parsed.error.message }, 400);
     }
 
     await options.linkContext().link(parsed.data.linkerIds);
@@ -98,15 +92,10 @@ export function makeContextRouter(options: {
     const parsed = WebGenerateClassesRequestSchema.safeParse(body);
 
     if (!parsed.success) {
-      return c.json(
-        { title: "Validation Failed", detail: parsed.error.message },
-        400,
-      );
+      return c.json({ title: "Validation Failed", detail: parsed.error.message }, 400);
     }
 
-    const files = await options
-      .generateClasses()
-      .generateClasses(parsed.data.languages ?? []);
+    const files = await options.generateClasses().generateClasses(parsed.data.languages ?? []);
     const bundle = fileBundler.writeToBuffer(files);
     const responseBody = new ArrayBuffer(bundle.byteLength);
     new Uint8Array(responseBody).set(bundle);

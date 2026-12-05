@@ -1,13 +1,13 @@
-import { Directive, EventEmitter, HostListener, Output } from '@angular/core';
+import { Directive, EventEmitter, HostListener, Output } from "@angular/core";
 
 @Directive({
-  selector: '[appFileDrop]',
+  selector: "[appFileDrop]",
 })
 export class FileDropDirective {
   @Output() filesDropped = new EventEmitter<FileList>();
   @Output() filesHovered = new EventEmitter<boolean>();
 
-  @HostListener('drop', ['$event'])
+  @HostListener("drop", ["$event"])
   onDrop($event: DragEvent) {
     $event.preventDefault();
 
@@ -16,13 +16,13 @@ export class FileDropDirective {
     this.filesHovered.emit(false);
   }
 
-  @HostListener('dragover', ['$event'])
+  @HostListener("dragover", ["$event"])
   onDragOver($event: Event) {
     $event.preventDefault();
     this.filesHovered.emit(true);
   }
 
-  @HostListener('dragleave', ['$event'])
+  @HostListener("dragleave", ["$event"])
   onDragLeave($event: Event) {
     $event.preventDefault();
     this.filesHovered.emit(false);

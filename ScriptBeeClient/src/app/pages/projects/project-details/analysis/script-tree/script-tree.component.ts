@@ -1,29 +1,39 @@
-import { Component, computed, inject, input, output, signal, viewChild } from '@angular/core';
-import { MatIconButton } from '@angular/material/button';
-import { MatTooltip } from '@angular/material/tooltip';
-import { MatIcon } from '@angular/material/icon';
-import { FetchResult, LazyFileTreeComponent } from '../../../../../components/tree/lazy-file-tree/lazy-file-tree.component';
-import { ProjectFile, ProjectFileNode } from '../../../../../types/project';
-import { MatDialog } from '@angular/material/dialog';
-import { CreateScriptDialogComponent } from './create-script-dialog/create-script-dialog.component';
-import { LoadingProgressBarComponent } from '../../../../../components/loading-progress-bar/loading-progress-bar.component';
-import { ProjectStructureService } from '../../../../../services/projects/project-structure.service';
-import { finalize, map } from 'rxjs';
-import { convertError } from '../../../../../utils/api';
-import { TreeAction, TreeNode } from '../../../../../types/tree-node';
-import { RenameFileDialog } from '../../../../../components/dialogs/rename-file-dialog/rename-file-dialog.component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { ProjectLiveUpdatesService } from '../../../../../services/projects/project-live-updates.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { PermissionsService } from '../../../../../services/auth/permissions.service';
-import { HasPermissionDirective } from '../../../../../directives/has-permission.directive';
+import { Component, computed, inject, input, output, signal, viewChild } from "@angular/core";
+import { MatIconButton } from "@angular/material/button";
+import { MatTooltip } from "@angular/material/tooltip";
+import { MatIcon } from "@angular/material/icon";
+import {
+  FetchResult,
+  LazyFileTreeComponent,
+} from "../../../../../components/tree/lazy-file-tree/lazy-file-tree.component";
+import { ProjectFile, ProjectFileNode } from "../../../../../types/project";
+import { MatDialog } from "@angular/material/dialog";
+import { CreateScriptDialogComponent } from "./create-script-dialog/create-script-dialog.component";
+import { LoadingProgressBarComponent } from "../../../../../components/loading-progress-bar/loading-progress-bar.component";
+import { ProjectStructureService } from "../../../../../services/projects/project-structure.service";
+import { finalize, map } from "rxjs";
+import { convertError } from "../../../../../utils/api";
+import { TreeAction, TreeNode } from "../../../../../types/tree-node";
+import { RenameFileDialog } from "../../../../../components/dialogs/rename-file-dialog/rename-file-dialog.component";
+import { HttpErrorResponse } from "@angular/common/http";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { ProjectLiveUpdatesService } from "../../../../../services/projects/project-live-updates.service";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { PermissionsService } from "../../../../../services/auth/permissions.service";
+import { HasPermissionDirective } from "../../../../../directives/has-permission.directive";
 
 @Component({
-  selector: 'app-script-tree',
-  templateUrl: './script-tree.component.html',
-  styleUrls: ['./script-tree.component.scss'],
-  imports: [MatIconButton, MatTooltip, MatIcon, LazyFileTreeComponent, LoadingProgressBarComponent, HasPermissionDirective],
+  selector: "app-script-tree",
+  templateUrl: "./script-tree.component.html",
+  styleUrls: ["./script-tree.component.scss"],
+  imports: [
+    MatIconButton,
+    MatTooltip,
+    MatIcon,
+    LazyFileTreeComponent,
+    LoadingProgressBarComponent,
+    HasPermissionDirective,
+  ],
 })
 export class ScriptTreeComponent {
   projectId = input.required<string>();
@@ -38,20 +48,20 @@ export class ScriptTreeComponent {
   actions = computed<TreeAction<ProjectFileNode>[]>(() => {
     const actions: TreeAction<ProjectFileNode>[] = [];
 
-    if (this.permissionsService.hasPermission('script:delete')) {
+    if (this.permissionsService.hasPermission("script:delete")) {
       actions.push({
-        label: 'Delete',
-        icon: 'delete',
-        type: 'all',
+        label: "Delete",
+        icon: "delete",
+        type: "all",
         callback: (node) => this.deleteNode(node.data),
       });
     }
 
-    if (this.permissionsService.hasPermission('script:edit')) {
+    if (this.permissionsService.hasPermission("script:edit")) {
       actions.push({
-        label: 'Rename',
-        icon: 'edit',
-        type: 'file',
+        label: "Rename",
+        icon: "edit",
+        type: "file",
         callback: (node) => this.renameFile(node.data),
       });
     }
@@ -73,16 +83,18 @@ export class ScriptTreeComponent {
   constructor() {
     this.projectLiveUpdatesService.scriptUpdated$.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event.projectId === this.projectId()) {
-        this.projectStructureService.getProjectScript(this.projectId(), event.scriptId).subscribe((script) => {
-          this.lazyTree().updateNode(event.scriptId, (oldNode) => ({
-            ...oldNode,
-            data: {
-              ...oldNode.data,
-              name: script.name,
-              path: script.path,
-            },
-          }));
-        });
+        this.projectStructureService
+          .getProjectScript(this.projectId(), event.scriptId)
+          .subscribe((script) => {
+            this.lazyTree().updateNode(event.scriptId, (oldNode) => ({
+              ...oldNode,
+              data: {
+                ...oldNode.data,
+                name: script.name,
+                path: script.path,
+              },
+            }));
+          });
       }
     });
 
@@ -100,15 +112,17 @@ export class ScriptTreeComponent {
   }
 
   fetchData = (parentId: string | null, offset: number, limit: number) => {
-    return this.projectStructureService.getProjectFiles(this.projectId(), parentId || undefined, offset, limit).pipe(
-      map((response) => {
-        const fetchResult: FetchResult<ProjectFileNode> = {
-          data: response.data.map((d) => ({ data: d })),
-          totalCount: response.totalCount,
-        };
-        return fetchResult;
-      })
-    );
+    return this.projectStructureService
+      .getProjectFiles(this.projectId(), parentId || undefined, offset, limit)
+      .pipe(
+        map((response) => {
+          const fetchResult: FetchResult<ProjectFileNode> = {
+            data: response.data.map((d) => ({ data: d })),
+            totalCount: response.totalCount,
+          };
+          return fetchResult;
+        }),
+      );
   };
 
   onCreateNewScriptButtonClick() {
@@ -151,26 +165,30 @@ export class ScriptTreeComponent {
         return;
       }
 
-      this.projectStructureService.updateProjectScript(this.projectId(), node.id, newName, undefined).subscribe({
-        next: (updatedScript) => {
-          this.lazyTree().updateNode(node.id, (oldNode) => ({
-            ...oldNode,
-            data: {
-              ...oldNode.data,
-              name: updatedScript.name,
-            },
-          }));
-        },
-        error: (errorResponse: HttpErrorResponse) => {
-          const error = convertError(errorResponse);
-          this.snackbar.open(`Could not rename script because ${error?.title}`, 'Dismiss', { duration: 4000 });
-        },
-      });
+      this.projectStructureService
+        .updateProjectScript(this.projectId(), node.id, newName, undefined)
+        .subscribe({
+          next: (updatedScript) => {
+            this.lazyTree().updateNode(node.id, (oldNode) => ({
+              ...oldNode,
+              data: {
+                ...oldNode.data,
+                name: updatedScript.name,
+              },
+            }));
+          },
+          error: (errorResponse: HttpErrorResponse) => {
+            const error = convertError(errorResponse);
+            this.snackbar.open(`Could not rename script because ${error?.title}`, "Dismiss", {
+              duration: 4000,
+            });
+          },
+        });
     });
   }
 
   onNodeClick(node: TreeNode<ProjectFileNode>) {
-    if (node.data.type === 'file') {
+    if (node.data.type === "file") {
       this.fileSelected.emit(node.data);
     }
   }

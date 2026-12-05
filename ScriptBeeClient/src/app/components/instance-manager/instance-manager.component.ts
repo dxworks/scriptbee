@@ -1,22 +1,31 @@
-import { Component, computed, effect, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ProjectStateService } from '../../services/projects/project-state.service';
-import { InstanceInfo, InstanceStatus } from '../../types/instance';
-import { ConfirmationDialogComponent } from '../dialogs/confirmation-dialog/confirmation-dialog.component';
-import { InstanceAllocationService } from '../../services/instances/instance-allocation.service';
-import { HasPermissionDirective } from '../../directives/has-permission.directive';
+import { Component, computed, effect, inject } from "@angular/core";
+import { DatePipe } from "@angular/common";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatMenuModule } from "@angular/material/menu";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { ProjectStateService } from "../../services/projects/project-state.service";
+import { InstanceInfo, InstanceStatus } from "../../types/instance";
+import { ConfirmationDialogComponent } from "../dialogs/confirmation-dialog/confirmation-dialog.component";
+import { InstanceAllocationService } from "../../services/instances/instance-allocation.service";
+import { HasPermissionDirective } from "../../directives/has-permission.directive";
 
 @Component({
-  selector: 'app-instance-manager',
-  imports: [MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule, MatDividerModule, MatDialogModule, DatePipe, HasPermissionDirective],
-  templateUrl: './instance-manager.component.html',
-  styleUrls: ['./instance-manager.component.scss'],
+  selector: "app-instance-manager",
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatTooltipModule,
+    MatDividerModule,
+    MatDialogModule,
+    DatePipe,
+    HasPermissionDirective,
+  ],
+  templateUrl: "./instance-manager.component.html",
+  styleUrls: ["./instance-manager.component.scss"],
 })
 export class InstanceManagerComponent {
   private instanceAllocationService = inject(InstanceAllocationService);
@@ -43,16 +52,16 @@ export class InstanceManagerComponent {
 
   getStatusIcon(status: InstanceStatus): string {
     switch (status) {
-      case 'Running':
-        return 'check_circle';
-      case 'Allocating':
-        return 'pending';
-      case 'Deallocating':
-        return 'delete_sweep';
-      case 'NotFound':
-        return 'error';
+      case "Running":
+        return "check_circle";
+      case "Allocating":
+        return "pending";
+      case "Deallocating":
+        return "delete_sweep";
+      case "NotFound":
+        return "error";
       default:
-        return 'help_outline';
+        return "help_outline";
     }
   }
 
@@ -71,9 +80,9 @@ export class InstanceManagerComponent {
       this.dialog
         .open(ConfirmationDialogComponent, {
           data: {
-            title: 'Deallocate Instance',
+            title: "Deallocate Instance",
             message: `Are you sure you want to deallocate instance ${instance.id.substring(0, 8)}?`,
-            confirmText: 'Deallocate',
+            confirmText: "Deallocate",
           },
         })
         .afterClosed()

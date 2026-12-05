@@ -9,7 +9,10 @@
       <mat-spinner></mat-spinner>
     </div>
   } @else if (pluginResource.error()) {
-    <app-error-state [error]="pluginResourceError()!" (retry)="pluginResource.reload()"></app-error-state>
+    <app-error-state
+      [error]="pluginResourceError()!"
+      (retry)="pluginResource.reload()"
+    ></app-error-state>
   } @else if (pluginResource.value()) {
     <app-plugin-details-header
       [plugin]="pluginResource.value()!"
@@ -17,23 +20,36 @@
       [latestVersion]="latestVersion()"
       [updateAvailable]="updateAvailable()"
       (install)="onInstallButtonClick()"
-      (uninstall)="onUninstallButtonClick()"></app-plugin-details-header>
+      (uninstall)="onUninstallButtonClick()"
+    ></app-plugin-details-header>
 
     <div class="details-content">
       <app-plugin-details-info [plugin]="pluginResource.value()!"></app-plugin-details-info>
 
-      @if (pluginResource.value()!.extensionPoints && pluginResource.value()!.extensionPoints!.length > 0) {
-        <app-plugin-details-extensions [extensions]="pluginResource.value()!.extensionPoints!"></app-plugin-details-extensions>
+      @if (
+        pluginResource.value()!.extensionPoints &&
+        pluginResource.value()!.extensionPoints!.length > 0
+      ) {
+        <app-plugin-details-extensions
+          [extensions]="pluginResource.value()!.extensionPoints!"
+        ></app-plugin-details-extensions>
       }
 
-      @if (pluginResource.value()!.type === 'Bundle' && pluginResource.value()!.bundleItems && pluginResource.value()!.bundleItems!.length > 0) {
-        <app-plugin-details-bundle-navigator [items]="pluginResource.value()!.bundleItems!"></app-plugin-details-bundle-navigator>
+      @if (
+        pluginResource.value()!.type === "Bundle" &&
+        pluginResource.value()!.bundleItems &&
+        pluginResource.value()!.bundleItems!.length > 0
+      ) {
+        <app-plugin-details-bundle-navigator
+          [items]="pluginResource.value()!.bundleItems!"
+        ></app-plugin-details-bundle-navigator>
       }
 
       <app-plugin-details-versions-table
         [versions]="pluginResource.value()!.versions"
         [installedVersion]="installedVersion()"
-        (installVersion)="onInstallButtonClick($event)"></app-plugin-details-versions-table>
+        (installVersion)="onInstallButtonClick($event)"
+      ></app-plugin-details-versions-table>
     </div>
   }
 </div>

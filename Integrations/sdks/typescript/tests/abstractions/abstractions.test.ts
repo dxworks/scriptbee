@@ -16,16 +16,10 @@ import type {
   RunAnalysisUseCase,
 } from "../../src/abstractions/run-analysis-use-case.js";
 import type { UninstallPluginUseCase } from "../../src/abstractions/uninstall-plugin-use-case.js";
-import {
-  invalidPluginError,
-  pluginInstallationError,
-} from "../../src/abstractions/errors.js";
+import { invalidPluginError, pluginInstallationError } from "../../src/abstractions/errors.js";
 import type { AnalysisInfo } from "../../src/domain/analysis.js";
 import type { SampleCodeFile } from "../../src/domain/code-generation.js";
-import type {
-  ContextGraphResult,
-  ContextSlice,
-} from "../../src/domain/context.js";
+import type { ContextGraphResult, ContextSlice } from "../../src/domain/context.js";
 import type { Plugin, PluginId } from "../../src/domain/plugins.js";
 import type { FileId } from "../../src/domain/project.js";
 
@@ -65,11 +59,7 @@ class StubClearContext implements ClearContextUseCase {
 }
 
 class StubGetContextGraph implements GetContextGraphUseCase {
-  searchNodes(
-    _query: string,
-    _offset: number,
-    _limit: number,
-  ): ContextGraphResult {
+  searchNodes(_query: string, _offset: number, _limit: number): ContextGraphResult {
     return { nodes: [], edges: [] };
   }
 
@@ -130,9 +120,7 @@ describe("LoadContextUseCase", () => {
 
 describe("LinkContextUseCase", () => {
   it("resolves without error from stub", async () => {
-    await expect(
-      new StubLinkContext().link(["linker-1"]),
-    ).resolves.toBeUndefined();
+    await expect(new StubLinkContext().link(["linker-1"])).resolves.toBeUndefined();
   });
 });
 
@@ -157,9 +145,7 @@ describe("GetContextGraphUseCase", () => {
 
 describe("GenerateClassesUseCase", () => {
   it("returns empty list from stub", async () => {
-    const result = await new StubGenerateClasses().generateClasses([
-      "typescript",
-    ]);
+    const result = await new StubGenerateClasses().generateClasses(["typescript"]);
     expect(result).toEqual([]);
   });
 });
@@ -181,9 +167,7 @@ describe("InstallPluginUseCase", () => {
 
   it("returns InvalidPluginError result", () => {
     const pluginId = { name: "p", version: "bad" };
-    const result = new StubInstallPlugin(
-      invalidPluginError(pluginId),
-    ).installPlugin(pluginId);
+    const result = new StubInstallPlugin(invalidPluginError(pluginId)).installPlugin(pluginId);
     expect(result._tag).toBe("InvalidPluginError");
     if (result._tag === "InvalidPluginError") {
       expect(result.id).toEqual(pluginId);
@@ -192,9 +176,7 @@ describe("InstallPluginUseCase", () => {
 
   it("returns PluginInstallationError result", () => {
     const pluginId = { name: "p", version: "1.0" };
-    const result = new StubInstallPlugin(
-      pluginInstallationError(pluginId),
-    ).installPlugin(pluginId);
+    const result = new StubInstallPlugin(pluginInstallationError(pluginId)).installPlugin(pluginId);
     expect(result._tag).toBe("PluginInstallationError");
   });
 });

@@ -1,7 +1,11 @@
 <div>
   @for (parameter of parametersWithErrors(); track parameter.index) {
     <div class="parameter-item">
-      <app-script-parameter [parameter]="parameter" (parameterChange)="onParameterChange($event)" (delete)="onParameterDelete($event)" />
+      <app-script-parameter
+        [parameter]="parameter"
+        (parameterChange)="onParameterChange($event)"
+        (delete)="onParameterDelete($event)"
+      />
       <mat-divider />
     </div>
   }

@@ -1,9 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { success } from "../src/abstractions/install-plugin-use-case.js";
-import {
-  createAnalysisSdkRouter,
-  type AnalysisSdkContainer,
-} from "../src/extensions.js";
+import { createAnalysisSdkRouter, type AnalysisSdkContainer } from "../src/extensions.js";
 
 describe("createAnalysisSdkRouter", () => {
   it("assembles all routers and serves endpoints via the container", async () => {

@@ -24,10 +24,7 @@ export function makePluginsRouter(options: {
       const parsed = WebInstallPluginCommandSchema.safeParse(body);
 
       if (!parsed.success) {
-        return c.json(
-          { title: "Validation Failed", detail: parsed.error.message },
-          400,
-        );
+        return c.json({ title: "Validation Failed", detail: parsed.error.message }, 400);
       }
 
       const pluginId = {

@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import {nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 const props = defineProps({
   specUrl: {
@@ -18,11 +18,11 @@ let redocModule;
 let themeObserver;
 
 function isDark() {
-  return document.documentElement.classList.contains('dark');
+  return document.documentElement.classList.contains("dark");
 }
 
 function loadRedoc() {
-  redocModule ??= import('redoc/bundles/redoc.standalone.js');
+  redocModule ??= import("redoc/bundles/redoc.standalone.js");
   return redocModule;
 }
 
@@ -30,30 +30,30 @@ async function renderRedoc() {
   if (!container.value) return;
 
   redocRoot?.unmount();
-  container.value.innerHTML = '';
+  container.value.innerHTML = "";
 
   const Redoc = await loadRedoc();
 
   const theme = isDark()
     ? {
         colors: {
-          primary: { main: '#60a5fa' },
-          text: { primary: '#e5e7eb' },
+          primary: { main: "#60a5fa" },
+          text: { primary: "#e5e7eb" },
           http: {
-            get: '#4ade80',
-            post: '#60a5fa',
-            put: '#facc15',
-            delete: '#f87171',
+            get: "#4ade80",
+            post: "#60a5fa",
+            put: "#facc15",
+            delete: "#f87171",
           },
           responses: {
-            success: { color: '#4ade80' },
-            error: { color: '#f87171' },
+            success: { color: "#4ade80" },
+            error: { color: "#f87171" },
           },
-          background: { main: '#0f172a' },
+          background: { main: "#0f172a" },
         },
         typography: {
-          fontSize: '14px',
-          lineHeight: '1.6em',
+          fontSize: "14px",
+          lineHeight: "1.6em",
         },
       }
     : {};
@@ -84,7 +84,7 @@ onMounted(async () => {
 
   themeObserver.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class'],
+    attributeFilter: ["class"],
   });
 });
 

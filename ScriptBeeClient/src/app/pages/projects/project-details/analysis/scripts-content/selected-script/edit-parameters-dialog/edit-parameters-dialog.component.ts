@@ -1,14 +1,20 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { ScriptParameter } from '../../../../../../../types/script-types';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatSelectModule } from '@angular/material/select';
-import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
-import { ScriptParametersListComponent } from '../../../../../../../components/script-parameters-list/script-parameters-list.component';
-import { ProjectStructureService } from '../../../../../../../services/projects/project-structure.service';
-import { LoadingProgressBarComponent } from '../../../../../../../components/loading-progress-bar/loading-progress-bar.component';
-import { finalize } from 'rxjs';
+import { Component, computed, inject, signal } from "@angular/core";
+import {
+  MAT_DIALOG_DATA,
+  MatDialogActions,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from "@angular/material/dialog";
+import { ScriptParameter } from "../../../../../../../types/script-types";
+import { MatExpansionModule } from "@angular/material/expansion";
+import { MatSelectModule } from "@angular/material/select";
+import { MatButtonModule } from "@angular/material/button";
+import { FormsModule } from "@angular/forms";
+import { ScriptParametersListComponent } from "../../../../../../../components/script-parameters-list/script-parameters-list.component";
+import { ProjectStructureService } from "../../../../../../../services/projects/project-structure.service";
+import { LoadingProgressBarComponent } from "../../../../../../../components/loading-progress-bar/loading-progress-bar.component";
+import { finalize } from "rxjs";
 
 export interface EditParametersDialogData {
   projectId: string;
@@ -17,9 +23,9 @@ export interface EditParametersDialogData {
 }
 
 @Component({
-  selector: 'app-edit-parameters-dialog',
-  templateUrl: './edit-parameters-dialog.component.html',
-  styleUrls: ['./edit-parameters-dialog.component.scss'],
+  selector: "app-edit-parameters-dialog",
+  templateUrl: "./edit-parameters-dialog.component.html",
+  styleUrls: ["./edit-parameters-dialog.component.scss"],
   imports: [
     MatDialogTitle,
     MatDialogContent,
