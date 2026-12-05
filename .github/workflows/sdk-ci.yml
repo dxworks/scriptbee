@@ -92,6 +92,9 @@ jobs:
             - cwd: .
             - cwd: Integrations/sdks/typescript
 
+      - name: Format check
+        run: vp fmt --check
+
       - name: Lint
         run: vp lint
 

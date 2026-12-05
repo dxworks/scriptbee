@@ -32,6 +32,9 @@ jobs:
             - cwd: .
             - cwd: ./Integrations/VS-Code
 
+      - name: Format check
+        run: vp fmt --check
+
       - name: Lint
         run: vp lint
 
