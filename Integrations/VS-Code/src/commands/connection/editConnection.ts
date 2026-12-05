@@ -1,10 +1,10 @@
-import * as vscode from 'vscode';
-import {connectionService} from '../../services/connectionService';
-import {Connection} from '../../utils/storage';
-import {COMMAND_REFRESH_UI} from '../commandIds';
-import {CommandConnectionArg, getConnectionId} from '../commandUtils';
-import {showErrorWithCopy} from '../../utils/errorUtils';
-import {logger} from '../../utils/logger';
+import * as vscode from "vscode";
+import { connectionService } from "../../services/connectionService";
+import { Connection } from "../../utils/storage";
+import { COMMAND_REFRESH_UI } from "../commandIds";
+import { CommandConnectionArg, getConnectionId } from "../commandUtils";
+import { showErrorWithCopy } from "../../utils/errorUtils";
+import { logger } from "../../utils/logger";
 
 export async function editConnection(connectionArg: CommandConnectionArg) {
   const connections = await connectionService.getConnections();
@@ -22,7 +22,7 @@ export async function editConnection(connectionArg: CommandConnectionArg) {
     }));
 
     const selected = await vscode.window.showQuickPick(items, {
-      placeHolder: 'Select a connection to edit',
+      placeHolder: "Select a connection to edit",
     });
 
     if (selected) {
@@ -32,15 +32,15 @@ export async function editConnection(connectionArg: CommandConnectionArg) {
 
   if (!connection) {
     if (connections.length === 0) {
-      vscode.window.showInformationMessage('No connections available to edit.');
+      vscode.window.showInformationMessage("No connections available to edit.");
     }
     return;
   }
 
   const newName = await vscode.window.showInputBox({
-    prompt: 'Edit connection name',
+    prompt: "Edit connection name",
     value: connection.name,
-    validateInput: (value) => (value ? null : 'Name is required'),
+    validateInput: (value) => (value ? null : "Name is required"),
   });
 
   if (newName === undefined) {
@@ -48,14 +48,14 @@ export async function editConnection(connectionArg: CommandConnectionArg) {
   }
 
   const newUrl = await vscode.window.showInputBox({
-    prompt: 'Edit ScriptBee URL',
+    prompt: "Edit ScriptBee URL",
     value: connection.url,
     validateInput: (value) => {
       try {
         new URL(value);
         return null;
       } catch {
-        return 'Invalid URL';
+        return "Invalid URL";
       }
     },
   });
@@ -72,6 +72,6 @@ export async function editConnection(connectionArg: CommandConnectionArg) {
     vscode.commands.executeCommand(COMMAND_REFRESH_UI);
   } catch (error) {
     logger.error(`Failed to update connection "${newName}"`, error);
-    await showErrorWithCopy('Failed to update connection', error);
+    await showErrorWithCopy("Failed to update connection", error);
   }
 }

@@ -1,10 +1,10 @@
-import * as vscode from 'vscode';
-import { connectionService } from '../../services/connectionService';
-import { generateClassesService } from '../../services/generateClassesService';
-import { Connection } from '../../utils/storage';
-import { CommandConnectionArg, getConnectionId } from '../commandUtils';
-import { logger } from '../../utils/logger';
-import { showErrorWithCopy } from '../../utils/errorUtils';
+import * as vscode from "vscode";
+import { connectionService } from "../../services/connectionService";
+import { generateClassesService } from "../../services/generateClassesService";
+import { Connection } from "../../utils/storage";
+import { CommandConnectionArg, getConnectionId } from "../commandUtils";
+import { logger } from "../../utils/logger";
+import { showErrorWithCopy } from "../../utils/errorUtils";
 
 export async function generateClasses(connectionArg?: CommandConnectionArg) {
   let connection: Connection | undefined;
@@ -18,7 +18,7 @@ export async function generateClasses(connectionArg?: CommandConnectionArg) {
   }
 
   if (!connection || !connection.projectId || !connection.instanceId) {
-    vscode.window.showErrorMessage('Please select a project and an instance first.');
+    vscode.window.showErrorMessage("Please select a project and an instance first.");
     return;
   }
 
@@ -26,13 +26,18 @@ export async function generateClasses(connectionArg?: CommandConnectionArg) {
     await vscode.window.withProgress(
       {
         location: vscode.ProgressLocation.Notification,
-        title: 'ScriptBee',
+        title: "ScriptBee",
         cancellable: false,
       },
       async (progress) => {
         progress.report({ message: `Generating classes for ${connection?.projectId}...` });
-        await generateClassesService.generate(connection!.url, connection!.projectId!, connection!.instanceId!, []);
-      }
+        await generateClassesService.generate(
+          connection!.url,
+          connection!.projectId!,
+          connection!.instanceId!,
+          [],
+        );
+      },
     );
 
     vscode.window.showInformationMessage(`Classes successfully generated in .generated folder.`);

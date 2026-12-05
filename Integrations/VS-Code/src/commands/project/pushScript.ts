@@ -1,14 +1,14 @@
-import * as vscode from 'vscode';
-import { scriptSyncService } from '../../services/scriptSyncService';
-import { showErrorWithCopy } from '../../utils/errorUtils';
-import { logger } from '../../utils/logger';
-import * as path from 'path';
+import * as vscode from "vscode";
+import { scriptSyncService } from "../../services/scriptSyncService";
+import { showErrorWithCopy } from "../../utils/errorUtils";
+import { logger } from "../../utils/logger";
+import * as path from "path";
 
 export async function pushScript(uri?: vscode.Uri) {
   const fileUri = uri || vscode.window.activeTextEditor?.document.uri;
 
   if (!fileUri) {
-    vscode.window.showErrorMessage('No file selected for push');
+    vscode.window.showErrorMessage("No file selected for push");
     return;
   }
 
@@ -30,6 +30,6 @@ export async function pushScript(uri?: vscode.Uri) {
         logger.error(`Failed to push script ${fileName}`, error);
         showErrorWithCopy(`Failed to push script ${fileName}`, error).catch(logger.error);
       }
-    }
+    },
   );
 }

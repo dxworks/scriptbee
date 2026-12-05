@@ -1,12 +1,17 @@
-import * as assert from 'assert';
-import axiosMockAdapter from 'axios-mock-adapter';
-import axiosInstance from '../../../api/axiosInstance';
-import { createScript, getProjectFiles, getScriptContent, updateScriptContent } from '../../../api/projectFiles';
+import * as assert from "assert";
+import axiosMockAdapter from "axios-mock-adapter";
+import axiosInstance from "../../../api/axiosInstance";
+import {
+  createScript,
+  getProjectFiles,
+  getScriptContent,
+  updateScriptContent,
+} from "../../../api/projectFiles";
 
-suite('Project Files API Test Suite', () => {
+suite("Project Files API Test Suite", () => {
   let mock: axiosMockAdapter;
-  const baseUrl = 'http://test-url';
-  const projectId = 'test-project';
+  const baseUrl = "http://test-url";
+  const projectId = "test-project";
 
   setup(() => {
     mock = new axiosMockAdapter(axiosInstance);
@@ -16,12 +21,12 @@ suite('Project Files API Test Suite', () => {
     mock.restore();
   });
 
-  test('getProjectFiles should fetch and return paginated files', async () => {
-    const parentId = 'folder-1';
+  test("getProjectFiles should fetch and return paginated files", async () => {
+    const parentId = "folder-1";
     const offset = 10;
     const limit = 20;
     const responseData = {
-      data: [{ id: 'file-1', name: 'script.cs', type: 'file', hasChildren: false }],
+      data: [{ id: "file-1", name: "script.cs", type: "file", hasChildren: false }],
       totalCount: 100,
       offset: 10,
       limit: 20,
@@ -39,10 +44,10 @@ suite('Project Files API Test Suite', () => {
     assert.deepStrictEqual(result, responseData);
   });
 
-  test('createScript should post script data and return new script data', async () => {
-    const path = 'folder/new-script.py';
-    const language = 'python';
-    const responseData = { id: 'new-id', name: 'new-script.py', path, language };
+  test("createScript should post script data and return new script data", async () => {
+    const path = "folder/new-script.py";
+    const language = "python";
+    const responseData = { id: "new-id", name: "new-script.py", path, language };
 
     mock.onPost(`/api/projects/${projectId}/scripts`).reply((config) => {
       const data = JSON.parse(config.data);
@@ -55,25 +60,25 @@ suite('Project Files API Test Suite', () => {
     assert.deepStrictEqual(result, responseData);
   });
 
-  test('updateScriptContent should put content with text/plain header', async () => {
-    const scriptId = 'script-1';
-    const content = 'new script content';
+  test("updateScriptContent should put content with text/plain header", async () => {
+    const scriptId = "script-1";
+    const content = "new script content";
 
     mock.onPut(`/api/projects/${projectId}/scripts/${scriptId}/content`).reply((config) => {
       assert.strictEqual(config.data, content);
-      assert.strictEqual(config.headers?.['Content-Type'], 'text/plain');
+      assert.strictEqual(config.headers?.["Content-Type"], "text/plain");
       return [204];
     });
 
     await updateScriptContent(baseUrl, projectId, scriptId, content);
   });
 
-  test('getScriptContent should fetch raw script text', async () => {
-    const scriptId = 'script-1';
-    const content = 'raw script content';
+  test("getScriptContent should fetch raw script text", async () => {
+    const scriptId = "script-1";
+    const content = "raw script content";
 
     mock.onGet(`/api/projects/${projectId}/scripts/${scriptId}/content`).reply((config) => {
-      assert.strictEqual(config.responseType, 'text');
+      assert.strictEqual(config.responseType, "text");
       return [200, content];
     });
 

@@ -1,12 +1,14 @@
-import * as vscode from 'vscode';
-import { connectionService } from '../services/connectionService';
-import { Connection } from '../utils/storage';
-import * as CommandIds from '../commands/commandIds';
-import { getProjectInstances, InstanceResponse } from '../api/instances';
+import * as vscode from "vscode";
+import { connectionService } from "../services/connectionService";
+import { Connection } from "../utils/storage";
+import * as CommandIds from "../commands/commandIds";
+import { getProjectInstances, InstanceResponse } from "../api/instances";
 
 export class ScriptBeeTreeDataProvider implements vscode.TreeDataProvider<ScriptBeeTreeItem> {
-  private _onDidChangeTreeData: vscode.EventEmitter<ScriptBeeTreeItem | undefined | void> = new vscode.EventEmitter<ScriptBeeTreeItem | undefined | void>();
-  readonly onDidChangeTreeData: vscode.Event<ScriptBeeTreeItem | undefined | void> = this._onDidChangeTreeData.event;
+  private _onDidChangeTreeData: vscode.EventEmitter<ScriptBeeTreeItem | undefined | void> =
+    new vscode.EventEmitter<ScriptBeeTreeItem | undefined | void>();
+  readonly onDidChangeTreeData: vscode.Event<ScriptBeeTreeItem | undefined | void> =
+    this._onDidChangeTreeData.event;
 
   refresh(): void {
     this._onDidChangeTreeData.fire();
@@ -31,7 +33,14 @@ export class ScriptBeeTreeDataProvider implements vscode.TreeDataProvider<Script
       if (connection.projectId) {
         items.push(new ProjectItem(connection.projectId, connection));
       } else {
-        items.push(new ActionItem('Select Project', CommandIds.COMMAND_SELECT_PROJECT, 'project', connection));
+        items.push(
+          new ActionItem(
+            "Select Project",
+            CommandIds.COMMAND_SELECT_PROJECT,
+            "project",
+            connection,
+          ),
+        );
       }
 
       return items;
@@ -47,10 +56,24 @@ export class ScriptBeeTreeDataProvider implements vscode.TreeDataProvider<Script
         if (activeInstance) {
           items.push(new InstanceItem(activeInstance, connection, true));
         } else {
-          items.push(new ActionItem('Select Instance', CommandIds.COMMAND_SELECT_INSTANCE, 'instance', connection));
+          items.push(
+            new ActionItem(
+              "Select Instance",
+              CommandIds.COMMAND_SELECT_INSTANCE,
+              "instance",
+              connection,
+            ),
+          );
         }
       } else {
-        items.push(new ActionItem('Select Instance', CommandIds.COMMAND_SELECT_INSTANCE, 'instance', connection));
+        items.push(
+          new ActionItem(
+            "Select Instance",
+            CommandIds.COMMAND_SELECT_INSTANCE,
+            "instance",
+            connection,
+          ),
+        );
       }
 
       return items;
@@ -64,7 +87,7 @@ export abstract class ScriptBeeTreeItem extends vscode.TreeItem {
   constructor(
     label: string,
     collapsibleState: vscode.TreeItemCollapsibleState,
-    public readonly connection?: Connection
+    public readonly connection?: Connection,
   ) {
     super(label, collapsibleState);
   }
@@ -73,12 +96,12 @@ export abstract class ScriptBeeTreeItem extends vscode.TreeItem {
 export class ConnectionItem extends ScriptBeeTreeItem {
   constructor(
     public readonly connection: Connection,
-    public readonly isActive: boolean
+    public readonly isActive: boolean,
   ) {
     super(connection.name, vscode.TreeItemCollapsibleState.Collapsed, connection);
     this.description = connection.url;
-    this.contextValue = isActive ? 'connectionActive' : 'connection';
-    this.iconPath = new vscode.ThemeIcon(isActive ? 'check' : 'link');
+    this.contextValue = isActive ? "connectionActive" : "connection";
+    this.iconPath = new vscode.ThemeIcon(isActive ? "check" : "link");
     if (isActive) {
       this.tooltip = `${connection.name} (Active)`;
     }
@@ -88,11 +111,11 @@ export class ConnectionItem extends ScriptBeeTreeItem {
 export class ProjectItem extends ScriptBeeTreeItem {
   constructor(
     public readonly projectId: string,
-    connection: Connection
+    connection: Connection,
   ) {
     super(`Project: ${projectId}`, vscode.TreeItemCollapsibleState.Collapsed, connection);
-    this.iconPath = new vscode.ThemeIcon('project');
-    this.contextValue = 'project';
+    this.iconPath = new vscode.ThemeIcon("project");
+    this.contextValue = "project";
   }
 }
 
@@ -100,12 +123,12 @@ export class InstanceItem extends ScriptBeeTreeItem {
   constructor(
     public readonly instance: InstanceResponse,
     connection: Connection,
-    public readonly isActive: boolean
+    public readonly isActive: boolean,
   ) {
     super(`Instance: ${instance.id}`, vscode.TreeItemCollapsibleState.None, connection);
     this.description = instance.status;
-    this.contextValue = 'instance';
-    this.iconPath = new vscode.ThemeIcon('database');
+    this.contextValue = "instance";
+    this.iconPath = new vscode.ThemeIcon("database");
   }
 }
 

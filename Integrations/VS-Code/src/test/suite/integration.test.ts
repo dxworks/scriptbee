@@ -1,9 +1,9 @@
-import * as assert from 'assert';
-import { connectionService } from '../../services/connectionService';
-import { projectService } from '../../services/projectService';
-import { storage } from '../../utils/storage';
+import * as assert from "assert";
+import { connectionService } from "../../services/connectionService";
+import { projectService } from "../../services/projectService";
+import { storage } from "../../utils/storage";
 
-suite('Integration Test Suite', () => {
+suite("Integration Test Suite", () => {
   setup(async () => {
     const mockContext: any = {
       globalState: {
@@ -21,9 +21,9 @@ suite('Integration Test Suite', () => {
     await storage.reset();
   });
 
-  test('Adding a connection should persist and show in tree', async () => {
-    const name = 'Test Connection';
-    const url = 'http://localhost:5000';
+  test("Adding a connection should persist and show in tree", async () => {
+    const name = "Test Connection";
+    const url = "http://localhost:5000";
 
     await connectionService.addConnection(name, url);
 
@@ -37,9 +37,9 @@ suite('Integration Test Suite', () => {
     assert.strictEqual(activeConnection?.id, connections[0].id);
   });
 
-  test('Switching connections should update active connection', async () => {
-    await connectionService.addConnection('Conn 1', 'http://url1');
-    const conn2 = await connectionService.addConnection('Conn 2', 'http://url2');
+  test("Switching connections should update active connection", async () => {
+    await connectionService.addConnection("Conn 1", "http://url1");
+    const conn2 = await connectionService.addConnection("Conn 2", "http://url2");
 
     await connectionService.setActiveConnection(conn2.id);
 
@@ -47,35 +47,35 @@ suite('Integration Test Suite', () => {
     assert.strictEqual(activeId, conn2.id);
   });
 
-  test('Selecting a project should persist in connection bundle', async () => {
-    const conn = await connectionService.addConnection('Conn 1', 'http://url1');
+  test("Selecting a project should persist in connection bundle", async () => {
+    const conn = await connectionService.addConnection("Conn 1", "http://url1");
     await connectionService.setActiveConnection(conn.id);
 
-    const projectId = 'project-123';
+    const projectId = "project-123";
     await projectService.setSelectedProject(conn.id, projectId);
 
     const activeConnection = await connectionService.getActiveConnection();
     assert.strictEqual(activeConnection?.projectId, projectId);
   });
 
-  test('Disassociating a project should clear the projectId', async () => {
-    const conn = await connectionService.addConnection('Conn 1', 'http://url1');
+  test("Disassociating a project should clear the projectId", async () => {
+    const conn = await connectionService.addConnection("Conn 1", "http://url1");
     await connectionService.setActiveConnection(conn.id);
 
-    await projectService.setSelectedProject(conn.id, 'some-project');
+    await projectService.setSelectedProject(conn.id, "some-project");
     await projectService.setSelectedProject(conn.id, undefined);
 
     const updatedConn = await connectionService.getActiveConnection();
     assert.strictEqual(updatedConn?.projectId, undefined);
   });
 
-  test('Setting project for non-active connection should not affect active one', async () => {
-    const connA = await connectionService.addConnection('Conn A', 'http://urlA');
-    const connB = await connectionService.addConnection('Conn B', 'http://urlB');
+  test("Setting project for non-active connection should not affect active one", async () => {
+    const connA = await connectionService.addConnection("Conn A", "http://urlA");
+    const connB = await connectionService.addConnection("Conn B", "http://urlB");
 
     await connectionService.setActiveConnection(connA.id);
 
-    const projectIdB = 'project-B';
+    const projectIdB = "project-B";
     await projectService.setSelectedProject(connB.id, projectIdB);
 
     const activeConn = await connectionService.getActiveConnection();

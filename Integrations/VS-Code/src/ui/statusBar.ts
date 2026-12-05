@@ -1,6 +1,6 @@
-import * as vscode from 'vscode';
-import { connectionService } from '../services/connectionService';
-import { COMMAND_SELECT_PROJECT } from '../commands/commandIds';
+import * as vscode from "vscode";
+import { connectionService } from "../services/connectionService";
+import { COMMAND_SELECT_PROJECT } from "../commands/commandIds";
 
 let statusBarItem: vscode.StatusBarItem;
 
@@ -19,8 +19,8 @@ export async function updateStatusBar() {
   const activeConnection = await connectionService.getActiveConnection();
 
   if (!activeConnection) {
-    statusBarItem.text = '$(debug-disconnect) ScriptBee: No Connection';
-    statusBarItem.tooltip = 'Click to set ScriptBee connection';
+    statusBarItem.text = "$(debug-disconnect) ScriptBee: No Connection";
+    statusBarItem.tooltip = "Click to set ScriptBee connection";
   } else {
     const projectId = activeConnection.projectId;
     if (!projectId) {

@@ -1,4 +1,4 @@
-import {defineConfig} from "vite-plus";
+import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   lint: {
@@ -16,7 +16,7 @@ export default defineConfig({
     ],
     rules: {
       "no-debugger": "error",
-      "no-console": ["warn", { "allow": ["warn", "error"] }],
+      "no-console": ["warn", { allow: ["warn", "error"] }],
     },
     overrides: [
       {

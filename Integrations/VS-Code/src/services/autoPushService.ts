@@ -1,9 +1,9 @@
-import * as vscode from 'vscode';
-import { scriptSyncService } from './scriptSyncService';
-import { connectionService } from './connectionService';
-import { getProjectSrcPath } from '../utils/workspaceUtils';
-import { logger } from '../utils/logger';
-import * as path from 'path';
+import * as vscode from "vscode";
+import { scriptSyncService } from "./scriptSyncService";
+import { connectionService } from "./connectionService";
+import { getProjectSrcPath } from "../utils/workspaceUtils";
+import { logger } from "../utils/logger";
+import * as path from "path";
 
 export class AutoPushService {
   private disposable?: vscode.Disposable;
@@ -11,12 +11,12 @@ export class AutoPushService {
   public start() {
     this.stop();
     this.disposable = vscode.workspace.onDidSaveTextDocument(async (document) => {
-      const config = vscode.workspace.getConfiguration('scriptbee');
-      if (!config.get<boolean>('enableAutoPush', true)) {
+      const config = vscode.workspace.getConfiguration("scriptbee");
+      if (!config.get<boolean>("enableAutoPush", true)) {
         return;
       }
 
-      if (document.uri.scheme !== 'file') {
+      if (document.uri.scheme !== "file") {
         return;
       }
 

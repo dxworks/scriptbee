@@ -1,4 +1,4 @@
-import * as vscode from 'vscode';
+import * as vscode from "vscode";
 
 export interface Connection {
   id: string;
@@ -10,7 +10,7 @@ export interface Connection {
 
 export interface ScriptMeta {
   id: string;
-  type: 'file' | 'folder';
+  type: "file" | "folder";
 }
 
 export class Storage {
@@ -34,25 +34,25 @@ export class Storage {
   public async reset(): Promise<void> {
     this.inMemorySecrets.clear();
     if (this.context) {
-      await this.context.globalState.update('scriptbee.connections', undefined);
-      await this.context.globalState.update('scriptbee.activeConnectionId', undefined);
+      await this.context.globalState.update("scriptbee.connections", undefined);
+      await this.context.globalState.update("scriptbee.activeConnectionId", undefined);
     }
   }
 
   public async getConnections(): Promise<Connection[]> {
-    return this.context?.globalState.get<Connection[]>('scriptbee.connections') || [];
+    return this.context?.globalState.get<Connection[]>("scriptbee.connections") || [];
   }
 
   public async saveConnections(connections: Connection[]): Promise<void> {
-    await this.context?.globalState.update('scriptbee.connections', connections);
+    await this.context?.globalState.update("scriptbee.connections", connections);
   }
 
   public getActiveConnectionId(): string | undefined {
-    return this.context?.globalState.get<string>('scriptbee.activeConnectionId');
+    return this.context?.globalState.get<string>("scriptbee.activeConnectionId");
   }
 
   public async setActiveConnectionId(connectionId: string | undefined): Promise<void> {
-    await this.context?.globalState.update('scriptbee.activeConnectionId', connectionId);
+    await this.context?.globalState.update("scriptbee.activeConnectionId", connectionId);
   }
 
   public async getSecret(key: string): Promise<string | undefined> {
@@ -98,7 +98,7 @@ export class Storage {
       return;
     }
 
-    const parentUri = vscode.Uri.joinPath(metaUri, '..');
+    const parentUri = vscode.Uri.joinPath(metaUri, "..");
     await vscode.workspace.fs.createDirectory(parentUri);
 
     const content = new TextEncoder().encode(JSON.stringify(meta));
