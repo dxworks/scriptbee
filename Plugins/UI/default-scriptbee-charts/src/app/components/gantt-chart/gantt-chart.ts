@@ -1,11 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import {Component, computed, input, output} from '@angular/core';
 import * as echarts from 'echarts/core';
-import { CustomChart } from 'echarts/charts';
-import { GridComponent, LegendComponent, TooltipComponent, DataZoomComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
-import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
-import { GanttChartInput, Theme } from '../../types/ChartInput';
-import { EChartsCoreOption, CustomSeriesRenderItemParams, CustomSeriesRenderItemAPI } from 'echarts';
+import {CustomChart} from 'echarts/charts';
+import {DataZoomComponent, GridComponent, LegendComponent, TooltipComponent} from 'echarts/components';
+import {CanvasRenderer} from 'echarts/renderers';
+import {provideEchartsCore} from 'ngx-echarts';
+import {GanttChartInput, Theme} from '../../types/ChartInput';
+import {CustomSeriesRenderItemAPI, CustomSeriesRenderItemParams, EChartsCoreOption} from 'echarts';
 
 echarts.use([CustomChart, GridComponent, CanvasRenderer, LegendComponent, TooltipComponent, DataZoomComponent]);
 
@@ -24,7 +24,7 @@ interface GanttSeriesConfig {
 
 @Component({
   selector: 'app-gantt-chart',
-  imports: [NgxEchartsDirective],
+  imports: [],
   templateUrl: './gantt-chart.html',
   styleUrl: './gantt-chart.scss',
   providers: [provideEchartsCore({ echarts })],
@@ -38,7 +38,7 @@ export class GanttChart {
     const input = this.input();
 
     return {
-      ...(input.options ?? {}),
+      ...(input.options),
       series: (input.series ?? []).map((s) => {
         const config = s as typeof s & GanttSeriesConfig;
         const startIndex = config.startIndex ?? 0;
@@ -85,7 +85,7 @@ export class GanttChart {
                 shadowColor: 'rgba(0,0,0,0.1)',
                 shadowOffsetX: 0,
                 shadowOffsetY: 2,
-                ...(config.customStyle ?? {}),
+                ...(config.customStyle),
               },
             };
           },
