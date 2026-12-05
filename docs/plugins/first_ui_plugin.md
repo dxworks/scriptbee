@@ -80,9 +80,9 @@ Native Federation requires deferring the application bootstrap:
 import { initFederation } from '@angular-architects/native-federation';
 
 initFederation()
-  .catch(err => console.error(err))
-  .then(_ => import('./bootstrap'))
-  .catch(err => console.error(err));
+  .catch((err) => console.error(err))
+  .then((_) => import('./bootstrap'))
+  .catch((err) => console.error(err));
 ```
 
 Create `src/bootstrap.ts` to bootstrap the application:
@@ -92,7 +92,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
-bootstrapApplication(App, appConfig).catch(err => console.error(err));
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));
 ```
 
 ### 5. Plugin Manifest

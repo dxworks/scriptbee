@@ -97,8 +97,16 @@ describe('InstanceAllocationService', () => {
       const pollUrl = 'polling-url';
       instanceServiceSpy.allocateInstance.mockReturnValue(of(pollUrl));
 
-      const allocatingInstance: InstanceInfo = { id: 'new-inst', status: 'Allocating', creationDate: 'now' };
-      const runningInstance: InstanceInfo = { id: 'new-inst', status: 'Running', creationDate: 'now' };
+      const allocatingInstance: InstanceInfo = {
+        id: 'new-inst',
+        status: 'Allocating',
+        creationDate: 'now',
+      };
+      const runningInstance: InstanceInfo = {
+        id: 'new-inst',
+        status: 'Running',
+        creationDate: 'now',
+      };
 
       instanceServiceSpy.getInstanceStatus.mockReturnValueOnce(of(allocatingInstance)).mockReturnValueOnce(of(runningInstance));
 

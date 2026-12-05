@@ -25,7 +25,8 @@
       <app-plugin-marketplace-dashboard-list
         [plugins]="filteredPlugins()"
         [installedPlugins]="gatewayPlugins.value() ?? []"
-        (actionCompleted)="onActionCompleted()"></app-plugin-marketplace-dashboard-list>
+        (actionCompleted)="onActionCompleted()"
+      ></app-plugin-marketplace-dashboard-list>
     }
   </div>
 </div>

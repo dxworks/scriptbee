@@ -31,7 +31,8 @@
             color="warn"
             [disabled]="removingMemberId() === member.memberId"
             (click)="onRemoveMember(member)"
-            id="remove-member-{{ member.memberId }}">
+            id="remove-member-{{ member.memberId }}"
+          >
             <mat-icon>delete</mat-icon>
           </button>
         </td>

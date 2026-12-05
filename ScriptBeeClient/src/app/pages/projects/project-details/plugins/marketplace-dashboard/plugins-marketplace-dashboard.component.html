@@ -23,7 +23,8 @@
       color="primary"
       matTooltip="Install Plugin from URL"
       [disabled]="uploading() || installingFromUrl()"
-      (click)="openInstallFromUrlDialog()">
+      (click)="openInstallFromUrlDialog()"
+    >
       @if (installingFromUrl()) {
         <mat-icon>hourglass_empty</mat-icon>
       } @else {
@@ -36,7 +37,8 @@
       color="primary"
       matTooltip="Install Plugin Manually"
       [disabled]="uploading() || installingFromUrl()"
-      (click)="fileInput.click()">
+      (click)="fileInput.click()"
+    >
       @if (uploading()) {
         <mat-icon>hourglass_empty</mat-icon>
       } @else {
@@ -70,6 +72,7 @@
       [plugins]="filteredPlugins()"
       [installedPlugins]="installedPlugins.value() ?? []"
       [projectId]="projectId()"
-      (actionCompleted)="onActionCompleted()"></app-plugin-marketplace-dashboard-list>
+      (actionCompleted)="onActionCompleted()"
+    ></app-plugin-marketplace-dashboard-list>
   </div>
 }

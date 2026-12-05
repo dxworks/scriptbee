@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
-import {hideMetaFiles} from '../../utils/workspaceUtils';
+import { hideMetaFiles } from '../../utils/workspaceUtils';
 
 suite('Workspace Utils Tests', () => {
   let _getConfigurationStub: sinon.SinonStub;

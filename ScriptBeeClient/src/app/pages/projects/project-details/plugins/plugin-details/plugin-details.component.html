@@ -17,7 +17,8 @@
       [latestVersion]="latestVersion()"
       [updateAvailable]="updateAvailable()"
       (install)="onInstallButtonClick()"
-      (uninstall)="onUninstallButtonClick()"></app-plugin-details-header>
+      (uninstall)="onUninstallButtonClick()"
+    ></app-plugin-details-header>
 
     <div class="details-content">
       <app-plugin-details-info [plugin]="pluginResource.value()!"></app-plugin-details-info>
@@ -33,7 +34,8 @@
       <app-plugin-details-versions-table
         [versions]="pluginResource.value()!.versions"
         [installedVersion]="installedVersion()"
-        (installVersion)="onInstallButtonClick($event)"></app-plugin-details-versions-table>
+        (installVersion)="onInstallButtonClick($event)"
+      ></app-plugin-details-versions-table>
     </div>
   }
 </div>

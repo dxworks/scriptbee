@@ -17,7 +17,8 @@
         placeholder="Name"
         [ngModel]="parameter().name"
         [errorStateMatcher]="parameterNameErrorMatcher()"
-        (ngModelChange)="onParameterNameChange($event)" />
+        (ngModelChange)="onParameterNameChange($event)"
+      />
       <mat-error>{{ parameter().error }}</mat-error>
     </mat-form-field>
 

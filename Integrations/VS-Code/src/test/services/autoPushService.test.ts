@@ -1,9 +1,9 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
-import {autoPushService} from '../../services/autoPushService';
-import {connectionService} from '../../services/connectionService';
-import {scriptSyncService} from '../../services/scriptSyncService';
+import { autoPushService } from '../../services/autoPushService';
+import { connectionService } from '../../services/connectionService';
+import { scriptSyncService } from '../../services/scriptSyncService';
 import * as workspaceUtils from '../../utils/workspaceUtils';
 
 suite('AutoPushService Tests', () => {

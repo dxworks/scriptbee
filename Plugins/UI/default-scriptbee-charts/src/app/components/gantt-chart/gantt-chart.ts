@@ -38,7 +38,7 @@ export class GanttChart {
     const input = this.input();
 
     return {
-      ...(input.options),
+      ...input.options,
       series: (input.series ?? []).map((s) => {
         const config = s as typeof s & GanttSeriesConfig;
         const startIndex = config.startIndex ?? 0;
@@ -85,7 +85,7 @@ export class GanttChart {
                 shadowColor: 'rgba(0,0,0,0.1)',
                 shadowOffsetX: 0,
                 shadowOffsetY: 2,
-                ...(config.customStyle),
+                ...config.customStyle,
               },
             };
           },

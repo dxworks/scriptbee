@@ -1,4 +1,4 @@
-import {defineConfig} from 'vitepress';
+import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   title: 'ScriptBee Docs',
@@ -100,9 +100,7 @@ export default defineConfig({
           },
           {
             text: 'Typescript',
-            items: [
-              { text: 'Analysis Service SDK', link: '/sdks/typescript_analysis_service_sdk' },
-            ],
+            items: [{ text: 'Analysis Service SDK', link: '/sdks/typescript_analysis_service_sdk' }],
           },
           { text: 'Telemetry', link: '/sdks/telemetry' },
         ],

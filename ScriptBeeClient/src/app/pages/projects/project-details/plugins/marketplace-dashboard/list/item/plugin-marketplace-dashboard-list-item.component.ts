@@ -73,7 +73,9 @@ export class PluginMarketplaceDashboardListItemComponent {
         this.snackbar.open(`${project.type} installed successfully`, 'Dismiss', { duration: 4000 });
       },
       error: () => {
-        this.snackbar.open(`Could not install ${project.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+        this.snackbar.open(`Could not install ${project.type.toLowerCase()}`, 'Dismiss', {
+          duration: 4000,
+        });
       },
     });
   }
@@ -94,10 +96,14 @@ export class PluginMarketplaceDashboardListItemComponent {
     request.pipe(finalize(() => this.loading.set(false))).subscribe({
       next: () => {
         this.actionCompleted.emit();
-        this.snackbar.open(`${project.type} uninstalled successfully`, 'Dismiss', { duration: 4000 });
+        this.snackbar.open(`${project.type} uninstalled successfully`, 'Dismiss', {
+          duration: 4000,
+        });
       },
       error: () => {
-        this.snackbar.open(`Could not uninstall ${project.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+        this.snackbar.open(`Could not uninstall ${project.type.toLowerCase()}`, 'Dismiss', {
+          duration: 4000,
+        });
       },
     });
   }

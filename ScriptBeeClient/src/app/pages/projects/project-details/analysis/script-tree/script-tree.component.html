@@ -7,7 +7,8 @@
     mat-icon-button
     aria-label="create new script"
     matTooltip="Create new script"
-    (click)="onCreateNewScriptButtonClick()">
+    (click)="onCreateNewScriptButtonClick()"
+  >
     <mat-icon>note_add</mat-icon>
   </button>
 </div>
@@ -23,4 +24,5 @@
   [idAccessor]="idAccessor"
   [displayNameAccessor]="displayNameAccessor"
   [selectedAccessor]="selectedAccessor"
-  (clickChange)="onNodeClick($event)" />
+  (clickChange)="onNodeClick($event)"
+/>

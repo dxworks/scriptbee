@@ -7,7 +7,8 @@
             *hasPermission="'script:view'"
             [projectId]="projectId()!"
             [selectedFileId]="selectedFileId()"
-            (fileSelected)="onFileSelected($event)" />
+            (fileSelected)="onFileSelected($event)"
+          />
         </as-split-area>
 
         <as-split-area size="75">
@@ -16,7 +17,8 @@
             [projectId]="projectId()!"
             [instanceId]="instanceId()!"
             [fileId]="selectedFileId()"
-            (analysisFinished)="onAnalysisFinished($event)" />
+            (analysisFinished)="onAnalysisFinished($event)"
+          />
         </as-split-area>
       </as-split>
     </as-split-area>

@@ -79,8 +79,14 @@ describe('ScriptTreeComponent', () => {
       imports: [ScriptTreeComponent],
       providers: [
         { provide: ProjectStructureService, useValue: mocks.projectStructure },
-        { provide: ProjectContextService, useValue: { generateClasses: vi.fn().mockReturnValue(of(undefined)) } },
-        { provide: ProjectStateService, useValue: { currentInstanceId: vi.fn().mockReturnValue('inst-1') } },
+        {
+          provide: ProjectContextService,
+          useValue: { generateClasses: vi.fn().mockReturnValue(of(undefined)) },
+        },
+        {
+          provide: ProjectStateService,
+          useValue: { currentInstanceId: vi.fn().mockReturnValue('inst-1') },
+        },
         { provide: MatDialog, useValue: mocks.dialog },
         { provide: MatSnackBar, useValue: mocks.snackbar },
         { provide: ProjectLiveUpdatesService, useValue: mocks.liveUpdates },
@@ -126,7 +132,13 @@ describe('ScriptTreeComponent', () => {
     it('should reload root on ScriptCreated event when parentId is null', () => {
       const reloadFolderSpy = vi.spyOn(component.lazyTree(), 'reloadFolder');
 
-      mocks.liveUpdates.scriptCreated$.next({ scriptId: 'new-id', projectId: 'proj-1', clientId: 'other', parentId: null, path: 'script.cs' });
+      mocks.liveUpdates.scriptCreated$.next({
+        scriptId: 'new-id',
+        projectId: 'proj-1',
+        clientId: 'other',
+        parentId: null,
+        path: 'script.cs',
+      });
 
       expect(reloadFolderSpy).toHaveBeenCalledWith(null);
     });
@@ -134,7 +146,11 @@ describe('ScriptTreeComponent', () => {
     it('should remove node on ScriptDeleted event', () => {
       const removeNodeSpy = vi.spyOn(component.lazyTree(), 'removeNode');
 
-      mocks.liveUpdates.scriptDeleted$.next({ scriptId: 'del-id', projectId: 'proj-1', clientId: 'other' });
+      mocks.liveUpdates.scriptDeleted$.next({
+        scriptId: 'del-id',
+        projectId: 'proj-1',
+        clientId: 'other',
+      });
 
       expect(removeNodeSpy).toHaveBeenCalledWith('del-id');
     });
@@ -144,7 +160,11 @@ describe('ScriptTreeComponent', () => {
       const scriptData = makeFileNode({ id: 'upd-id', name: 'updated.cs' });
       mocks.projectStructure.getProjectScript.mockReturnValue(of(scriptData));
 
-      mocks.liveUpdates.scriptUpdated$.next({ scriptId: 'upd-id', projectId: 'proj-1', clientId: 'other' });
+      mocks.liveUpdates.scriptUpdated$.next({
+        scriptId: 'upd-id',
+        projectId: 'proj-1',
+        clientId: 'other',
+      });
 
       expect(mocks.projectStructure.getProjectScript).toHaveBeenCalledWith('proj-1', 'upd-id');
       expect(updateNodeSpy).toHaveBeenCalledWith('upd-id', expect.any(Function));

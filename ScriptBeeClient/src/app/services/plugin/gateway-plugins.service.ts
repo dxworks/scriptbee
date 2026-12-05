@@ -1,6 +1,6 @@
-import {computed, inject, Injectable, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {catchError, map, Observable} from 'rxjs';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable } from 'rxjs';
 import {
   FilePreviewExtensionPointOutlet,
   Plugin,
@@ -9,9 +9,9 @@ import {
   TopNavigationBarExtensionPointOutlet,
   UIExtensionPointOutlet,
 } from '../../types/plugin';
-import {WebResponse} from '../../types/web-response';
-import {Router, Routes} from '@angular/router';
-import {loadRemoteModule} from '@angular-architects/native-federation';
+import { WebResponse } from '../../types/web-response';
+import { Router, Routes } from '@angular/router';
+import { loadRemoteModule } from '@angular-architects/native-federation';
 
 export interface RemoteMeta {
   remoteName: string;
@@ -95,7 +95,11 @@ export class GatewayPluginsService {
       .flatMap((extensionPoint) =>
         extensionPoint.outlets
           .filter((outlet): outlet is Extract<UIExtensionPointOutlet, { type: T }> => outlet.type === type)
-          .map((outlet) => ({ ...outlet, remoteName: extensionPoint.remoteName, remoteEntry: extensionPoint.remoteEntry }))
+          .map((outlet) => ({
+            ...outlet,
+            remoteName: extensionPoint.remoteName,
+            remoteEntry: extensionPoint.remoteEntry,
+          }))
       );
   }
 }

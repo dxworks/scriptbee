@@ -5,10 +5,10 @@ import * as fs from 'fs/promises';
 import * as os from 'os';
 import axiosMockAdapter from 'axios-mock-adapter';
 import axiosInstance from '../../../api/axiosInstance';
-import {scriptSyncService} from '../../../services/scriptSyncService';
-import {connectionService} from '../../../services/connectionService';
+import { scriptSyncService } from '../../../services/scriptSyncService';
+import { connectionService } from '../../../services/connectionService';
 import * as workspaceUtils from '../../../utils/workspaceUtils';
-import {storage} from '../../../utils/storage';
+import { storage } from '../../../utils/storage';
 
 suite('ScriptSyncService Test Suite', () => {
   let mock: axiosMockAdapter;
@@ -45,23 +45,35 @@ suite('ScriptSyncService Test Suite', () => {
   });
 
   test('pull should handle multi-page pagination and folders', async () => {
-    mock.onGet(`/api/projects/${projectId}/files`, { params: { parentId: undefined, offset: 0, limit: 50 } }).reply(200, {
-      data: [
-        { id: 'f1', name: 's1.cs', type: 'file' },
-        { id: 'dir1', name: 'sub', type: 'folder' },
-      ],
-      totalCount: 3,
-    });
+    mock
+      .onGet(`/api/projects/${projectId}/files`, {
+        params: { parentId: undefined, offset: 0, limit: 50 },
+      })
+      .reply(200, {
+        data: [
+          { id: 'f1', name: 's1.cs', type: 'file' },
+          { id: 'dir1', name: 'sub', type: 'folder' },
+        ],
+        totalCount: 3,
+      });
 
-    mock.onGet(`/api/projects/${projectId}/files`, { params: { parentId: undefined, offset: 2, limit: 50 } }).reply(200, {
-      data: [{ id: 'f3', name: 's3.cs', type: 'file' }],
-      totalCount: 3,
-    });
+    mock
+      .onGet(`/api/projects/${projectId}/files`, {
+        params: { parentId: undefined, offset: 2, limit: 50 },
+      })
+      .reply(200, {
+        data: [{ id: 'f3', name: 's3.cs', type: 'file' }],
+        totalCount: 3,
+      });
 
-    mock.onGet(`/api/projects/${projectId}/files`, { params: { parentId: 'dir1', offset: 0, limit: 50 } }).reply(200, {
-      data: [{ id: 'f2', name: 'inner.py', type: 'file' }],
-      totalCount: 1,
-    });
+    mock
+      .onGet(`/api/projects/${projectId}/files`, {
+        params: { parentId: 'dir1', offset: 0, limit: 50 },
+      })
+      .reply(200, {
+        data: [{ id: 'f2', name: 'inner.py', type: 'file' }],
+        totalCount: 1,
+      });
 
     mock.onGet(/\/api\/projects\/.*\/scripts\/.*\/content/).reply(200, 'file content');
 

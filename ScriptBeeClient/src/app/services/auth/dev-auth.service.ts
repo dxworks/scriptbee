@@ -1,7 +1,7 @@
-import {Injectable} from '@angular/core';
-import {BehaviorSubject, Observable, of} from 'rxjs';
-import {AuthService} from './AuthService';
-import {LoginResponse} from 'angular-auth-oidc-client';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { AuthService } from './AuthService';
+import { LoginResponse } from 'angular-auth-oidc-client';
 
 @Injectable({
   providedIn: 'root',

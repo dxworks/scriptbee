@@ -2899,16 +2899,7 @@
         }
       },
       "AnalysisInfo": {
-        "required": [
-          "id",
-          "instanceId",
-          "status",
-          "scriptId",
-          "scriptFileId",
-          "creationDate",
-          "finishedDate",
-          "errors"
-        ],
+        "required": ["id", "instanceId", "status", "scriptId", "scriptFileId", "creationDate", "finishedDate", "errors"],
         "type": "object",
         "properties": {
           "id": {

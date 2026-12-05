@@ -19,7 +19,9 @@
       }
 
       @if (projectState.currentProjectId()) {
-        <button mat-button [routerLink]="'/projects/' + projectState.currentProjectId()">{{ projectState.currentProject()?.name }}</button>
+        <button mat-button [routerLink]="'/projects/' + projectState.currentProjectId()">
+          {{ projectState.currentProject()?.name }}
+        </button>
         <span class="flex-spacer"></span>
 
         <app-instance-manager></app-instance-manager>

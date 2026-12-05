@@ -94,16 +94,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - **Endpoint definitions** for all Analysis Service routes:
-    - `GET /context` — retrieve current context slices
-    - `GET /context/graph` — retrieve context as a graph
-    - `POST /context/load` — load files into context
-    - `POST /context/link` — link loaded context
-    - `DELETE /context` — clear context
-    - `POST /context/generate-classes` — stream generated model class files
-    - `POST /analysis/run` — execute an analysis script
-    - `GET /plugins` — list installed plugins
-    - `POST /plugins/install` — install a plugin
-    - `DELETE /plugins/{pluginId}` — uninstall a plugin
+  - `GET /context` — retrieve current context slices
+  - `GET /context/graph` — retrieve context as a graph
+  - `POST /context/load` — load files into context
+  - `POST /context/link` — link loaded context
+  - `DELETE /context` — clear context
+  - `POST /context/generate-classes` — stream generated model class files
+  - `POST /analysis/run` — execute an analysis script
+  - `GET /plugins` — list installed plugins
+  - `POST /plugins/install` — install a plugin
+  - `DELETE /plugins/{pluginId}` — uninstall a plugin
 - **Web contracts** (`Web*` records) matching the public REST API surface defined in `analysis_swagger.json`.
 
 #### C# SDK
@@ -116,10 +116,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **`AnalysisServiceCollectionExtensions.AddAnalysisEndpoints()`** — registers validators and maps all endpoints in a
   single call.
 - **SDK interfaces**:
-    - IModelFileLoader
-    - IScriptResultsStore
-    - IScriptLoader
-    - IAnalysisState
+  - IModelFileLoader
+  - IScriptResultsStore
+  - IScriptLoader
+  - IAnalysisState
 
 #### Python SDK
 

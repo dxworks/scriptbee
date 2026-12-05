@@ -70,7 +70,11 @@ export const routes: Routes = [
         component: AnalysisRunDetailsComponent,
         canActivate: [permissionGuard('analysis:view')],
       },
-      { path: 'settings', component: ProjectSettingsPage, canActivate: [permissionGuard('project:edit')] },
+      {
+        path: 'settings',
+        component: ProjectSettingsPage,
+        canActivate: [permissionGuard('project:edit')],
+      },
       {
         path: 'plugins',
         children: [

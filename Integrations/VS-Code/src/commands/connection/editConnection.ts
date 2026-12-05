@@ -1,10 +1,10 @@
 import * as vscode from 'vscode';
-import {connectionService} from '../../services/connectionService';
-import {Connection} from '../../utils/storage';
-import {COMMAND_REFRESH_UI} from '../commandIds';
-import {CommandConnectionArg, getConnectionId} from '../commandUtils';
-import {showErrorWithCopy} from '../../utils/errorUtils';
-import {logger} from '../../utils/logger';
+import { connectionService } from '../../services/connectionService';
+import { Connection } from '../../utils/storage';
+import { COMMAND_REFRESH_UI } from '../commandIds';
+import { CommandConnectionArg, getConnectionId } from '../commandUtils';
+import { showErrorWithCopy } from '../../utils/errorUtils';
+import { logger } from '../../utils/logger';
 
 export async function editConnection(connectionArg: CommandConnectionArg) {
   const connections = await connectionService.getConnections();

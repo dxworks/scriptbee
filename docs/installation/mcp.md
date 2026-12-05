@@ -48,15 +48,7 @@ while passing the `GatewayApiUrl` environment variable to point the MCP server t
   "mcpServers": {
     "scriptbee-docker": {
       "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "GatewayApiUrl=http://localhost:5117",
-        "dxworks/scriptbee-mcp:latest",
-        "--stdio"
-      ]
+      "args": ["run", "-i", "--rm", "-e", "GatewayApiUrl=http://localhost:5117", "dxworks/scriptbee-mcp:latest", "--stdio"]
     }
   }
 }

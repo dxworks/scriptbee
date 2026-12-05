@@ -27,7 +27,8 @@
           [indeterminate]="isIndeterminate(node)"
           [checked]="selection.isSelected(node)"
           (change)="toggleSelection(node)"
-          (click)="$event.stopPropagation()">
+          (click)="$event.stopPropagation()"
+        >
           {{ displayNameAccessor()(node) }}
         </mat-checkbox>
         @if (actions().length > 0) {

@@ -163,7 +163,9 @@ export class ScriptTreeComponent {
         },
         error: (errorResponse: HttpErrorResponse) => {
           const error = convertError(errorResponse);
-          this.snackbar.open(`Could not rename script because ${error?.title}`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`Could not rename script because ${error?.title}`, 'Dismiss', {
+            duration: 4000,
+          });
         },
       });
     });

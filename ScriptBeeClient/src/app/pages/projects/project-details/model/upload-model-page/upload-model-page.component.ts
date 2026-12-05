@@ -68,7 +68,9 @@ export class UploadModelPage {
       .subscribe({
         next: () => {
           this.projectStateService.reloadCurrentProject();
-          this.snackbar.open(`File '${file.name}' deleted successfully`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`File '${file.name}' deleted successfully`, 'Dismiss', {
+            duration: 4000,
+          });
         },
         error: (errorResponse: HttpErrorResponse) => {
           const error = convertError(errorResponse);

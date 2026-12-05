@@ -48,7 +48,10 @@ export class ProjectService {
 
     if (inWorkspace) {
       const folderCount = vscode.workspace.workspaceFolders?.length || 0;
-      vscode.workspace.updateWorkspaceFolders(folderCount, 0, { uri, name: `ScriptBee: ${projectId}` });
+      vscode.workspace.updateWorkspaceFolders(folderCount, 0, {
+        uri,
+        name: `ScriptBee: ${projectId}`,
+      });
     } else {
       await vscode.commands.executeCommand('vscode.openFolder', uri, { forceNewWindow: true });
     }

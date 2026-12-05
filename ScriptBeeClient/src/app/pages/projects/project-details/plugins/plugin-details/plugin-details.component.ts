@@ -113,10 +113,14 @@ export class PluginDetailsComponent {
         next: () => {
           this.pluginResource.reload();
           this.installedPlugins.reload();
-          this.snackbar.open(`${plugin.type} v${targetVersion} installed successfully`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`${plugin.type} v${targetVersion} installed successfully`, 'Dismiss', {
+            duration: 4000,
+          });
         },
         error: () => {
-          this.snackbar.open(`Could not install ${plugin.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`Could not install ${plugin.type.toLowerCase()}`, 'Dismiss', {
+            duration: 4000,
+          });
         },
       });
   }
@@ -137,10 +141,14 @@ export class PluginDetailsComponent {
         next: () => {
           this.pluginResource.reload();
           this.installedPlugins.reload();
-          this.snackbar.open(`${plugin.type} uninstalled successfully`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`${plugin.type} uninstalled successfully`, 'Dismiss', {
+            duration: 4000,
+          });
         },
         error: () => {
-          this.snackbar.open(`Could not uninstall ${plugin.type.toLowerCase()}`, 'Dismiss', { duration: 4000 });
+          this.snackbar.open(`Could not uninstall ${plugin.type.toLowerCase()}`, 'Dismiss', {
+            duration: 4000,
+          });
         },
       });
   }

@@ -25,7 +25,7 @@ export class ScatterPlot {
     const input = this.input();
 
     return {
-      ...(input.options),
+      ...input.options,
       series: (input.series ?? []).map((s) => ({ ...s, type: 'scatter' })),
     };
   });

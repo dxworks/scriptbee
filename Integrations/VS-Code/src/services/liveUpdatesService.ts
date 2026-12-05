@@ -1,10 +1,10 @@
 import * as vscode from 'vscode';
 import * as signalR from '@microsoft/signalr';
-import {connectionService} from './connectionService';
-import {scriptSyncService} from './scriptSyncService';
-import {ClientIdService} from './clientIdService';
-import {authService} from './authService';
-import {logger} from '../utils/logger';
+import { connectionService } from './connectionService';
+import { scriptSyncService } from './scriptSyncService';
+import { ClientIdService } from './clientIdService';
+import { authService } from './authService';
+import { logger } from '../utils/logger';
 import * as CommandIds from '../commands/commandIds';
 
 export interface ScriptLiveUpdateEvent {

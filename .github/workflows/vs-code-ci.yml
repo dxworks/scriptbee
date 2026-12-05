@@ -2,7 +2,7 @@ name: VS Code Extension CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ['master']
     paths:
       - 'Integrations/VS-Code/**'
       - '.github/workflows/vs-code-ci.yml'
@@ -26,11 +26,14 @@ jobs:
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: "24"
+          node-version: '24'
           cache: true
           run-install: |
             - cwd: .
             - cwd: ./Integrations/VS-Code
+
+      - name: Format check
+        run: vp fmt --check
 
       - name: Lint
         run: vp lint

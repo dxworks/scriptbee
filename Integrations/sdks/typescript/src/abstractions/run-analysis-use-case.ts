@@ -1,5 +1,5 @@
-import type { ProjectId, ScriptId } from "../domain/project.js";
-import type { AnalysisInfo } from "../domain/analysis.js";
+import type { ProjectId, ScriptId } from '../domain/project.js';
+import type { AnalysisInfo } from '../domain/analysis.js';
 
 export interface RunAnalysisCommand {
   readonly projectId: ProjectId;

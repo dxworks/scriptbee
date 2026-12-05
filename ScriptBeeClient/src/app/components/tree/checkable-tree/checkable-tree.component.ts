@@ -14,7 +14,9 @@ import { TreeActionsMenuComponent } from '../selectable-tree/tree-actions-menu/t
   styleUrls: ['./checkable-tree.component.scss'],
 })
 export class CheckableTreeComponent<T> {
-  data = input.required<TreeNodeWithParent<T>[], TreeNode<T>[]>({ transform: transformToUITreeNode });
+  data = input.required<TreeNodeWithParent<T>[], TreeNode<T>[]>({
+    transform: transformToUITreeNode,
+  });
   actions = input<TreeAction<T>[]>([]);
   displayNameAccessor = input.required<(node: TreeNode<T>) => string>();
   updateCheckedFiles = output<TreeNode<T>[]>();

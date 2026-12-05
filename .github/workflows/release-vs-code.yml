@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag (e.g. vs-code@1.1.0 or v1.1.0)"
+        description: 'Tag (e.g. vs-code@1.1.0 or v1.1.0)'
         required: false
 
 jobs:
@@ -122,4 +122,4 @@ jobs:
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           body_path: RELEASE_NOTES.md
-          files: "*.vsix"
+          files: '*.vsix'

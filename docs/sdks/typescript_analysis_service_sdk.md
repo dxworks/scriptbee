@@ -56,11 +56,7 @@ an object conforming to `AnalysisSdkContainer`.
 ### Example implementation
 
 ```typescript
-import type {
-  AnalysisInfo,
-  RunAnalysisCommand,
-  RunAnalysisUseCase,
-} from '@dxworks/scriptbee-analysis-sdk';
+import type { AnalysisInfo, RunAnalysisCommand, RunAnalysisUseCase } from '@dxworks/scriptbee-analysis-sdk';
 
 export class Neo4jRunAnalysisService implements RunAnalysisUseCase {
   constructor(private readonly session: unknown) {}
@@ -85,10 +81,7 @@ to get a pre-configured Hono app:
 ```typescript
 import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
-import {
-  createAnalysisSdkRouter,
-  type AnalysisSdkContainer,
-} from '@dxworks/scriptbee-analysis-sdk';
+import { createAnalysisSdkRouter, type AnalysisSdkContainer } from '@dxworks/scriptbee-analysis-sdk';
 
 class AppContainer implements AnalysisSdkContainer {
   readonly runAnalysis = new Neo4jRunAnalysisService(null);
@@ -189,18 +182,10 @@ export interface AnalysisResultService {
 ### Usage
 
 ```typescript
-import {
-  DefaultAnalysisResultService,
-  ResultType,
-  type ScriptResultsStore,
-} from '@dxworks/scriptbee-analysis-sdk';
+import { DefaultAnalysisResultService, ResultType, type ScriptResultsStore } from '@dxworks/scriptbee-analysis-sdk';
 
 class FileSystemResultsStore implements ScriptResultsStore {
-  async uploadFile(
-    fileId: string,
-    content: Uint8Array,
-    metadata?: Record<string, string>,
-  ): Promise<void> {
+  async uploadFile(fileId: string, content: Uint8Array, metadata?: Record<string, string>): Promise<void> {
     // concrete storage implementation (e.g. S3, disk, blob storage)
   }
 }
@@ -239,7 +224,7 @@ Built-in type constants:
 const summaries: ResultSummary[] = [];
 const results = new DefaultAnalysisResultService({
   store,
-  onResultAdded: summary => summaries.push(summary),
+  onResultAdded: (summary) => summaries.push(summary),
 });
 ```
 

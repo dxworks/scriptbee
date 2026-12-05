@@ -23,7 +23,8 @@
       mat-button
       (click)="onReloadModelsClick()"
       [disabled]="isReloadContextLoading()"
-      matTooltip="Reload all models for this instance">
+      matTooltip="Reload all models for this instance"
+    >
       <mat-icon>refresh</mat-icon>
       Reload Models
     </button>
@@ -33,7 +34,8 @@
       color="warn"
       (click)="onClearContextButtonClick()"
       [disabled]="isClearContextLoading()"
-      matTooltip="Clear all loaded models">
+      matTooltip="Clear all loaded models"
+    >
       <mat-icon>delete</mat-icon>
       Clear Context
     </button>

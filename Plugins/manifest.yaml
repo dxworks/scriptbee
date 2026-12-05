@@ -1,6 +1,6 @@
 apiVersion: 1.0.0
 author: ScriptBee
-description: "ScriptBee Default Bundle. Contains the default plugins for script generation (C#, Javascript, Python), script running (C#, Javascript, Python) and helper functions"
+description: 'ScriptBee Default Bundle. Contains the default plugins for script generation (C#, Javascript, Python), script running (C#, Javascript, Python) and helper functions'
 name: DxWorks.ScriptBee.DefaultBundle
 extensionPoints:
   - kind: ScriptRunner
@@ -11,7 +11,7 @@ extensionPoints:
     entryPoint: DxWorks.ScriptBee.Plugin.ScriptRunner.CSharp/DxWorks.ScriptBee.Plugin.ScriptRunner.CSharp.dll
     version: 2.2.0
     language: csharp
-    extension: ".cs"
+    extension: '.cs'
 
   - kind: ScriptRunner
     entryPoint: DxWorks.ScriptBee.Plugin.ScriptRunner.Javascript/DxWorks.ScriptBee.Plugin.ScriptRunner.Javascript.dll
@@ -21,7 +21,7 @@ extensionPoints:
     entryPoint: DxWorks.ScriptBee.Plugin.ScriptRunner.Javascript/DxWorks.ScriptBee.Plugin.ScriptRunner.Javascript.dll
     version: 2.2.0
     language: javascript
-    extension: ".js"
+    extension: '.js'
 
   - kind: ScriptRunner
     entryPoint: DxWorks.ScriptBee.Plugin.ScriptRunner.Python/DxWorks.ScriptBee.Plugin.ScriptRunner.Python.dll
@@ -31,7 +31,7 @@ extensionPoints:
     entryPoint: DxWorks.ScriptBee.Plugin.ScriptRunner.Python/DxWorks.ScriptBee.Plugin.ScriptRunner.Python.dll
     version: 2.2.0
     language: python
-    extension: ".py"
+    extension: '.py'
 
   - kind: HelperFunctions
     entryPoint: DxWorks.ScriptBee.Plugin.HelperFunctions.Default/DxWorks.ScriptBee.Plugin.HelperFunctions.Default.dll

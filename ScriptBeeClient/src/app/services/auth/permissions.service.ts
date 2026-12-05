@@ -15,7 +15,9 @@ export class PermissionsService {
   private readonly globalPermissionsService = inject(GlobalPermissionsService);
   private readonly authService = inject(AuthService);
 
-  private readonly isAuthenticated = toSignal(this.authService.isAuthenticated$, { initialValue: false });
+  private readonly isAuthenticated = toSignal(this.authService.isAuthenticated$, {
+    initialValue: false,
+  });
 
   private readonly globalPermissionsResource = rxResource({
     params: () => this.isAuthenticated(),

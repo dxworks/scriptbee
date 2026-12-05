@@ -87,7 +87,13 @@ suite('LiveUpdatesService Tests', () => {
     const uri = vscode.Uri.file('/p/s.js');
     liveUpdatesService.updateCacheEntry('s1', uri);
 
-    await callback({ scriptId: 's1', clientId: 'other', projectId: 'p1', parentId: 'parent-id', path: 'path' });
+    await callback({
+      scriptId: 's1',
+      clientId: 'other',
+      projectId: 'p1',
+      parentId: 'parent-id',
+      path: 'path',
+    });
 
     assert.strictEqual(pullStub.calledWith(uri), true);
   });
@@ -144,7 +150,13 @@ suite('LiveUpdatesService Tests', () => {
     assert.ok(call);
 
     const callback = call.args[1];
-    await callback({ scriptId: 's1', clientId: 'other', projectId: 'p1', parentId: null, path: 'script.cs' });
+    await callback({
+      scriptId: 's1',
+      clientId: 'other',
+      projectId: 'p1',
+      parentId: null,
+      path: 'script.cs',
+    });
 
     assert.strictEqual(executeCommandStub.calledWith('scriptbee.refreshTreeView', null), true);
   });

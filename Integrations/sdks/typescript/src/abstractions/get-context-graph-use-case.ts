@@ -1,4 +1,4 @@
-import type { ContextGraphResult } from "../domain/context.js";
+import type { ContextGraphResult } from '../domain/context.js';
 
 export interface GetContextGraphUseCase {
   searchNodes(query: string, offset: number, limit: number): ContextGraphResult;

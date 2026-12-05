@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import {nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const props = defineProps({
   specUrl: {
@@ -66,7 +66,7 @@ async function renderRedoc() {
       disableSearch: false,
       theme,
     },
-    container.value,
+    container.value
   );
 }
 
@@ -98,7 +98,7 @@ watch(
   async () => {
     await nextTick();
     await renderRedoc();
-  },
+  }
 );
 </script>
 

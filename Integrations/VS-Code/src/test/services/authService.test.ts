@@ -87,7 +87,11 @@ suite('AuthService Tests', () => {
     };
     getSecretStub.resolves(JSON.stringify(tokenData));
 
-    const token = await authService.getAccessToken({ id: 'conn-1', name: 'Conn', url: 'http://localhost:5000' });
+    const token = await authService.getAccessToken({
+      id: 'conn-1',
+      name: 'Conn',
+      url: 'http://localhost:5000',
+    });
 
     assert.strictEqual(token, 'valid-access-token');
   });
@@ -117,7 +121,11 @@ suite('AuthService Tests', () => {
       expires_in: 3600,
     });
 
-    const token = await authService.getAccessToken({ id: 'conn-1', name: 'Conn', url: 'http://localhost:5000' });
+    const token = await authService.getAccessToken({
+      id: 'conn-1',
+      name: 'Conn',
+      url: 'http://localhost:5000',
+    });
 
     assert.strictEqual(token, 'new-access-token');
     assert.strictEqual(storeSecretStub.calledOnce, true);

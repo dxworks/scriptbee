@@ -76,7 +76,12 @@ describe('LazyFileTreeComponent', () => {
   });
 
   it('should fetch children when a folder is toggled', () => {
-    fetchDataMock.mockReturnValueOnce(of({ data: [{ data: { id: '1.1', name: 'File 1.1', hasChildren: false, tags: ['child'] } }], totalCount: 1 }));
+    fetchDataMock.mockReturnValueOnce(
+      of({
+        data: [{ data: { id: '1.1', name: 'File 1.1', hasChildren: false, tags: ['child'] } }],
+        totalCount: 1,
+      })
+    );
 
     const toggleButton = fixture.debugElement.query(By.css('button[matTreeNodeToggle]'));
     toggleButton.nativeElement.click();
@@ -100,7 +105,12 @@ describe('LazyFileTreeComponent', () => {
   });
 
   it('should render a load-more button when totalCount is greater than current data length', () => {
-    fetchDataMock.mockReturnValueOnce(of({ data: [{ data: { id: '1.1', name: 'File 1.1', hasChildren: false, tags: ['child'] } }], totalCount: 5 }));
+    fetchDataMock.mockReturnValueOnce(
+      of({
+        data: [{ data: { id: '1.1', name: 'File 1.1', hasChildren: false, tags: ['child'] } }],
+        totalCount: 5,
+      })
+    );
 
     const toggleButton = fixture.debugElement.query(By.css('button[matTreeNodeToggle]'));
     toggleButton.nativeElement.click();

@@ -8,7 +8,8 @@
     <div class="viewer-container">
       @if (data.pluginOutlet) {
         <ng-container
-          *ngComponentOutlet="data.previewerComponent; inputs: { content: fileContent(), file: data.file, pluginOutlet: data.pluginOutlet }"></ng-container>
+          *ngComponentOutlet="data.previewerComponent; inputs: { content: fileContent(), file: data.file, pluginOutlet: data.pluginOutlet }"
+        ></ng-container>
       } @else {
         <ng-container *ngComponentOutlet="data.previewerComponent; inputs: { content: fileContent(), file: data.file }"></ng-container>
       }

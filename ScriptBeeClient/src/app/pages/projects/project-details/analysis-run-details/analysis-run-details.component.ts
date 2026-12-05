@@ -123,7 +123,9 @@ export class AnalysisRunDetailsComponent {
           },
           error: (err) => {
             this.isDeleting.set(false);
-            this.snackBar.open(`Failed to delete analysis: ${convertError(err)}`, 'Close', { duration: 5000 });
+            this.snackBar.open(`Failed to delete analysis: ${convertError(err)}`, 'Close', {
+              duration: 5000,
+            });
           },
         });
       }

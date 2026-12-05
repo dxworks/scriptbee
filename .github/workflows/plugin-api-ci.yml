@@ -2,7 +2,7 @@ name: Plugin API CI
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ['master']
     paths:
       - 'DxWorks.ScriptBee.Plugin.Api/**'
       - '.github/workflows/plugin-api-ci.yml'
@@ -30,7 +30,7 @@ jobs:
 
       - name: Build .NET 10
         run: dotnet build DxWorks.ScriptBee.Plugin.Api/DxWorks.ScriptBee.Plugin.Api.csproj -c Release --no-restore -f net10.0
-    
+
       - name: Build .NET 11
         run: dotnet build DxWorks.ScriptBee.Plugin.Api/DxWorks.ScriptBee.Plugin.Api.csproj -c Release --no-restore -f net11.0
 

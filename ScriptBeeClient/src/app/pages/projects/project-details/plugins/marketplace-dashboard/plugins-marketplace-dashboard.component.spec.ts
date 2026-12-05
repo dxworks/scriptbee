@@ -94,7 +94,9 @@ describe('PluginsMarketplaceDashboardComponent', () => {
       fixture.detectChanges();
 
       expect(pluginServiceSpy.uploadPlugin).toHaveBeenCalledWith('test-project-id', file);
-      expect(snackBarSpy.open).toHaveBeenCalledWith('Plugin uploaded successfully', 'Close', { duration: 3000 });
+      expect(snackBarSpy.open).toHaveBeenCalledWith('Plugin uploaded successfully', 'Close', {
+        duration: 3000,
+      });
       expect(fileInput.value).toBe('');
     });
 
@@ -171,7 +173,9 @@ describe('PluginsMarketplaceDashboardComponent', () => {
       await fixture.whenStable();
 
       expect(pluginServiceSpy.installPluginFromUrl).toHaveBeenCalledWith('test-project-id', url);
-      expect(snackBarSpy.open).toHaveBeenCalledWith('Plugin installed successfully', 'Close', { duration: 3000 });
+      expect(snackBarSpy.open).toHaveBeenCalledWith('Plugin installed successfully', 'Close', {
+        duration: 3000,
+      });
     });
 
     it('should show error notification when install from URL fails', async () => {

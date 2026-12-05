@@ -56,7 +56,10 @@ export class ProjectService {
   }
 
   updateProjectMember(projectId: string, memberId: string, role: string, memberType: string): Observable<void> {
-    return this.http.put<void>(`${this.projectsAPIUrl}/${projectId}/members/${memberId}`, { role, memberType });
+    return this.http.put<void>(`${this.projectsAPIUrl}/${projectId}/members/${memberId}`, {
+      role,
+      memberType,
+    });
   }
 
   removeProjectMember(projectId: string, memberId: string, memberType: string): Observable<void> {

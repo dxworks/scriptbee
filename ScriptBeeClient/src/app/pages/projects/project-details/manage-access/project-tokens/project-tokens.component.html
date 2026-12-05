@@ -18,7 +18,8 @@
         <p class="banner-meta">Description: {{ created.description }}</p>
       }
       <p class="banner-meta">
-        Role: <strong>{{ created.role }}</strong> &bull; Expires: {{ created.expiresAt | date: 'mediumDate' }}
+        Role: <strong>{{ created.role }}</strong> &bull; Expires:
+        {{ created.expiresAt | date: 'mediumDate' }}
       </p>
     </div>
   }
@@ -69,7 +70,8 @@
             [disabled]="deletingTokenId() === token.id"
             (click)="onDeleteToken(token)"
             id="delete-token-{{ token.id }}"
-            matTooltip="Delete token">
+            matTooltip="Delete token"
+          >
             @if (deletingTokenId() === token.id) {
               <mat-spinner diameter="20" />
             } @else {

@@ -9,7 +9,9 @@
     <app-create-script-dialog-script-language [projectId]="data.projectId" [(scriptLanguage)]="scriptLanguage" />
   </div>
 
-  <div class="text-alignment"><i>The corresponding file extension will be automatically added to the name</i></div>
+  <div class="text-alignment">
+    <i>The corresponding file extension will be automatically added to the name</i>
+  </div>
 
   <mat-accordion class="parameters-expansion-panel">
     <mat-expansion-panel>
@@ -20,7 +22,8 @@
       <app-script-parameters-list
         [parameters]="parameters()"
         (parametersChange)="onParametersChange($event)"
-        (hasParameterErrors)="onHasParameterErrors($event)" />
+        (hasParameterErrors)="onHasParameterErrors($event)"
+      />
     </mat-expansion-panel>
   </mat-accordion>
 

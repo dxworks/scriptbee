@@ -197,7 +197,12 @@ export class LazyFileTreeComponent<T> implements OnInit {
     if (state.status === 'loading') {
       nodes.push({ isVirtual: true, parentId, state: 'loading' } as VirtualStateNode);
     } else if (state.status === 'error') {
-      nodes.push({ isVirtual: true, parentId, state: 'error', error: state.error } as VirtualStateNode);
+      nodes.push({
+        isVirtual: true,
+        parentId,
+        state: 'error',
+        error: state.error,
+      } as VirtualStateNode);
     } else if (state.status === 'idle' && state.data.length > 0 && state.data.length < state.totalCount) {
       nodes.push({ isVirtual: true, parentId, state: 'load-more' } as VirtualStateNode);
     }

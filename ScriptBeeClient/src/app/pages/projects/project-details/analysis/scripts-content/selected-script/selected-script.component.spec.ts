@@ -124,7 +124,11 @@ describe('SelectedScriptComponent', () => {
   it('should reload content when script is updated remotely', async () => {
     mocks.projectStructure.getScriptContent.mockReturnValue(of('remote content'));
 
-    mocks.liveUpdates.scriptUpdated$.next({ scriptId: 'script-1', projectId: 'proj-1', clientId: 'other' });
+    mocks.liveUpdates.scriptUpdated$.next({
+      scriptId: 'script-1',
+      projectId: 'proj-1',
+      clientId: 'other',
+    });
 
     expect(mocks.projectStructure.getScriptContent).toHaveBeenCalledWith('proj-1', 'script-1');
   });

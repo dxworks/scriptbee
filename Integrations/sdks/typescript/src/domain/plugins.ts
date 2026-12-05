@@ -1,20 +1,20 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export const PluginKind = {
-  PLUGIN: "Plugin",
-  LOADER: "Loader",
-  LINKER: "Linker",
-  SCRIPT_GENERATOR: "ScriptGenerator",
-  SCRIPT_RUNNER: "ScriptRunner",
-  HELPER_FUNCTIONS: "HelperFunctions",
-  UI: "Ui",
+  PLUGIN: 'Plugin',
+  LOADER: 'Loader',
+  LINKER: 'Linker',
+  SCRIPT_GENERATOR: 'ScriptGenerator',
+  SCRIPT_RUNNER: 'ScriptRunner',
+  HELPER_FUNCTIONS: 'HelperFunctions',
+  UI: 'Ui',
 } as const;
 export type PluginKind = (typeof PluginKind)[keyof typeof PluginKind];
 
 export const OutletType = {
-  TOP_NAVIGATION_BAR: "TopNavigationBar",
-  SIDE_PANEL: "SidePanel",
-  FILE_PREVIEWER: "FilePreviewer",
+  TOP_NAVIGATION_BAR: 'TopNavigationBar',
+  SIDE_PANEL: 'SidePanel',
+  FILE_PREVIEWER: 'FilePreviewer',
 } as const;
 export type OutletType = (typeof OutletType)[keyof typeof OutletType];
 
@@ -32,9 +32,7 @@ export const TopNavigationBarOutletSchema = z.object({
   nested: z.boolean().nullable().optional(),
   componentName: z.string().nullable().optional(),
 });
-export type TopNavigationBarOutlet = z.infer<
-  typeof TopNavigationBarOutletSchema
->;
+export type TopNavigationBarOutlet = z.infer<typeof TopNavigationBarOutletSchema>;
 
 export const SidePanelOutletSchema = z.object({
   type: z.literal(OutletType.SIDE_PANEL),
@@ -43,7 +41,7 @@ export const SidePanelOutletSchema = z.object({
   path: z.string(),
   nested: z.boolean().nullable().optional(),
   componentName: z.string().nullable().optional(),
-  icon: z.string().default(""),
+  icon: z.string().default(''),
 });
 export type SidePanelOutlet = z.infer<typeof SidePanelOutletSchema>;
 
@@ -57,14 +55,12 @@ export const FilePreviewerOutletSchema = z.object({
 });
 export type FilePreviewerOutlet = z.infer<typeof FilePreviewerOutletSchema>;
 
-export const UiPluginExtensionPointOutletSchema = z.discriminatedUnion("type", [
+export const UiPluginExtensionPointOutletSchema = z.discriminatedUnion('type', [
   TopNavigationBarOutletSchema,
   SidePanelOutletSchema,
   FilePreviewerOutletSchema,
 ]);
-export type UiPluginExtensionPointOutlet = z.infer<
-  typeof UiPluginExtensionPointOutletSchema
->;
+export type UiPluginExtensionPointOutlet = z.infer<typeof UiPluginExtensionPointOutletSchema>;
 
 export const NestedPluginExtensionPointSchema = z.object({
   kind: z.literal(PluginKind.PLUGIN),
@@ -115,7 +111,7 @@ export const UiPluginExtensionPointSchema = z.object({
   outlets: z.array(UiPluginExtensionPointOutletSchema).default([]),
 });
 
-export const PluginExtensionPointSchema = z.discriminatedUnion("kind", [
+export const PluginExtensionPointSchema = z.discriminatedUnion('kind', [
   NestedPluginExtensionPointSchema,
   LoaderPluginExtensionPointSchema,
   LinkerPluginExtensionPointSchema,

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag (e.g. v1.2.3)"
+        description: 'Tag (e.g. v1.2.3)'
         required: false
 
 jobs:
@@ -62,7 +62,6 @@ jobs:
       - name: Run tests
         run: npm run test:ci
 
-
   # ------------------------------------------------------------------
   # BACKEND JOBS
   # ------------------------------------------------------------------
@@ -90,7 +89,7 @@ jobs:
 
   server-build-push:
     name: Server Build & Push Docker
-    needs: [ ui-test, backend-test ]
+    needs: [ui-test, backend-test]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -149,7 +148,7 @@ jobs:
   # ------------------------------------------------------------------
   create-release:
     name: Create GitHub Release
-    needs: [ server-build-push ]
+    needs: [server-build-push]
     runs-on: ubuntu-latest
     permissions:
       contents: write

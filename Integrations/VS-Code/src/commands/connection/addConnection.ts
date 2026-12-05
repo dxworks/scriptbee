@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
-import {connectionService} from '../../services/connectionService';
-import {COMMAND_REFRESH_UI} from '../commandIds';
-import {showErrorWithCopy} from '../../utils/errorUtils';
-import {logger} from '../../utils/logger';
+import { connectionService } from '../../services/connectionService';
+import { COMMAND_REFRESH_UI } from '../commandIds';
+import { showErrorWithCopy } from '../../utils/errorUtils';
+import { logger } from '../../utils/logger';
 
 export async function addConnection() {
   const name = await vscode.window.showInputBox({

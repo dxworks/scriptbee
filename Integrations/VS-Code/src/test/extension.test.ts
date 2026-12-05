@@ -1,17 +1,17 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
-import {connectionService} from '../services/connectionService';
+import { connectionService } from '../services/connectionService';
 import * as CommandIds from '../commands/commandIds';
-import {scriptSyncService} from '../services/scriptSyncService';
+import { scriptSyncService } from '../services/scriptSyncService';
 import axiosMockAdapter from 'axios-mock-adapter';
 import axiosInstance from '../api/axiosInstance';
-import {storage} from '../utils/storage';
-import {generateClassesService} from '../services/generateClassesService';
+import { storage } from '../utils/storage';
+import { generateClassesService } from '../services/generateClassesService';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as workspaceUtils from '../utils/workspaceUtils';
-import {liveUpdatesService} from '../services/liveUpdatesService';
+import { liveUpdatesService } from '../services/liveUpdatesService';
 
 suite('ScriptBee Extension UI Command Integration Tests', () => {
   let showInputBoxStub: sinon.SinonStub;
@@ -203,7 +203,9 @@ suite('ScriptBee Extension UI Command Integration Tests', () => {
 
       axiosMock.onPost(`${conn.url}/api/projects/proj-full-1/instances/inst-full-1/context/generate-classes`).reply(200, buffer);
 
-      await vscode.commands.executeCommand(CommandIds.COMMAND_GENERATE_CLASSES, { connection: conn });
+      await vscode.commands.executeCommand(CommandIds.COMMAND_GENERATE_CLASSES, {
+        connection: conn,
+      });
 
       const fullFilePath = path.join(tempGenPath, filePath);
       const exists = await fs

@@ -33,7 +33,8 @@
     color="primary"
     class="load-button"
     [disabled]="!selectedLoaderId() || selectedFileIds().size === 0 || isLoadModelsLoading()"
-    (click)="onLoadFilesClick()">
+    (click)="onLoadFilesClick()"
+  >
     Load Files
   </button>
 </div>

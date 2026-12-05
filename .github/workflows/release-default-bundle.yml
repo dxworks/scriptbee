@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag (e.g. bundle@1.2.3 or v1.2.3)"
+        description: 'Tag (e.g. bundle@1.2.3 or v1.2.3)'
         required: false
 
 jobs:

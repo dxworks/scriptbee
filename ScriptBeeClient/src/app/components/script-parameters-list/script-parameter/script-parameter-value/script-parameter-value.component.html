@@ -15,7 +15,8 @@
         [ngModel]="parameter().value"
         type="number"
         step="1"
-        (ngModelChange)="onParameterValueChange($event)" />
+        (ngModelChange)="onParameterValueChange($event)"
+      />
     </mat-form-field>
   }
   @case ('float') {
@@ -27,7 +28,8 @@
         placeholder="Value"
         [ngModel]="parameter().value"
         type="number"
-        (ngModelChange)="onParameterValueChange($event)" />
+        (ngModelChange)="onParameterValueChange($event)"
+      />
     </mat-form-field>
   }
   @case ('boolean') {

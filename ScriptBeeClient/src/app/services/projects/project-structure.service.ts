@@ -32,7 +32,9 @@ export class ProjectStructureService {
   }
 
   getScriptContent(projectId: string, scriptId: string): Observable<string> {
-    return this.http.get(`/api/projects/${projectId}/scripts/${scriptId}/content`, { responseType: 'text' });
+    return this.http.get(`/api/projects/${projectId}/scripts/${scriptId}/content`, {
+      responseType: 'text',
+    });
   }
 
   createProjectScript(projectId: string, scriptPath: string, scriptLanguage: string, parameters: ScriptParameter[]) {

@@ -5,7 +5,8 @@
         [plugin]="plugin"
         [installedVersion]="getInstalledVersion(plugin)"
         [projectId]="projectId()"
-        (actionCompleted)="actionCompleted.emit()"></app-plugin-marketplace-dashboard-list-item>
+        (actionCompleted)="actionCompleted.emit()"
+      ></app-plugin-marketplace-dashboard-list-item>
     }
   </div>
 } @else if (plugins() && plugins()!.length === 0) {

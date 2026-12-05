@@ -4,11 +4,11 @@ import * as sinon from 'sinon';
 import * as fs from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
-import {scriptSyncService} from '../../services/scriptSyncService';
+import { scriptSyncService } from '../../services/scriptSyncService';
 import * as projectFiles from '../../api/projectFiles';
-import {storage} from '../../utils/storage';
-import {connectionService} from '../../services/connectionService';
-import {liveUpdatesService} from '../../services/liveUpdatesService';
+import { storage } from '../../utils/storage';
+import { connectionService } from '../../services/connectionService';
+import { liveUpdatesService } from '../../services/liveUpdatesService';
 
 suite('ScriptSyncService Tests', function () {
   this.timeout(10000);
@@ -29,7 +29,13 @@ suite('ScriptSyncService Tests', function () {
 
     getProjectFilesStub = sinon.stub(projectFiles, 'getProjectFiles');
     getScriptContentStub = sinon.stub(projectFiles, 'getScriptContent');
-    sinon.stub(projectFiles, 'createScript').resolves({ id: 'new-id', name: 'new', path: 'new', absolutePath: '', language: 'javascript' });
+    sinon.stub(projectFiles, 'createScript').resolves({
+      id: 'new-id',
+      name: 'new',
+      path: 'new',
+      absolutePath: '',
+      language: 'javascript',
+    });
     sinon.stub(projectFiles, 'updateScriptContent').resolves();
     deleteProjectFileSpy = sinon.stub(projectFiles, 'deleteProjectFile').resolves();
     sinon.stub(liveUpdatesService, 'updateCacheEntry');
@@ -62,7 +68,14 @@ suite('ScriptSyncService Tests', function () {
 
     sinon.stub(connectionService, 'getConnections').resolves([{ id: connectionId, name: 'Test', url: 'http://api-pull', projectId }]);
 
-    const remoteNode = { id: 'remote-id', name: 'remote.js', type: 'file' as const, hasChildren: false, path: 'remote.js', absolutePath: '' };
+    const remoteNode = {
+      id: 'remote-id',
+      name: 'remote.js',
+      type: 'file' as const,
+      hasChildren: false,
+      path: 'remote.js',
+      absolutePath: '',
+    };
     getProjectFilesStub.resolves({
       data: [remoteNode],
       totalCount: 1,
@@ -89,7 +102,14 @@ suite('ScriptSyncService Tests', function () {
 
     sinon.stub(connectionService, 'getConnections').resolves([{ id: connectionId, name: 'Test', url: 'http://api-push', projectId }]);
 
-    const rootNode = { id: 'root-id', name: 'root.js', type: 'file' as const, hasChildren: false, path: 'root.js', absolutePath: '' };
+    const rootNode = {
+      id: 'root-id',
+      name: 'root.js',
+      type: 'file' as const,
+      hasChildren: false,
+      path: 'root.js',
+      absolutePath: '',
+    };
     getProjectFilesStub.resolves({
       data: [rootNode],
       totalCount: 1,

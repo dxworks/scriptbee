@@ -65,6 +65,7 @@ kubectl port-forward -n scriptbee svc/scriptbee 4201:80
 ```
 
 To stop:
+
 ```bash
 kubectl delete -f quickstart/kubernetes/base # or full
 ```
@@ -78,7 +79,7 @@ See [Kubernetes Quickstart README](quickstart/kubernetes/README.md) for full ins
 ScriptBee can be configured using environment variables. Below are the most important settings:
 
 | Variable                      | Description                                                      | Default                    |
-|-------------------------------|------------------------------------------------------------------|----------------------------|
+| ----------------------------- | ---------------------------------------------------------------- | -------------------------- |
 | `ConnectionStrings__mongodb`  | Connection string for the MongoDB instance used for persistence. | `mongodb://mongo:27017...` |
 | `UserFolder__UserFolderPath`  | Host path for storing project data and shared files.             |                            |
 | `SCRIPTBEE__ANALYSIS__DRIVER` | How analysis instances are managed: `docker` or `kubernetes`.    | `docker`                   |
@@ -139,15 +140,7 @@ Add the MCP server to your `.vscode/mcp.json` using one of the two supported tra
   "mcpServers": {
     "scriptbee-docker": {
       "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "GatewayApiUrl=http://host.docker.internal:5117",
-        "scriptbee-mcp",
-        "--stdio"
-      ]
+      "args": ["run", "-i", "--rm", "-e", "GatewayApiUrl=http://host.docker.internal:5117", "scriptbee-mcp", "--stdio"]
     }
   }
 }
@@ -163,15 +156,14 @@ ScriptBee supports pluggable Analysis Services. Official SDKs remove the HTTP bo
 focus on your business logic. Implement the use-case interfaces, register your container, and the SDK
 wires up all endpoints automatically.
 
-| Language   | Package                            | Docs                                                                            |
-| :--------- | :--------------------------------- | :------------------------------------------------------------------------------ |
-| C#         | `DxWorks.ScriptBee.Analysis.Sdk`   | [C# SDK Guide](https://dxworks.org/scriptbee/sdks/csharp_analysis_service_sdk)  |
-| Python     | `scriptbee-analysis-sdk`           | [Python SDK Guide](https://dxworks.org/scriptbee/sdks/python_analysis_service_sdk) |
-
+| Language | Package                          | Docs                                                                               |
+| :------- | :------------------------------- | :--------------------------------------------------------------------------------- |
+| C#       | `DxWorks.ScriptBee.Analysis.Sdk` | [C# SDK Guide](https://dxworks.org/scriptbee/sdks/csharp_analysis_service_sdk)     |
+| Python   | `scriptbee-analysis-sdk`         | [Python SDK Guide](https://dxworks.org/scriptbee/sdks/python_analysis_service_sdk) |
 
 ---
 
 ## Contributing
 
 For information on the repository structure, development setup, and how to contribute, please refer to our
-*[Contributing Guide](.github/CONTRIBUTING.md)*.
+_[Contributing Guide](.github/CONTRIBUTING.md)_.

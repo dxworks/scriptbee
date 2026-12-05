@@ -58,7 +58,9 @@ export class CreateProjectPage {
           },
           error: (errorResponse: HttpErrorResponse) => {
             const error = convertError(errorResponse);
-            this.snackbar.open(`Could not create project because ${error?.detail}`, 'Dismiss', { duration: 4000 });
+            this.snackbar.open(`Could not create project because ${error?.detail}`, 'Dismiss', {
+              duration: 4000,
+            });
           },
         });
     }

@@ -98,7 +98,9 @@ describe('ProjectMembersComponent', () => {
 
     // Assert
     expect(projectServiceSpy.updateProjectMember).toHaveBeenCalledWith('project-1', 'dev-team', 'editor', 'group');
-    expect(snackbarSpy.open).toHaveBeenCalledWith('Member access updated.', 'Dismiss', { duration: 3000 });
+    expect(snackbarSpy.open).toHaveBeenCalledWith('Member access updated.', 'Dismiss', {
+      duration: 3000,
+    });
   });
 
   it('should remove member when delete button is clicked', async () => {
