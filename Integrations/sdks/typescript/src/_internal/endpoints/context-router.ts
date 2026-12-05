@@ -1,19 +1,19 @@
-import { Hono } from "hono";
-import type { ClearContextUseCase } from "../../abstractions/clear-context-use-case.js";
-import type { GenerateClassesUseCase } from "../../abstractions/generate-classes-use-case.js";
-import type { GetContextGraphUseCase } from "../../abstractions/get-context-graph-use-case.js";
-import type { GetContextUseCase } from "../../abstractions/get-context-use-case.js";
-import type { LinkContextUseCase } from "../../abstractions/link-context-use-case.js";
-import type { LoadContextUseCase } from "../../abstractions/load-context-use-case.js";
-import type { FileId } from "../../domain/project.js";
-import { FileBundler } from "../../file-bundler.js";
+import {Hono} from "hono";
+import type {ClearContextUseCase} from "../../abstractions/clear-context-use-case.js";
+import type {GenerateClassesUseCase} from "../../abstractions/generate-classes-use-case.js";
+import type {GetContextGraphUseCase} from "../../abstractions/get-context-graph-use-case.js";
+import type {GetContextUseCase} from "../../abstractions/get-context-use-case.js";
+import type {LinkContextUseCase} from "../../abstractions/link-context-use-case.js";
+import type {LoadContextUseCase} from "../../abstractions/load-context-use-case.js";
+import type {FileId} from "../../domain/project.js";
+import {FileBundler} from "../../file-bundler.js";
 import {
-  WebGenerateClassesRequestSchema,
-  WebLinkContextCommandSchema,
-  WebLoadContextCommandSchema,
   webContextGraphEdgeFromDomain,
   webContextGraphNodeFromDomain,
   webContextSliceFromDomain,
+  WebGenerateClassesRequestSchema,
+  WebLinkContextCommandSchema,
+  WebLoadContextCommandSchema,
 } from "./contracts/web-models.js";
 
 export function makeContextRouter(options: {
@@ -67,7 +67,7 @@ export function makeContextRouter(options: {
     return new Response(null, { status: 204 });
   });
 
-  router.post("/api/context/clear", (c) => {
+  router.post("/api/context/clear", () => {
     options.clearContext().clear();
     return new Response(null, { status: 204 });
   });
