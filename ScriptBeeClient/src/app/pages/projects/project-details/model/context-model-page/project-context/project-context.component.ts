@@ -1,24 +1,24 @@
-import { Component, computed, inject, input, signal } from "@angular/core";
-import { rxResource } from "@angular/core/rxjs-interop";
-import { ProjectContextService } from "../../../../../../services/projects/project-context.service";
-import { ErrorStateComponent } from "../../../../../../components/error-state/error-state.component";
-import { SelectableTreeComponent } from "../../../../../../components/tree/selectable-tree/selectable-tree.component";
-import { TreeNode } from "../../../../../../types/tree-node";
-import { ProjectContext } from "../../../../../../types/returned-context-slice";
-import { finalize } from "rxjs";
-import { convertError } from "../../../../../../utils/api";
-import { LoadingProgressBarComponent } from "../../../../../../components/loading-progress-bar/loading-progress-bar.component";
-import { MatTabsModule } from "@angular/material/tabs";
-import { ProjectContextGraphComponent } from "../../../../../../components/project-context-graph/project-context-graph.component";
-import { MatButtonModule } from "@angular/material/button";
-import { MatIconModule } from "@angular/material/icon";
-import { MatTooltipModule } from "@angular/material/tooltip";
-import { HasPermissionDirective } from "../../../../../../directives/has-permission.directive";
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ProjectContextService } from '../../../../../../services/projects/project-context.service';
+import { ErrorStateComponent } from '../../../../../../components/error-state/error-state.component';
+import { SelectableTreeComponent } from '../../../../../../components/tree/selectable-tree/selectable-tree.component';
+import { TreeNode } from '../../../../../../types/tree-node';
+import { ProjectContext } from '../../../../../../types/returned-context-slice';
+import { finalize } from 'rxjs';
+import { convertError } from '../../../../../../utils/api';
+import { LoadingProgressBarComponent } from '../../../../../../components/loading-progress-bar/loading-progress-bar.component';
+import { MatTabsModule } from '@angular/material/tabs';
+import { ProjectContextGraphComponent } from '../../../../../../components/project-context-graph/project-context-graph.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { HasPermissionDirective } from '../../../../../../directives/has-permission.directive';
 
 @Component({
-  selector: "app-project-context",
-  templateUrl: "./project-context.component.html",
-  styleUrls: ["./project-context.component.scss"],
+  selector: 'app-project-context',
+  templateUrl: './project-context.component.html',
+  styleUrls: ['./project-context.component.scss'],
   imports: [
     ErrorStateComponent,
     SelectableTreeComponent,
@@ -43,8 +43,7 @@ export class ProjectContextComponent {
 
   projectContextResource = rxResource({
     params: () => ({ projectId: this.projectId(), instanceId: this.instanceId() }),
-    stream: ({ params }) =>
-      this.projectContextService.getProjectContext(params.projectId, params.instanceId),
+    stream: ({ params }) => this.projectContextService.getProjectContext(params.projectId, params.instanceId),
   });
   projectContextResourceError = computed(() => convertError(this.projectContextResource.error()));
 

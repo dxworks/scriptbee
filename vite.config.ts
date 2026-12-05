@@ -35,6 +35,10 @@ export default defineConfig({
   },
 
   fmt: {
+    singleQuote: true,
+    semi: true,
+    printWidth: 160,
+    trailingComma: "es5",
     ignorePatterns: [
       "**/node_modules/**",
       "**/dist/**",

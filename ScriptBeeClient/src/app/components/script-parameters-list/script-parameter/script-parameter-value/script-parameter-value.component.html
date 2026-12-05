@@ -1,17 +1,11 @@
 @switch (parameter().type) {
-  @case ("string") {
+  @case ('string') {
     <mat-form-field>
       <mat-label>Parameter Value</mat-label>
-      <input
-        id="parameter-value-string"
-        matInput
-        placeholder="Value"
-        [ngModel]="parameter().value"
-        (ngModelChange)="onParameterValueChange($event)"
-      />
+      <input id="parameter-value-string" matInput placeholder="Value" [ngModel]="parameter().value" (ngModelChange)="onParameterValueChange($event)" />
     </mat-form-field>
   }
-  @case ("integer") {
+  @case ('integer') {
     <mat-form-field>
       <mat-label>Parameter Value</mat-label>
       <input
@@ -25,7 +19,7 @@
       />
     </mat-form-field>
   }
-  @case ("float") {
+  @case ('float') {
     <mat-form-field>
       <mat-label>Parameter Value</mat-label>
       <input
@@ -38,12 +32,8 @@
       />
     </mat-form-field>
   }
-  @case ("boolean") {
-    <mat-checkbox
-      id="paramter-value-boolean"
-      [checked]="isCheckedValue(parameter().value)"
-      (change)="onParameterValueChange($event.checked)"
-    >
+  @case ('boolean') {
+    <mat-checkbox id="paramter-value-boolean" [checked]="isCheckedValue(parameter().value)" (change)="onParameterValueChange($event.checked)">
       Parameter Value
     </mat-checkbox>
   }

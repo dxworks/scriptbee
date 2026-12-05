@@ -2,7 +2,7 @@ export class UserFolderPathService {
   public static getUserFolderPath(projectId: string) {
     const path = localStorage.getItem(getUserFolderPathKey(projectId));
     if (path === null) {
-      return localStorage.getItem(previousCreateProjectKey()) ?? "C:\\Users\\user\\.scriptbee";
+      return localStorage.getItem(previousCreateProjectKey()) ?? 'C:\\Users\\user\\.scriptbee';
     }
     return path;
   }

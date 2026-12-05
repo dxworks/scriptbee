@@ -1,22 +1,22 @@
-import { Component, computed, effect, inject, signal } from "@angular/core";
-import { RouterLink, RouterOutlet } from "@angular/router";
-import { MatIcon, MatIconRegistry } from "@angular/material/icon";
-import { DomSanitizer } from "@angular/platform-browser";
-import { MatSidenavModule } from "@angular/material/sidenav";
-import { InstanceManagerComponent } from "./components/instance-manager/instance-manager.component";
-import { MatButton, MatIconButton } from "@angular/material/button";
-import { MatSlideToggle } from "@angular/material/slide-toggle";
-import { MatToolbar } from "@angular/material/toolbar";
-import { ProjectStateService } from "./services/projects/project-state.service";
-import { ProjectSideNavListComponent } from "./components/navigation/project-side-nav-list/project-side-nav-list.component";
-import { ThemeService } from "./services/common/theme.service";
-import { GatewayPluginsService } from "./services/plugin/gateway-plugins.service";
-import { AsyncPipe } from "@angular/common";
-import { AuthService } from "./services/auth/AuthService";
-import { HasPermissionDirective } from "./directives/has-permission.directive";
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { MatIcon, MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { InstanceManagerComponent } from './components/instance-manager/instance-manager.component';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatToolbar } from '@angular/material/toolbar';
+import { ProjectStateService } from './services/projects/project-state.service';
+import { ProjectSideNavListComponent } from './components/navigation/project-side-nav-list/project-side-nav-list.component';
+import { ThemeService } from './services/common/theme.service';
+import { GatewayPluginsService } from './services/plugin/gateway-plugins.service';
+import { AsyncPipe } from '@angular/common';
+import { AuthService } from './services/auth/AuthService';
+import { HasPermissionDirective } from './directives/has-permission.directive';
 
 @Component({
-  selector: "app-root",
+  selector: 'app-root',
   imports: [
     RouterOutlet,
     MatSidenavModule,
@@ -31,8 +31,8 @@ import { HasPermissionDirective } from "./directives/has-permission.directive";
     AsyncPipe,
     HasPermissionDirective,
   ],
-  templateUrl: "./app.component.html",
-  styleUrl: "./app.component.scss",
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
   private matIconRegistry = inject(MatIconRegistry);
@@ -45,7 +45,7 @@ export class AppComponent {
 
   navBarsElements = this.gatewayPluginsService.topNavigationBarOutlets;
 
-  isMenuOpen = signal<boolean>(localStorage.getItem("isMenuOpen") === "true");
+  isMenuOpen = signal<boolean>(localStorage.getItem('isMenuOpen') === 'true');
 
   shouldDisplayMenuHamburger = computed(() => {
     return !!this.projectState.currentProjectId();
@@ -53,19 +53,17 @@ export class AppComponent {
 
   sideNavWidth = computed(() => {
     if (!this.shouldDisplayMenuHamburger()) {
-      return "0px";
+      return '0px';
     }
 
-    return this.isMenuOpen() ? "200px" : "56px";
+    return this.isMenuOpen() ? '200px' : '56px';
   });
 
   constructor() {
-    this.matIconRegistry.addSvgIconSet(
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/mdi.svg"),
-    );
+    this.matIconRegistry.addSvgIconSet(this.domSanitizer.bypassSecurityTrustResourceUrl('./assets/mdi.svg'));
 
     effect(() => {
-      localStorage.setItem("isMenuOpen", String(this.isMenuOpen()));
+      localStorage.setItem('isMenuOpen', String(this.isMenuOpen()));
     });
   }
 

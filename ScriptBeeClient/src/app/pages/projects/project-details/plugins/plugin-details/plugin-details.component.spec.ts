@@ -1,14 +1,14 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { PluginDetailsComponent } from "./plugin-details.component";
-import { PluginService } from "../../../../../services/plugin/plugin.service";
-import { ActivatedRoute } from "@angular/router";
-import { of, throwError } from "rxjs";
-import { beforeEach, describe, expect, it, Mock, vi } from "vitest";
-import { By } from "@angular/platform-browser";
-import { HttpErrorResponse } from "@angular/common/http";
-import { PermissionsService } from "../../../../../services/auth/permissions.service";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PluginDetailsComponent } from './plugin-details.component';
+import { PluginService } from '../../../../../services/plugin/plugin.service';
+import { ActivatedRoute } from '@angular/router';
+import { of, throwError } from 'rxjs';
+import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+import { By } from '@angular/platform-browser';
+import { HttpErrorResponse } from '@angular/common/http';
+import { PermissionsService } from '../../../../../services/auth/permissions.service';
 
-describe("PluginDetailsComponent", () => {
+describe('PluginDetailsComponent', () => {
   let fixture: ComponentFixture<PluginDetailsComponent>;
 
   let pluginServiceSpy: {
@@ -23,9 +23,9 @@ describe("PluginDetailsComponent", () => {
     };
 
     const activatedRouteMock = {
-      params: of({ pluginId: "test-plugin" }),
+      params: of({ pluginId: 'test-plugin' }),
       parent: {
-        params: of({ id: "project-id" }),
+        params: of({ id: 'project-id' }),
         parent: null,
       },
     };
@@ -47,10 +47,10 @@ describe("PluginDetailsComponent", () => {
     fixture = TestBed.createComponent(PluginDetailsComponent);
   });
 
-  it("should display error state when plugin is not found", async () => {
+  it('should display error state when plugin is not found', async () => {
     // Arrange
     const errorResponse = new HttpErrorResponse({
-      error: { title: "Plugin Not Found" },
+      error: { title: 'Plugin Not Found' },
       status: 404,
     });
     pluginServiceSpy.getPlugin.mockReturnValue(throwError(() => errorResponse));
@@ -61,19 +61,19 @@ describe("PluginDetailsComponent", () => {
     fixture.detectChanges();
 
     // Assert
-    const errorState = fixture.debugElement.query(By.css("app-error-state"));
+    const errorState = fixture.debugElement.query(By.css('app-error-state'));
     expect(errorState).toBeTruthy();
-    expect(errorState.nativeElement.textContent).toContain("Plugin Not Found");
+    expect(errorState.nativeElement.textContent).toContain('Plugin Not Found');
   });
 
-  it("should display plugin details when plugin exists", async () => {
+  it('should display plugin details when plugin exists', async () => {
     // Arrange
     const mockPlugin = {
-      id: "test-plugin",
-      name: "Test Plugin",
-      type: "Plugin",
+      id: 'test-plugin',
+      name: 'Test Plugin',
+      type: 'Plugin',
       authors: [],
-      versions: [{ version: "1.0.0" }],
+      versions: [{ version: '1.0.0' }],
     };
     pluginServiceSpy.getPlugin.mockReturnValue(of(mockPlugin));
 
@@ -83,8 +83,8 @@ describe("PluginDetailsComponent", () => {
     fixture.detectChanges();
 
     // Assert
-    const header = fixture.debugElement.query(By.css("app-plugin-details-header"));
+    const header = fixture.debugElement.query(By.css('app-plugin-details-header'));
     expect(header).toBeTruthy();
-    expect(fixture.debugElement.query(By.css("app-error-state"))).toBeFalsy();
+    expect(fixture.debugElement.query(By.css('app-error-state'))).toBeFalsy();
   });
 });

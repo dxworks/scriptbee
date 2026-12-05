@@ -1,4 +1,4 @@
-export type ParameterType = "string" | "integer" | "float" | "boolean";
+export type ParameterType = 'string' | 'integer' | 'float' | 'boolean';
 
 export type ParameterValue = string | number | boolean;
 

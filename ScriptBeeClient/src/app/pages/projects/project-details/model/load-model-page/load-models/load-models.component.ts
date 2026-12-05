@@ -1,31 +1,24 @@
-import { Component, computed, inject, input, resource, signal } from "@angular/core";
-import { MatButtonModule } from "@angular/material/button";
-import { MatSelectModule } from "@angular/material/select";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatCheckboxModule } from "@angular/material/checkbox";
-import { MatIconModule } from "@angular/material/icon";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { HttpErrorResponse } from "@angular/common/http";
-import { LoaderService } from "../../../../../../services/instances/loader.service";
-import { ProjectStateService } from "../../../../../../services/projects/project-state.service";
-import { convertError } from "../../../../../../utils/api";
-import { LoadingProgressBarComponent } from "../../../../../../components/loading-progress-bar/loading-progress-bar.component";
-import { Project } from "../../../../../../types/project";
-import { Loader } from "../../../../../../types/load-model";
-import { finalize, firstValueFrom } from "rxjs";
+import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { HttpErrorResponse } from '@angular/common/http';
+import { LoaderService } from '../../../../../../services/instances/loader.service';
+import { ProjectStateService } from '../../../../../../services/projects/project-state.service';
+import { convertError } from '../../../../../../utils/api';
+import { LoadingProgressBarComponent } from '../../../../../../components/loading-progress-bar/loading-progress-bar.component';
+import { Project } from '../../../../../../types/project';
+import { Loader } from '../../../../../../types/load-model';
+import { finalize, firstValueFrom } from 'rxjs';
 
 @Component({
-  selector: "app-load-models",
-  templateUrl: "./load-models.component.html",
-  styleUrls: ["./load-models.component.scss"],
-  imports: [
-    MatButtonModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    MatCheckboxModule,
-    MatIconModule,
-    LoadingProgressBarComponent,
-  ],
+  selector: 'app-load-models',
+  templateUrl: './load-models.component.html',
+  styleUrls: ['./load-models.component.scss'],
+  imports: [MatButtonModule, MatSelectModule, MatFormFieldModule, MatCheckboxModule, MatIconModule, LoadingProgressBarComponent],
 })
 export class LoadModelsComponent {
   project = input.required<Project>();
@@ -43,15 +36,12 @@ export class LoadModelsComponent {
 
   loadersResource = resource({
     params: () => ({ projectId: this.project().id, instanceId: this.instanceId() }),
-    loader: ({ params }) =>
-      firstValueFrom(this.loaderService.getAllLoaders(params.projectId, params.instanceId)),
+    loader: ({ params }) => firstValueFrom(this.loaderService.getAllLoaders(params.projectId, params.instanceId)),
   });
 
   loaders = computed<Loader[]>(() => this.loadersResource.value() ?? []);
 
-  loadedFileEntries = computed(() =>
-    Object.entries(this.project().loadedFiles).filter(([, files]) => files.length > 0),
-  );
+  loadedFileEntries = computed(() => Object.entries(this.project().loadedFiles).filter(([, files]) => files.length > 0));
 
   onLoaderChange(loaderId: string | null) {
     this.selectedLoaderId.set(loaderId);
@@ -90,11 +80,11 @@ export class LoadModelsComponent {
         next: () => {
           this.selectedFileIds.set(new Set());
           this.projectStateService.reloadCurrentProject();
-          this.snackbar.open("Load successful", "Dismiss", { duration: 4000 });
+          this.snackbar.open('Load successful', 'Dismiss', { duration: 4000 });
         },
         error: (errorResponse: HttpErrorResponse) => {
           const error = convertError(errorResponse);
-          this.snackbar.open(`Could not load models: ${error?.title}`, "Dismiss", {
+          this.snackbar.open(`Could not load models: ${error?.title}`, 'Dismiss', {
             duration: 4000,
           });
         },
@@ -109,11 +99,11 @@ export class LoadModelsComponent {
       .subscribe({
         next: () => {
           this.projectStateService.reloadCurrentProject();
-          this.snackbar.open("File unloaded", "Dismiss", { duration: 3000 });
+          this.snackbar.open('File unloaded', 'Dismiss', { duration: 3000 });
         },
         error: (errorResponse: HttpErrorResponse) => {
           const error = convertError(errorResponse);
-          this.snackbar.open(`Could not unload file: ${error?.title}`, "Dismiss", {
+          this.snackbar.open(`Could not unload file: ${error?.title}`, 'Dismiss', {
             duration: 4000,
           });
         },
@@ -128,11 +118,11 @@ export class LoadModelsComponent {
       .subscribe({
         next: () => {
           this.projectStateService.reloadCurrentProject();
-          this.snackbar.open("Loader unloaded", "Dismiss", { duration: 3000 });
+          this.snackbar.open('Loader unloaded', 'Dismiss', { duration: 3000 });
         },
         error: (errorResponse: HttpErrorResponse) => {
           const error = convertError(errorResponse);
-          this.snackbar.open(`Could not unload loader: ${error?.title}`, "Dismiss", {
+          this.snackbar.open(`Could not unload loader: ${error?.title}`, 'Dismiss', {
             duration: 4000,
           });
         },

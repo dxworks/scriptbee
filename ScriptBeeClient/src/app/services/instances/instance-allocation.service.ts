@@ -1,12 +1,12 @@
-import { inject, Injectable } from "@angular/core";
-import { filter, map, of, switchMap, take, tap, timer } from "rxjs";
-import { InstanceInfo } from "../../types/instance";
-import { InstanceService } from "./instance.service";
-import { ProjectStateService } from "../projects/project-state.service";
-import { rxResource } from "@angular/core/rxjs-interop";
+import { inject, Injectable } from '@angular/core';
+import { filter, map, of, switchMap, take, tap, timer } from 'rxjs';
+import { InstanceInfo } from '../../types/instance';
+import { InstanceService } from './instance.service';
+import { ProjectStateService } from '../projects/project-state.service';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class InstanceAllocationService {
   private instanceService = inject(InstanceService);
@@ -36,7 +36,7 @@ export class InstanceAllocationService {
       return this.instanceService.getProjectInstances(projectId).pipe(
         map((instances) => {
           return instances.find((i) => i.id === currentInstanceId);
-        }),
+        })
       );
     },
   });
@@ -47,15 +47,15 @@ export class InstanceAllocationService {
         return timer(1500, 2000).pipe(
           switchMap(() => this.instanceService.getInstanceStatus(pollUrl)),
 
-          filter((instance) => instance.status !== "Allocating"),
+          filter((instance) => instance.status !== 'Allocating'),
 
-          take(1),
+          take(1)
         );
       }),
       tap((finalInstance) => {
         this.instancesResource.reload();
         this.setCurrentInstance(finalInstance);
-      }),
+      })
     );
   }
 
@@ -64,7 +64,7 @@ export class InstanceAllocationService {
       tap(() => {
         this.instancesResource.reload();
         this.clearCurrentInstance();
-      }),
+      })
     );
   }
 

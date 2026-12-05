@@ -1,7 +1,7 @@
-import { inject } from "@angular/core";
-import { CanActivateFn, Router } from "@angular/router";
-import { map, take } from "rxjs";
-import { AuthService } from "../services/auth/AuthService";
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { map, take } from 'rxjs';
+import { AuthService } from '../services/auth/AuthService';
 
 export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
@@ -14,7 +14,7 @@ export const authGuard: CanActivateFn = () => {
         return true;
       }
 
-      return router.createUrlTree(["/login"]);
-    }),
+      return router.createUrlTree(['/login']);
+    })
   );
 };

@@ -1,5 +1,5 @@
-import { Observable } from "rxjs";
-import { LoginResponse } from "angular-auth-oidc-client";
+import { Observable } from 'rxjs';
+import { LoginResponse } from 'angular-auth-oidc-client';
 
 export abstract class AuthService {
   abstract isAuthenticated$: Observable<boolean>;

@@ -1,6 +1,6 @@
-import { EChartsCoreOption, RegisteredSeriesOption } from "echarts/types/dist/echarts";
+import { EChartsCoreOption, RegisteredSeriesOption } from 'echarts/types/dist/echarts';
 
-export type Theme = "light" | "dark";
+export type Theme = 'light' | 'dark';
 
 type AllSeriesOptions = RegisteredSeriesOption[keyof RegisteredSeriesOption];
 
@@ -10,7 +10,7 @@ export interface ChartsPreviewerInput {
   options?: EChartsCoreOption;
 }
 
-export type ChartInput = Omit<ChartsPreviewerInput, "type">;
+export type ChartInput = Omit<ChartsPreviewerInput, 'type'>;
 
 export type EChartsChartInput = ChartInput;
 export type BarChartInput = ChartInput;

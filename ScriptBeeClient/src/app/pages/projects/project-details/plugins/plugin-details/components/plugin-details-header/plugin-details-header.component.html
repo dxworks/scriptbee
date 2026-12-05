@@ -9,12 +9,12 @@
   <div class="main-info">
     <div class="icon-container">
       <mat-icon color="primary">
-        {{ plugin().type === "Plugin" ? "extension" : "inventory_2" }}
+        {{ plugin().type === 'Plugin' ? 'extension' : 'inventory_2' }}
       </mat-icon>
     </div>
     <div class="titles">
       <h1 class="mat-headline-medium">{{ plugin().name }}</h1>
-      <p class="mat-body-large author">by {{ plugin().authors.join(", ") }}</p>
+      <p class="mat-body-large author">by {{ plugin().authors.join(', ') }}</p>
     </div>
 
     <div class="flex-spacer"></div>
@@ -22,42 +22,25 @@
     <div class="actions-container">
       @if (installedVersion()) {
         <div class="status-row">
-          <span class="mat-body-large status-text"
-            >Installed Version: v{{ installedVersion() }}</span
-          >
+          <span class="mat-body-large status-text">Installed Version: v{{ installedVersion() }}</span>
         </div>
       }
 
       <div class="action-buttons">
         @if (installedVersion()) {
-          <button
-            *hasPermission="'plugin:uninstall'"
-            mat-stroked-button
-            color="warn"
-            (click)="uninstall.emit()"
-          >
+          <button *hasPermission="'plugin:uninstall'" mat-stroked-button color="warn" (click)="uninstall.emit()">
             <mat-icon>delete</mat-icon>
             Uninstall
           </button>
         }
 
         @if (updateAvailable()) {
-          <button
-            *hasPermission="'plugin:install'"
-            mat-flat-button
-            color="primary"
-            (click)="install.emit()"
-          >
+          <button *hasPermission="'plugin:install'" mat-flat-button color="primary" (click)="install.emit()">
             <mat-icon>system_update_alt</mat-icon>
             Update
           </button>
         } @else if (!installedVersion()) {
-          <button
-            *hasPermission="'plugin:install'"
-            mat-flat-button
-            color="primary"
-            (click)="install.emit()"
-          >
+          <button *hasPermission="'plugin:install'" mat-flat-button color="primary" (click)="install.emit()">
             <mat-icon>download</mat-icon>
             Install
           </button>

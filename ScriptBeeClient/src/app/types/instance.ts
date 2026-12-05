@@ -1,4 +1,4 @@
-export type InstanceStatus = "Allocating" | "Running" | "Deallocating" | "NotFound";
+export type InstanceStatus = 'Allocating' | 'Running' | 'Deallocating' | 'NotFound';
 
 export interface InstanceInfo {
   id: string;

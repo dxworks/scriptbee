@@ -1,17 +1,17 @@
-import { Component, input, output } from "@angular/core";
-import { SelectionModel } from "@angular/cdk/collections";
-import { MatTreeModule } from "@angular/material/tree";
-import { TreeAction, TreeNode, TreeNodeWithParent } from "../../../types/tree-node";
-import { MatCheckboxModule } from "@angular/material/checkbox";
-import { MatButtonModule } from "@angular/material/button";
-import { MatIcon } from "@angular/material/icon";
-import { TreeActionsMenuComponent } from "../selectable-tree/tree-actions-menu/tree-actions-menu.component";
+import { Component, input, output } from '@angular/core';
+import { SelectionModel } from '@angular/cdk/collections';
+import { MatTreeModule } from '@angular/material/tree';
+import { TreeAction, TreeNode, TreeNodeWithParent } from '../../../types/tree-node';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { TreeActionsMenuComponent } from '../selectable-tree/tree-actions-menu/tree-actions-menu.component';
 
 @Component({
-  selector: "app-checkable-tree",
-  templateUrl: "./checkable-tree.component.html",
+  selector: 'app-checkable-tree',
+  templateUrl: './checkable-tree.component.html',
   imports: [MatTreeModule, MatCheckboxModule, MatButtonModule, MatIcon, TreeActionsMenuComponent],
-  styleUrls: ["./checkable-tree.component.scss"],
+  styleUrls: ['./checkable-tree.component.scss'],
 })
 export class CheckableTreeComponent<T> {
   data = input.required<TreeNodeWithParent<T>[], TreeNode<T>[]>({
@@ -25,8 +25,7 @@ export class CheckableTreeComponent<T> {
 
   childrenAccessor = (node: TreeNodeWithParent<T>) => node.children ?? [];
 
-  hasChild = (_: number, node: TreeNodeWithParent<T>) =>
-    !!node.children && node.children.length > 0;
+  hasChild = (_: number, node: TreeNodeWithParent<T>) => !!node.children && node.children.length > 0;
 
   isIndeterminate(node: TreeNodeWithParent<T>): boolean {
     if (!node.children || node.children.length === 0) {
@@ -34,10 +33,7 @@ export class CheckableTreeComponent<T> {
     }
     const selectedChildren = node.children.filter((child) => this.selection.isSelected(child));
     const indeterminateChildren = node.children.some((child) => this.isIndeterminate(child));
-    return (
-      indeterminateChildren ||
-      (selectedChildren.length > 0 && selectedChildren.length < node.children.length)
-    );
+    return indeterminateChildren || (selectedChildren.length > 0 && selectedChildren.length < node.children.length);
   }
 
   toggleSelection(node: TreeNodeWithParent<T>): void {
@@ -79,10 +75,7 @@ export class CheckableTreeComponent<T> {
   }
 }
 
-function transformToUITreeNode<T>(
-  nodes: TreeNode<T>[],
-  parent?: TreeNodeWithParent<T>,
-): TreeNodeWithParent<T>[] {
+function transformToUITreeNode<T>(nodes: TreeNode<T>[], parent?: TreeNodeWithParent<T>): TreeNodeWithParent<T>[] {
   return nodes.map((node) => {
     const newNode: TreeNodeWithParent<T> = {
       data: node.data,

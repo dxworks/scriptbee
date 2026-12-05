@@ -24,18 +24,9 @@
     </as-split-area>
 
     <as-split-area size="35">
-      <app-analysis-selector
-        *hasPermission="'analysis:view'"
-        [projectId]="projectId()!"
-        [(analysisId)]="analysisId"
-        #selector
-      />
+      <app-analysis-selector *hasPermission="'analysis:view'" [projectId]="projectId()!" [(analysisId)]="analysisId" #selector />
       @if (analysisId()) {
-        <app-analysis-output
-          *hasPermission="'analysis:view'"
-          [projectId]="projectId()!"
-          [analysisId]="analysisId()!"
-        />
+        <app-analysis-output *hasPermission="'analysis:view'" [projectId]="projectId()!" [analysisId]="analysisId()!" />
       } @else {
         <div class="no-analysis-message">There are no results since no analysis was run yet</div>
       }

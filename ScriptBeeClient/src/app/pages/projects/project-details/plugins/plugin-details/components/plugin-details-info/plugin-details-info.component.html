@@ -4,25 +4,17 @@
 
   <div class="plugin-links">
     @if (plugin().site) {
-      <a mat-button color="primary" [href]="plugin().site" target="_blank"
-        ><mat-icon>language</mat-icon> Website</a
-      >
+      <a mat-button color="primary" [href]="plugin().site" target="_blank"><mat-icon>language</mat-icon> Website</a>
     }
     @if (plugin().sourceCode) {
-      <a mat-button color="primary" [href]="plugin().sourceCode" target="_blank"
-        ><mat-icon>code</mat-icon> Source Code</a
-      >
+      <a mat-button color="primary" [href]="plugin().sourceCode" target="_blank"><mat-icon>code</mat-icon> Source Code</a>
     }
     @if (plugin().manifest) {
-      <a mat-button color="primary" [href]="plugin().manifest" target="_blank"
-        ><mat-icon>description</mat-icon> Manifest</a
-      >
+      <a mat-button color="primary" [href]="plugin().manifest" target="_blank"><mat-icon>description</mat-icon> Manifest</a>
     }
     @if (plugin().license) {
       <mat-chip-set
-        ><mat-chip
-          ><mat-icon matChipAvatar>gavel</mat-icon> License: {{ plugin().license }}</mat-chip
-        ></mat-chip-set
+        ><mat-chip><mat-icon matChipAvatar>gavel</mat-icon> License: {{ plugin().license }}</mat-chip></mat-chip-set
       >
     }
   </div>

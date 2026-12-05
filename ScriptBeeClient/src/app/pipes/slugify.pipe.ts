@@ -1,21 +1,21 @@
-import { Pipe, PipeTransform } from "@angular/core";
+import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: "slugify",
+  name: 'slugify',
 })
 export class SlugifyPipe implements PipeTransform {
   transform(input: string | null): string {
     if (!input) {
-      return "";
+      return '';
     }
 
     return input
       .toString()
       .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^\w-]+/g, "")
-      .replace(/--+/g, "-")
-      .replace(/^-+/, "")
-      .replace(/-+$/, "");
+      .replace(/\s+/g, '-')
+      .replace(/[^\w-]+/g, '')
+      .replace(/--+/g, '-')
+      .replace(/^-+/, '')
+      .replace(/-+$/, '');
   }
 }

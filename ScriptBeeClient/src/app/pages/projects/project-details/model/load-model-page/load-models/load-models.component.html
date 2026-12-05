@@ -16,11 +16,7 @@
     <div class="files-list">
       @for (file of project().savedFiles; track file.id) {
         <div class="file-row">
-          <mat-checkbox
-            [checked]="isFileSelected(file.id)"
-            [disabled]="!selectedLoaderId()"
-            (change)="toggleFile(file.id)"
-          >
+          <mat-checkbox [checked]="isFileSelected(file.id)" [disabled]="!selectedLoaderId()" (change)="toggleFile(file.id)">
             {{ file.name }}
           </mat-checkbox>
         </div>
@@ -51,12 +47,7 @@
       <div class="loader-group">
         <div class="loader-group-header">
           <span class="loader-id">{{ entry[0] }}</span>
-          <button
-            mat-icon-button
-            color="warn"
-            [disabled]="unloadingLoaderId() === entry[0]"
-            (click)="onUnloadLoader(entry[0])"
-          >
+          <button mat-icon-button color="warn" [disabled]="unloadingLoaderId() === entry[0]" (click)="onUnloadLoader(entry[0])">
             <mat-icon>delete_sweep</mat-icon>
           </button>
         </div>
@@ -64,12 +55,7 @@
           @for (file of entry[1]; track file.id) {
             <div class="loaded-file-row">
               <span class="file-name">{{ file.name }}</span>
-              <button
-                mat-icon-button
-                color="warn"
-                [disabled]="unloadingFileId() === file.id"
-                (click)="onUnloadFile(entry[0], file.id)"
-              >
+              <button mat-icon-button color="warn" [disabled]="unloadingFileId() === file.id" (click)="onUnloadFile(entry[0], file.id)">
                 <mat-icon>delete</mat-icon>
               </button>
             </div>

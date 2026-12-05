@@ -21,21 +21,12 @@
   <h4>User Folder</h4>
 
   <div class="user-folder-info">
-    <i
-      >This is the path used to copy the path in Analysis tab as well as for the VS Code extension
-      open shortcut</i
-    >
+    <i>This is the path used to copy the path in Analysis tab as well as for the VS Code extension open shortcut</i>
   </div>
 
   <mat-form-field class="user-folder">
     <mat-label>User Folder Root Path</mat-label>
-    <input
-      matInput
-      type="text"
-      placeholder="C:\Users\my-user\.scriptbee"
-      [value]="userFolderPath()"
-      (change)="onUserFolderPathChange($event)"
-    />
+    <input matInput type="text" placeholder="C:\Users\my-user\.scriptbee" [value]="userFolderPath()" (change)="onUserFolderPathChange($event)" />
   </mat-form-field>
 
   <mat-divider></mat-divider>

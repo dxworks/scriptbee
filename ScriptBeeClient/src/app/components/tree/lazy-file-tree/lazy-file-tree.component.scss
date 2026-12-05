@@ -2,11 +2,11 @@
   display: none;
 }
 
-.non-selectable-tree .mat-nested-tree-node div[role="group"] {
+.non-selectable-tree .mat-nested-tree-node div[role='group'] {
   padding-left: 32px;
 }
 
-.non-selectable-tree div[role="group"] > .mat-nested-tree-node {
+.non-selectable-tree div[role='group'] > .mat-nested-tree-node {
   padding: 0 !important;
 }
 

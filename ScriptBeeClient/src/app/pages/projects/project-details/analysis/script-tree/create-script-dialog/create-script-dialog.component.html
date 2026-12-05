@@ -6,10 +6,7 @@
       <input id="script-name" matInput [(ngModel)]="scriptPath" />
     </mat-form-field>
 
-    <app-create-script-dialog-script-language
-      [projectId]="data.projectId"
-      [(scriptLanguage)]="scriptLanguage"
-    />
+    <app-create-script-dialog-script-language [projectId]="data.projectId" [(scriptLanguage)]="scriptLanguage" />
   </div>
 
   <div class="text-alignment">

@@ -1,6 +1,6 @@
-import { Component, inject } from "@angular/core";
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from "@angular/material/dialog";
-import { MatButtonModule } from "@angular/material/button";
+import { Component, inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 
 export interface ConfirmationDialogData {
   title: string;
@@ -10,10 +10,10 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
-  selector: "app-confirmation-dialog",
+  selector: 'app-confirmation-dialog',
   imports: [MatDialogModule, MatButtonModule],
-  templateUrl: "./confirmation-dialog.component.html",
-  styleUrls: ["./confirmation-dialog.component.scss"],
+  templateUrl: './confirmation-dialog.component.html',
+  styleUrls: ['./confirmation-dialog.component.scss'],
 })
 export class ConfirmationDialogComponent {
   public dialogRef = inject(MatDialogRef<ConfirmationDialogComponent>);

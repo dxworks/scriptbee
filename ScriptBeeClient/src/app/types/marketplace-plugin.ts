@@ -1,4 +1,4 @@
-export type MarketplacePluginType = "Plugin" | "Bundle";
+export type MarketplacePluginType = 'Plugin' | 'Bundle';
 
 export interface PluginVersion {
   version: string;

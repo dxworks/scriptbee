@@ -1,17 +1,14 @@
-import { Component, computed, input, output, signal } from "@angular/core";
-import { MatExpansionPanel } from "@angular/material/expansion";
-import { ScriptParameter } from "../../types/script-types";
-import {
-  ParameterWithError,
-  ScriptParameterComponent,
-} from "./script-parameter/script-parameter.component";
-import { MatButtonModule } from "@angular/material/button";
-import { MatDivider } from "@angular/material/divider";
+import { Component, computed, input, output, signal } from '@angular/core';
+import { MatExpansionPanel } from '@angular/material/expansion';
+import { ScriptParameter } from '../../types/script-types';
+import { ParameterWithError, ScriptParameterComponent } from './script-parameter/script-parameter.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
 
 @Component({
-  selector: "app-script-parameters-list",
-  templateUrl: "./script-parameters-list.component.html",
-  styleUrls: ["./script-parameters-list.component.scss"],
+  selector: 'app-script-parameters-list',
+  templateUrl: './script-parameters-list.component.html',
+  styleUrls: ['./script-parameters-list.component.scss'],
   viewProviders: [MatExpansionPanel],
   imports: [ScriptParameterComponent, MatButtonModule, MatDivider],
 })
@@ -40,8 +37,8 @@ export class ScriptParametersListComponent {
     this.parametersChange.emit([
       ...this.parametersWithErrors(),
       {
-        name: "parameter-" + index,
-        type: "string",
+        name: 'parameter-' + index,
+        type: 'string',
         index,
       },
     ]);
@@ -53,30 +50,22 @@ export class ScriptParametersListComponent {
   }
 
   onParameterChange(parameter: ParameterWithError) {
-    this.parametersChange.emit(
-      this.parameters().map((p, index) => (index === parameter.index ? parameter : p)),
-    );
+    this.parametersChange.emit(this.parameters().map((p, index) => (index === parameter.index ? parameter : p)));
   }
 
-  private getParameterError(
-    parameter: ScriptParameter,
-    parameters: ScriptParameter[],
-  ): string | undefined {
+  private getParameterError(parameter: ScriptParameter, parameters: ScriptParameter[]): string | undefined {
     if (!parameter.name) {
-      return "Parameter name is required";
+      return 'Parameter name is required';
     }
 
     if (!this.isParameterNameUnique(parameter, parameters)) {
-      return "Parameter name must be unique";
+      return 'Parameter name must be unique';
     }
 
     return undefined;
   }
 
-  private isParameterNameUnique(
-    parameter: ScriptParameter,
-    parameters: ScriptParameter[],
-  ): boolean {
+  private isParameterNameUnique(parameter: ScriptParameter, parameters: ScriptParameter[]): boolean {
     let numbersOfApparitions = 0;
     for (const item of parameters) {
       if (item.name === parameter.name) {

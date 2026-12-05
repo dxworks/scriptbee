@@ -1,5 +1,5 @@
-import cytoscape from "cytoscape";
-import { ContextGraphEdge, ContextGraphNode } from "../../types/context-graph";
+import cytoscape from 'cytoscape';
+import { ContextGraphEdge, ContextGraphNode } from '../../types/context-graph';
 
 export class CytoscapeGraphController {
   cy?: cytoscape.Core;
@@ -21,49 +21,45 @@ export class CytoscapeGraphController {
       elements: [],
       style: [
         {
-          selector: "node",
+          selector: 'node',
           style: {
-            "background-color": "data(color)",
-            label: "data(displayLabel)",
-            color: "#333",
-            "text-valign": "center",
-            "text-halign": "center",
-            "font-size": "12px",
-            "text-outline-color": "#fff",
-            "text-outline-width": 2,
+            'background-color': 'data(color)',
+            label: 'data(displayLabel)',
+            color: '#333',
+            'text-valign': 'center',
+            'text-halign': 'center',
+            'font-size': '12px',
+            'text-outline-color': '#fff',
+            'text-outline-width': 2,
             width: 40,
             height: 40,
           },
         },
         {
-          selector: "edge",
+          selector: 'edge',
           style: {
             width: 2,
-            "line-color": "#ccc",
-            "target-arrow-color": "#ccc",
-            "target-arrow-shape": "triangle",
-            "curve-style": "bezier",
-            label: "data(label)",
-            "font-size": "10px",
-            "text-rotation": "autorotate",
-            "text-background-opacity": 1,
-            "text-background-color": "#fff",
-            "text-background-padding": "2",
+            'line-color': '#ccc',
+            'target-arrow-color': '#ccc',
+            'target-arrow-shape': 'triangle',
+            'curve-style': 'bezier',
+            label: 'data(label)',
+            'font-size': '10px',
+            'text-rotation': 'autorotate',
+            'text-background-opacity': 1,
+            'text-background-color': '#fff',
+            'text-background-padding': '2',
           },
         },
       ],
       layout: {
-        name: "cose",
+        name: 'cose',
         animate: false,
       },
     });
   }
 
-  updateData(
-    nodes: ContextGraphNode[],
-    edges: ContextGraphEdge[],
-    nodeColorProvider: (type: string) => string,
-  ) {
+  updateData(nodes: ContextGraphNode[], edges: ContextGraphEdge[], nodeColorProvider: (type: string) => string) {
     if (!this.cy) {
       return;
     }
@@ -80,12 +76,12 @@ export class CytoscapeGraphController {
         addedIds.add(node.id);
         const fullLabel = node.label || node.id;
         newElements.push({
-          group: "nodes",
+          group: 'nodes',
           data: {
             id: node.id,
             label: fullLabel,
             displayLabel: this.truncateLabel(fullLabel),
-            type: node.type || "Unknown",
+            type: node.type || 'Unknown',
             loader: node.loader,
             properties: node.properties || {},
             color: nodeColorProvider(node.type),
@@ -96,11 +92,11 @@ export class CytoscapeGraphController {
 
     edges.forEach((edge) => {
       if (!edge || !edge.source || !edge.target) return;
-      const edgeId = `${edge.source}-${edge.target}-${edge.label || ""}`;
+      const edgeId = `${edge.source}-${edge.target}-${edge.label || ''}`;
       if (this.cy!.getElementById(edgeId).length === 0 && !addedIds.has(edgeId)) {
         addedIds.add(edgeId);
         newElements.push({
-          group: "edges",
+          group: 'edges',
           data: {
             id: edgeId,
             source: edge.source,
@@ -115,7 +111,7 @@ export class CytoscapeGraphController {
       try {
         this.cy.add(newElements);
       } catch (e) {
-        console.error("[Cytoscape] Failed to add elements:", e);
+        console.error('[Cytoscape] Failed to add elements:', e);
       }
 
       this.cy.resize();
@@ -124,7 +120,7 @@ export class CytoscapeGraphController {
         const hasEdges = this.cy.edges().length > 0;
         const layoutOptions = hasEdges
           ? {
-              name: "cose",
+              name: 'cose',
               animate: false,
               fit: true,
               padding: 30,
@@ -134,7 +130,7 @@ export class CytoscapeGraphController {
               edgeElasticity: () => 100,
             }
           : {
-              name: "grid",
+              name: 'grid',
               animate: false,
               fit: true,
               padding: 30,
@@ -144,7 +140,7 @@ export class CytoscapeGraphController {
           const layout = this.cy.layout(layoutOptions);
           layout.run();
         } catch (e) {
-          console.error("[Cytoscape] Layout failed:", e);
+          console.error('[Cytoscape] Layout failed:', e);
         }
       }
 
@@ -153,7 +149,7 @@ export class CytoscapeGraphController {
   }
 
   onNodeClick(handler: (node: string, attributes: ContextGraphNode) => void) {
-    this.cy?.on("tap", "node", (evt) => {
+    this.cy?.on('tap', 'node', (evt) => {
       const data = evt.target.data();
       const attrs: ContextGraphNode = {
         id: data.id,
@@ -167,13 +163,13 @@ export class CytoscapeGraphController {
   }
 
   onNodeHover() {
-    this.cy?.on("mouseover", "node", (evt) => {
+    this.cy?.on('mouseover', 'node', (evt) => {
       const data = evt.target.data();
       this.container.title = data.label || data.id;
     });
 
-    this.cy?.on("mouseout", "node", () => {
-      this.container.title = "";
+    this.cy?.on('mouseout', 'node', () => {
+      this.container.title = '';
     });
   }
 

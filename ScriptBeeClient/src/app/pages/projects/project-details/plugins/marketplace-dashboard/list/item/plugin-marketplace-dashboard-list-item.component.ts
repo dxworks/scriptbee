@@ -1,23 +1,23 @@
-import { Component, computed, inject, input, output, signal } from "@angular/core";
-import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
-import { MatCardModule } from "@angular/material/card";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { MatButtonModule } from "@angular/material/button";
-import { MatChipsModule } from "@angular/material/chips";
-import { MatIconModule } from "@angular/material/icon";
-import { MatDividerModule } from "@angular/material/divider";
-import { MatTooltipModule } from "@angular/material/tooltip";
-import { MatBadgeModule } from "@angular/material/badge";
-import { RouterModule } from "@angular/router";
-import { MarketplacePlugin } from "../../../../../../../types/marketplace-plugin";
-import { PluginService } from "../../../../../../../services/plugin/plugin.service";
-import { finalize } from "rxjs";
-import { HasPermissionDirective } from "../../../../../../../directives/has-permission.directive";
+import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatBadgeModule } from '@angular/material/badge';
+import { RouterModule } from '@angular/router';
+import { MarketplacePlugin } from '../../../../../../../types/marketplace-plugin';
+import { PluginService } from '../../../../../../../services/plugin/plugin.service';
+import { finalize } from 'rxjs';
+import { HasPermissionDirective } from '../../../../../../../directives/has-permission.directive';
 
 @Component({
-  selector: "app-plugin-marketplace-dashboard-list-item",
-  templateUrl: "./plugin-marketplace-dashboard-list-item.component.html",
-  styleUrls: ["./plugin-marketplace-dashboard-list-item.component.scss"],
+  selector: 'app-plugin-marketplace-dashboard-list-item',
+  templateUrl: './plugin-marketplace-dashboard-list-item.component.html',
+  styleUrls: ['./plugin-marketplace-dashboard-list-item.component.scss'],
   imports: [
     MatCardModule,
     MatProgressSpinnerModule,
@@ -70,10 +70,10 @@ export class PluginMarketplaceDashboardListItemComponent {
     request.pipe(finalize(() => this.loading.set(false))).subscribe({
       next: () => {
         this.actionCompleted.emit();
-        this.snackbar.open(`${project.type} installed successfully`, "Dismiss", { duration: 4000 });
+        this.snackbar.open(`${project.type} installed successfully`, 'Dismiss', { duration: 4000 });
       },
       error: () => {
-        this.snackbar.open(`Could not install ${project.type.toLowerCase()}`, "Dismiss", {
+        this.snackbar.open(`Could not install ${project.type.toLowerCase()}`, 'Dismiss', {
           duration: 4000,
         });
       },
@@ -96,12 +96,12 @@ export class PluginMarketplaceDashboardListItemComponent {
     request.pipe(finalize(() => this.loading.set(false))).subscribe({
       next: () => {
         this.actionCompleted.emit();
-        this.snackbar.open(`${project.type} uninstalled successfully`, "Dismiss", {
+        this.snackbar.open(`${project.type} uninstalled successfully`, 'Dismiss', {
           duration: 4000,
         });
       },
       error: () => {
-        this.snackbar.open(`Could not uninstall ${project.type.toLowerCase()}`, "Dismiss", {
+        this.snackbar.open(`Could not uninstall ${project.type.toLowerCase()}`, 'Dismiss', {
           duration: 4000,
         });
       },

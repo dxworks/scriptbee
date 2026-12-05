@@ -1,12 +1,12 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { By } from "@angular/platform-browser";
-import { of } from "rxjs";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { of } from 'rxjs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AuthService } from "../../services/auth/AuthService";
-import { LoginComponent } from "./login.component";
+import { AuthService } from '../../services/auth/AuthService';
+import { LoginComponent } from './login.component';
 
-describe("LoginComponent", () => {
+describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
   let authService: { login: ReturnType<typeof vi.fn> };
@@ -30,22 +30,22 @@ describe("LoginComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it("should render a sign in page for OIDC-only authentication", () => {
-    const heading = fixture.nativeElement.querySelector("h1");
-    const subtitle = fixture.nativeElement.querySelector(".subtitle");
+  it('should render a sign in page for OIDC-only authentication', () => {
+    const heading = fixture.nativeElement.querySelector('h1');
+    const subtitle = fixture.nativeElement.querySelector('.subtitle');
 
-    expect(heading.textContent).toContain("Welcome to ScriptBee");
-    expect(subtitle.textContent).toContain("OpenID Connect");
+    expect(heading.textContent).toContain('Welcome to ScriptBee');
+    expect(subtitle.textContent).toContain('OpenID Connect');
   });
 
-  it("should trigger the OIDC login flow when the login button is clicked", () => {
-    const button = fixture.debugElement.query(By.css(".login-button"));
+  it('should trigger the OIDC login flow when the login button is clicked', () => {
+    const button = fixture.debugElement.query(By.css('.login-button'));
 
-    button.triggerEventHandler("click", null);
+    button.triggerEventHandler('click', null);
 
     expect(authService.login).toHaveBeenCalledTimes(1);
   });

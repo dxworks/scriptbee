@@ -3,10 +3,7 @@
 @if (getLinkersResource.isLoading()) {
   <app-loading-progress-bar title="Loading linkers..."></app-loading-progress-bar>
 } @else if (getLinkersResourceError()) {
-  <app-error-state
-    [error]="getLinkersResourceError()!"
-    (retry)="getLinkersResource.reload()"
-  ></app-error-state>
+  <app-error-state [error]="getLinkersResourceError()!" (retry)="getLinkersResource.reload()"></app-error-state>
 } @else {
   <mat-form-field class="select-linker" appearance="fill">
     <mat-label>Linker</mat-label>
@@ -25,14 +22,7 @@
 }
 
 <div class="link-models-container">
-  <button
-    class="link-button"
-    mat-flat-button
-    [disabled]="!selectedLinkerId() || isLinkLoading()"
-    (click)="onLinkButtonClick()"
-  >
-    Link
-  </button>
+  <button class="link-button" mat-flat-button [disabled]="!selectedLinkerId() || isLinkLoading()" (click)="onLinkButtonClick()">Link</button>
 
   @if (!selectedLinkerId()) {
     <div class="warning">A linker must be selected</div>

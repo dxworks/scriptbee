@@ -24,11 +24,9 @@
           color="primary"
           [disabled]="element.installed"
           (click)="installVersion.emit(element.version)"
-          [matTooltip]="
-            element.installed ? 'Already Installed' : 'Install version ' + element.version
-          "
+          [matTooltip]="element.installed ? 'Already Installed' : 'Install version ' + element.version"
         >
-          <mat-icon>{{ element.installed ? "check_circle" : "download" }}</mat-icon>
+          <mat-icon>{{ element.installed ? 'check_circle' : 'download' }}</mat-icon>
         </button>
       </td>
     </ng-container>

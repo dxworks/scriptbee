@@ -1,19 +1,19 @@
-import { Component, computed, inject, model } from "@angular/core";
-import { ThemeService } from "./services/theme.service";
-import { ChartsPreviewerInput } from "./types/ChartInput";
-import { FormsModule } from "@angular/forms";
-import { ChartsPreviewer } from "./charts-previewer/charts-previewer";
+import { Component, computed, inject, model } from '@angular/core';
+import { ThemeService } from './services/theme.service';
+import { ChartsPreviewerInput } from './types/ChartInput';
+import { FormsModule } from '@angular/forms';
+import { ChartsPreviewer } from './charts-previewer/charts-previewer';
 
 @Component({
-  selector: "app-root",
+  selector: 'app-root',
   imports: [FormsModule, ChartsPreviewer],
-  templateUrl: "./app.html",
-  styleUrl: "./app.scss",
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
   readonly themeService = inject(ThemeService);
 
-  selectedChartType = model<string>("bar");
+  selectedChartType = model<string>('bar');
 
   barChartParameters = computed<ChartsPreviewerInput>(() => {
     const xAxisData = [];
@@ -22,30 +22,30 @@ export class App {
     const data3 = [];
 
     for (let i = 0; i < 100; i++) {
-      xAxisData.push("category" + i);
+      xAxisData.push('category' + i);
       data1.push((Math.sin(i / 5) * (i / 5 - 10) + i / 6) * 5);
       data2.push((Math.cos(i / 5) * (i / 5 - 10) + i / 6) * 5);
       data3.push((Math.sin(i / 5) * (i / 5 + 10) + i / 6) * 5);
     }
 
-    const series: ChartsPreviewerInput["series"] = [
+    const series: ChartsPreviewerInput['series'] = [
       {
-        name: "bar",
+        name: 'bar',
         data: data1,
       },
       {
-        name: "bar2",
+        name: 'bar2',
         data: data2,
       },
       {
-        name: "bar3",
+        name: 'bar3',
         data: data3,
-        color: "red",
+        color: 'red',
       },
     ];
 
     return {
-      type: "bar",
+      type: 'bar',
       series: series,
       options: {
         xAxis: {
@@ -57,11 +57,11 @@ export class App {
         },
         yAxis: {},
         legend: {
-          data: ["bar", "bar2", "bar3"],
-          align: "left",
+          data: ['bar', 'bar2', 'bar3'],
+          align: 'left',
         },
         tooltip: {},
-        animationEasing: "elasticOut",
+        animationEasing: 'elasticOut',
       },
     };
   });
@@ -69,43 +69,43 @@ export class App {
   bubbleChartParameters = computed<ChartsPreviewerInput>(() => {
     const data = [
       [
-        [28604, 77, 17096869, "Australia", 1990],
-        [31163, 77.4, 27662440, "Canada", 1990],
+        [28604, 77, 17096869, 'Australia', 1990],
+        [31163, 77.4, 27662440, 'Canada', 1990],
       ],
       [
-        [44056, 81.8, 23968973, "Australia", 2015],
-        [43294, 81.7, 35939927, "Canada", 2015],
+        [44056, 81.8, 23968973, 'Australia', 2015],
+        [43294, 81.7, 35939927, 'Canada', 2015],
       ],
     ];
 
     return {
-      type: "bubble",
+      type: 'bubble',
       options: {
         title: {
-          text: "Life Expectancy and GDP by Country",
-          left: "5%",
-          top: "3%",
+          text: 'Life Expectancy and GDP by Country',
+          left: '5%',
+          top: '3%',
         },
         legend: {
-          right: "10%",
-          top: "3%",
-          data: ["1990", "2015"],
+          right: '10%',
+          top: '3%',
+          data: ['1990', '2015'],
         },
         grid: {
-          left: "8%",
-          top: "10%",
+          left: '8%',
+          top: '10%',
         },
         xAxis: {
           splitLine: {
             lineStyle: {
-              type: "dashed",
+              type: 'dashed',
             },
           },
         },
         yAxis: {
           splitLine: {
             lineStyle: {
-              type: "dashed",
+              type: 'dashed',
             },
           },
           scale: true,
@@ -113,12 +113,12 @@ export class App {
       },
       series: [
         {
-          name: "1990",
+          name: '1990',
           data: data[0],
           symbolSize: [50, 24, 70],
         },
         {
-          name: "2015",
+          name: '2015',
           data: data[1],
           symbolSize: 60,
         },
@@ -127,34 +127,34 @@ export class App {
   });
 
   treeMapParameters = computed<ChartsPreviewerInput>(() => {
-    const series: ChartsPreviewerInput["series"] = [
+    const series: ChartsPreviewerInput['series'] = [
       {
-        name: "bar",
+        name: 'bar',
         data: [
           {
-            name: "nodeA",
+            name: 'nodeA',
             value: 10,
             children: [
               {
-                name: "nodeAa",
+                name: 'nodeAa',
                 value: 9,
               },
               {
-                name: "nodeAb",
+                name: 'nodeAb',
                 value: 1,
               },
             ],
           },
           {
-            name: "nodeB",
+            name: 'nodeB',
             value: 20,
             children: [
               {
-                name: "nodeBa",
+                name: 'nodeBa',
                 value: 20,
                 children: [
                   {
-                    name: "nodeBa1",
+                    name: 'nodeBa1',
                     value: 20,
                   },
                 ],
@@ -166,7 +166,7 @@ export class App {
     ];
 
     return {
-      type: "tree-map",
+      type: 'tree-map',
       series: series,
       options: {
         tooltip: {},
@@ -176,7 +176,7 @@ export class App {
 
   scatterPlotParameters = computed<ChartsPreviewerInput>(() => {
     return {
-      type: "scatter-plot",
+      type: 'scatter-plot',
       series: [
         {
           symbolSize: 20,
@@ -215,33 +215,33 @@ export class App {
 
   heatmapChartParameters = computed<ChartsPreviewerInput>(() => {
     const hours = [
-      "12a",
-      "1a",
-      "2a",
-      "3a",
-      "4a",
-      "5a",
-      "6a",
-      "7a",
-      "8a",
-      "9a",
-      "10a",
-      "11a",
-      "12p",
-      "1p",
-      "2p",
-      "3p",
-      "4p",
-      "5p",
-      "6p",
-      "7p",
-      "8p",
-      "9p",
-      "10p",
-      "11p",
+      '12a',
+      '1a',
+      '2a',
+      '3a',
+      '4a',
+      '5a',
+      '6a',
+      '7a',
+      '8a',
+      '9a',
+      '10a',
+      '11a',
+      '12p',
+      '1p',
+      '2p',
+      '3p',
+      '4p',
+      '5p',
+      '6p',
+      '7p',
+      '8p',
+      '9p',
+      '10p',
+      '11p',
     ];
 
-    const days = ["Saturday", "Friday", "Thursday", "Wednesday", "Tuesday", "Monday", "Sunday"];
+    const days = ['Saturday', 'Friday', 'Thursday', 'Wednesday', 'Tuesday', 'Monday', 'Sunday'];
 
     const data = [
       [0, 0, 5],
@@ -413,28 +413,28 @@ export class App {
       [6, 22, 2],
       [6, 23, 6],
     ].map(function (item) {
-      return [item[1], item[0], item[2] || "-"];
+      return [item[1], item[0], item[2] || '-'];
     });
 
     return {
-      type: "heatmap",
+      type: 'heatmap',
       options: {
         tooltip: {
-          position: "top",
+          position: 'top',
         },
         grid: {
-          height: "50%",
-          top: "10%",
+          height: '50%',
+          top: '10%',
         },
         xAxis: {
-          type: "category",
+          type: 'category',
           data: hours,
           splitArea: {
             show: true,
           },
         },
         yAxis: {
-          type: "category",
+          type: 'category',
           data: days,
           splitArea: {
             show: true,
@@ -444,14 +444,14 @@ export class App {
           min: 0,
           max: 10,
           calculable: true,
-          orient: "horizontal",
-          left: "center",
-          bottom: "15%",
+          orient: 'horizontal',
+          left: 'center',
+          bottom: '15%',
         },
       },
       series: [
         {
-          name: "Punch Card",
+          name: 'Punch Card',
           data: data,
           label: {
             show: true,
@@ -459,7 +459,7 @@ export class App {
           emphasis: {
             itemStyle: {
               shadowBlur: 10,
-              shadowColor: "rgba(0, 0, 0, 0.5)",
+              shadowColor: 'rgba(0, 0, 0, 0.5)',
             },
           },
         },
@@ -469,7 +469,7 @@ export class App {
 
   genericEChartsParameters = computed<ChartsPreviewerInput>(() => {
     return {
-      type: "echarts",
+      type: 'echarts',
       options: {
         dataset: [
           {
@@ -509,13 +509,13 @@ export class App {
           },
           {
             transform: {
-              type: "ecStat:histogram",
+              type: 'ecStat:histogram',
               config: {},
             },
           },
           {
             transform: {
-              type: "ecStat:histogram",
+              type: 'ecStat:histogram',
               config: { dimensions: [1] },
             },
           },
@@ -523,16 +523,16 @@ export class App {
         tooltip: {},
         grid: [
           {
-            top: "50%",
-            right: "50%",
+            top: '50%',
+            right: '50%',
           },
           {
-            bottom: "52%",
-            right: "50%",
+            bottom: '52%',
+            right: '50%',
           },
           {
-            top: "50%",
-            left: "52%",
+            top: '50%',
+            left: '52%',
           },
         ],
         xAxis: [
@@ -541,7 +541,7 @@ export class App {
             gridIndex: 0,
           },
           {
-            type: "category",
+            type: 'category',
             scale: true,
             axisTick: { show: false },
             axisLabel: { show: false },
@@ -561,7 +561,7 @@ export class App {
             gridIndex: 1,
           },
           {
-            type: "category",
+            type: 'category',
             axisTick: { show: false },
             axisLabel: { show: false },
             axisLine: { show: false },
@@ -571,35 +571,35 @@ export class App {
       },
       series: [
         {
-          name: "original scatter",
-          type: "scatter",
+          name: 'original scatter',
+          type: 'scatter',
           xAxisIndex: 0,
           yAxisIndex: 0,
           encode: { tooltip: [0, 1] },
           datasetIndex: 0,
         },
         {
-          name: "histogram",
-          type: "bar",
+          name: 'histogram',
+          type: 'bar',
           xAxisIndex: 1,
           yAxisIndex: 1,
-          barWidth: "99.3%",
+          barWidth: '99.3%',
           label: {
             show: true,
-            position: "top",
+            position: 'top',
           },
           encode: { x: 0, y: 1, itemName: 4 },
           datasetIndex: 1,
         },
         {
-          name: "histogram",
-          type: "bar",
+          name: 'histogram',
+          type: 'bar',
           xAxisIndex: 2,
           yAxisIndex: 2,
-          barWidth: "99.3%",
+          barWidth: '99.3%',
           label: {
             show: true,
-            position: "right",
+            position: 'right',
           },
           encode: { x: 1, y: 0, itemName: 4 },
           datasetIndex: 2,
@@ -611,38 +611,38 @@ export class App {
   ganttChartParameters = computed<ChartsPreviewerInput>(() => {
     // [Start, End, CategoryIndex, TaskName]
     const data = [
-      [1655647200000, 1657980000000, 0, "Requirements"],
-      [1657980000000, 1658980000000, 1, "Architecture"],
-      [1658980000000, 1662980000000, 2, "Development"],
-      [1661000000000, 1664080000000, 3, "Testing"],
-      [1664080000000, 1665080000000, 4, "Deployment"],
-      [1665080000000, 1669080000000, 5, "Maintenance"],
+      [1655647200000, 1657980000000, 0, 'Requirements'],
+      [1657980000000, 1658980000000, 1, 'Architecture'],
+      [1658980000000, 1662980000000, 2, 'Development'],
+      [1661000000000, 1664080000000, 3, 'Testing'],
+      [1664080000000, 1665080000000, 4, 'Deployment'],
+      [1665080000000, 1669080000000, 5, 'Maintenance'],
     ];
 
     return {
-      type: "gantt",
+      type: 'gantt',
       options: {
         tooltip: {},
-        grid: { left: "15%", right: "5%", top: "10%", bottom: "15%" },
+        grid: { left: '15%', right: '5%', top: '10%', bottom: '15%' },
         xAxis: {
-          type: "time",
-          splitLine: { lineStyle: { type: "dashed" } },
+          type: 'time',
+          splitLine: { lineStyle: { type: 'dashed' } },
         },
         yAxis: {
-          type: "category",
-          data: ["Analysis", "Design", "Engineering", "QA", "Ops", "Support"],
+          type: 'category',
+          data: ['Analysis', 'Design', 'Engineering', 'QA', 'Ops', 'Support'],
           axisLine: { show: false },
           axisTick: { show: false },
         },
       },
       series: [
         {
-          name: "Project Timeline",
+          name: 'Project Timeline',
           data: data,
           startIndex: 0,
           endIndex: 1,
           categoryIndex: 2,
-          colorBy: "data",
+          colorBy: 'data',
         },
       ],
     };
@@ -650,28 +650,28 @@ export class App {
 
   graphChartParameters = computed<ChartsPreviewerInput>(() => {
     return {
-      type: "graph",
+      type: 'graph',
       options: {
-        title: { text: "Graph Chart Example" },
+        title: { text: 'Graph Chart Example' },
         tooltip: {},
       },
       series: [
         {
-          name: "Network",
-          layout: "force",
+          name: 'Network',
+          layout: 'force',
           roam: true,
           label: { show: true },
           force: { repulsion: 200, edgeLength: 50 },
           data: [
-            { name: "Node 1", symbolSize: 50 },
-            { name: "Node 2", symbolSize: 30 },
-            { name: "Node 3", symbolSize: 40 },
-            { name: "Node 4", symbolSize: 20 },
+            { name: 'Node 1', symbolSize: 50 },
+            { name: 'Node 2', symbolSize: 30 },
+            { name: 'Node 3', symbolSize: 40 },
+            { name: 'Node 4', symbolSize: 20 },
           ],
           links: [
-            { source: "Node 1", target: "Node 2" },
-            { source: "Node 1", target: "Node 3" },
-            { source: "Node 2", target: "Node 4" },
+            { source: 'Node 1', target: 'Node 2' },
+            { source: 'Node 1', target: 'Node 3' },
+            { source: 'Node 2', target: 'Node 4' },
           ],
         },
       ],

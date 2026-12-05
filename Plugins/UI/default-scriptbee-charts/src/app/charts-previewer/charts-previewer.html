@@ -1,53 +1,21 @@
 <div class="chart-previewer-container" [class.dark-theme]="theme() === 'dark'">
   <div class="chart-wrapper">
     @switch (input().type) { @case ('bar') {
-    <app-bar-chart
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-bar-chart>
+    <app-bar-chart [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-bar-chart>
     } @case ('bubble') {
-    <app-bubble-chart
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-bubble-chart>
+    <app-bubble-chart [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-bubble-chart>
     } @case ('gantt') {
-    <app-gantt-chart
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-gantt-chart>
+    <app-gantt-chart [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-gantt-chart>
     } @case ('graph') {
-    <app-graph-chart
-      [input]="input()"
-      [theme]="theme()"
-      (chartInit)="onChartInit($event)"
-    ></app-graph-chart>
+    <app-graph-chart [input]="input()" [theme]="theme()" (chartInit)="onChartInit($event)"></app-graph-chart>
     } @case ('heatmap') {
-    <app-heatmap-chart
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-heatmap-chart>
+    <app-heatmap-chart [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-heatmap-chart>
     } @case ('scatter-plot') {
-    <app-scatter-plot
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-scatter-plot>
+    <app-scatter-plot [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-scatter-plot>
     } @case ('tree-map') {
-    <app-tree-map
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-tree-map>
+    <app-tree-map [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-tree-map>
     } @default {
-    <app-echarts-chart
-      [theme]="theme()"
-      [input]="input()"
-      (chartInit)="onChartInit($event)"
-    ></app-echarts-chart>
+    <app-echarts-chart [theme]="theme()" [input]="input()" (chartInit)="onChartInit($event)"></app-echarts-chart>
     } }
   </div>
 

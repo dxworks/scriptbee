@@ -1,17 +1,17 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { InstanceManagerComponent } from "./instance-manager.component";
-import { InstanceAllocationService } from "../../services/instances/instance-allocation.service";
-import { ProjectStateService } from "../../services/projects/project-state.service";
-import { MatDialog } from "@angular/material/dialog";
-import { of } from "rxjs";
-import { signal, WritableSignal } from "@angular/core";
-import { By } from "@angular/platform-browser";
-import { InstanceInfo } from "../../types/instance";
-import { afterEach, beforeEach, describe, expect, it, Mock, vi } from "vitest";
-import { OverlayContainer } from "@angular/cdk/overlay";
-import { PermissionsService } from "../../services/auth/permissions.service";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { InstanceManagerComponent } from './instance-manager.component';
+import { InstanceAllocationService } from '../../services/instances/instance-allocation.service';
+import { ProjectStateService } from '../../services/projects/project-state.service';
+import { MatDialog } from '@angular/material/dialog';
+import { of } from 'rxjs';
+import { signal, WritableSignal } from '@angular/core';
+import { By } from '@angular/platform-browser';
+import { InstanceInfo } from '../../types/instance';
+import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+import { OverlayContainer } from '@angular/cdk/overlay';
+import { PermissionsService } from '../../services/auth/permissions.service';
 
-describe("InstanceManagerComponent", () => {
+describe('InstanceManagerComponent', () => {
   let component: InstanceManagerComponent;
   let fixture: ComponentFixture<InstanceManagerComponent>;
   let instanceAllocationServiceSpy: {
@@ -29,8 +29,8 @@ describe("InstanceManagerComponent", () => {
   let overlayContainer: OverlayContainer;
 
   const mockInstances: InstanceInfo[] = [
-    { id: "inst-111111111111", status: "Running", creationDate: "2021-01-01" },
-    { id: "inst-222222222222", status: "Allocating", creationDate: "2021-01-02" },
+    { id: 'inst-111111111111', status: 'Running', creationDate: '2021-01-01' },
+    { id: 'inst-222222222222', status: 'Allocating', creationDate: '2021-01-02' },
   ];
 
   beforeEach(async () => {
@@ -40,13 +40,13 @@ describe("InstanceManagerComponent", () => {
         reload: vi.fn(),
       },
       setCurrentInstance: vi.fn(),
-      allocateInstance: vi.fn().mockReturnValue(of({ id: "new-inst", status: "Running" })),
+      allocateInstance: vi.fn().mockReturnValue(of({ id: 'new-inst', status: 'Running' })),
       deallocateInstance: vi.fn().mockReturnValue(of(void 0)),
       reload: vi.fn(),
     };
 
     projectStateServiceMock = {
-      currentProjectId: signal<string | null>("test-project"),
+      currentProjectId: signal<string | null>('test-project'),
       currentInstanceId: signal<string | null>(null),
     };
 
@@ -87,7 +87,7 @@ describe("InstanceManagerComponent", () => {
 
   async function openInstanceMenu() {
     fixture.detectChanges();
-    const trigger = fixture.debugElement.query(By.css(".instance-button")).nativeElement;
+    const trigger = fixture.debugElement.query(By.css('.instance-button')).nativeElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -103,7 +103,7 @@ describe("InstanceManagerComponent", () => {
     await new Promise((r) => setTimeout(r, 10));
   }
 
-  it("should be created", () => {
+  it('should be created', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
   });
@@ -112,55 +112,53 @@ describe("InstanceManagerComponent", () => {
     projectStateServiceMock.currentInstanceId.set(null);
     fixture.detectChanges();
 
-    const buttonText = fixture.debugElement.query(By.css(".instance-button-text")).nativeElement;
-    expect(buttonText.textContent).toContain("No Instance");
+    const buttonText = fixture.debugElement.query(By.css('.instance-button-text')).nativeElement;
+    expect(buttonText.textContent).toContain('No Instance');
   });
 
-  it("should automatically select the first instance if none is selected and list is not empty", async () => {
+  it('should automatically select the first instance if none is selected and list is not empty', async () => {
     await waitForSignalsAndEffects();
     expect(instanceAllocationServiceSpy.setCurrentInstance).toHaveBeenCalledWith(mockInstances[0]);
   });
 
-  it("should display the current instance ID in the button", () => {
-    projectStateServiceMock.currentInstanceId.set("inst-111111111111");
+  it('should display the current instance ID in the button', () => {
+    projectStateServiceMock.currentInstanceId.set('inst-111111111111');
     fixture.detectChanges();
 
-    const buttonText = fixture.debugElement.query(By.css(".instance-button-text")).nativeElement;
-    expect(buttonText.textContent).toContain("inst-111");
+    const buttonText = fixture.debugElement.query(By.css('.instance-button-text')).nativeElement;
+    expect(buttonText.textContent).toContain('inst-111');
   });
 
-  it("should list all instances in the menu", async () => {
+  it('should list all instances in the menu', async () => {
     await openInstanceMenu();
 
     const container = getOverlayContainerElement();
-    const menuItems = container.querySelectorAll(".instance-menu-item");
+    const menuItems = container.querySelectorAll('.instance-menu-item');
     expect(menuItems.length).toBe(2);
   });
 
-  it("should call setCurrentInstance when an instance is selected from the menu", async () => {
+  it('should call setCurrentInstance when an instance is selected from the menu', async () => {
     await openInstanceMenu();
 
     const container = getOverlayContainerElement();
-    const selectButtons = container.querySelectorAll(".instance-select-action");
+    const selectButtons = container.querySelectorAll('.instance-select-action');
     (selectButtons[1] as HTMLElement).click();
 
     expect(instanceAllocationServiceSpy.setCurrentInstance).toHaveBeenCalledWith(mockInstances[1]);
   });
 
-  it("should call allocateInstance when the allocate button is clicked", async () => {
+  it('should call allocateInstance when the allocate button is clicked', async () => {
     await openInstanceMenu();
 
     const container = getOverlayContainerElement();
-    const menuButtons = container.querySelectorAll("button[mat-menu-item]");
-    const allocateButton = Array.from(menuButtons).find((b) =>
-      b.textContent?.includes("Allocate New Instance"),
-    ) as HTMLElement;
+    const menuButtons = container.querySelectorAll('button[mat-menu-item]');
+    const allocateButton = Array.from(menuButtons).find((b) => b.textContent?.includes('Allocate New Instance')) as HTMLElement;
     allocateButton!.click();
 
-    expect(instanceAllocationServiceSpy.allocateInstance).toHaveBeenCalledWith("test-project");
+    expect(instanceAllocationServiceSpy.allocateInstance).toHaveBeenCalledWith('test-project');
   });
 
-  it("should open confirmation dialog and call deallocateInstance upon confirmation", async () => {
+  it('should open confirmation dialog and call deallocateInstance upon confirmation', async () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
@@ -168,25 +166,22 @@ describe("InstanceManagerComponent", () => {
     component.onDeallocateInstance(event, mockInstances[0]);
 
     expect(dialogMock.open).toHaveBeenCalled();
-    expect(instanceAllocationServiceSpy.deallocateInstance).toHaveBeenCalledWith(
-      "test-project",
-      "inst-111111111111",
-    );
+    expect(instanceAllocationServiceSpy.deallocateInstance).toHaveBeenCalledWith('test-project', 'inst-111111111111');
   });
 
-  it("should apply correct status icon and class", () => {
-    expect(component.getStatusIcon("Running")).toBe("check_circle");
-    expect(component.getStatusIcon("Allocating")).toBe("pending");
-    expect(component.getStatusIcon("Deallocating")).toBe("delete_sweep");
-    expect(component.getStatusIcon("NotFound")).toBe("error");
+  it('should apply correct status icon and class', () => {
+    expect(component.getStatusIcon('Running')).toBe('check_circle');
+    expect(component.getStatusIcon('Allocating')).toBe('pending');
+    expect(component.getStatusIcon('Deallocating')).toBe('delete_sweep');
+    expect(component.getStatusIcon('NotFound')).toBe('error');
 
-    expect(component.getStatusClass("Running")).toBe("running");
-    expect(component.getStatusClass("Allocating")).toBe("allocating");
+    expect(component.getStatusClass('Running')).toBe('running');
+    expect(component.getStatusClass('Allocating')).toBe('allocating');
   });
 
-  it("should reload instances when the refresh button is clicked", () => {
+  it('should reload instances when the refresh button is clicked', () => {
     fixture.detectChanges();
-    const refreshButton = fixture.debugElement.query(By.css(".refresh-button")).nativeElement;
+    const refreshButton = fixture.debugElement.query(By.css('.refresh-button')).nativeElement;
     refreshButton.click();
 
     expect(instanceAllocationServiceSpy.reload).toHaveBeenCalled();

@@ -8,20 +8,14 @@
 
   @if (creationDate()) {
     <mat-chip-set>
-      <mat-chip>Run Date: {{ creationDate() | date: "medium" }}</mat-chip>
+      <mat-chip>Run Date: {{ creationDate() | date: 'medium' }}</mat-chip>
     </mat-chip-set>
   }
 
   @if (isDeleting()) {
     <mat-spinner diameter="32"></mat-spinner>
   } @else {
-    <button
-      *hasPermission="'analysis:delete'"
-      mat-flat-button
-      color="warn"
-      (click)="onDeleteClick()"
-      [disabled]="runResource.isLoading() || isDeleting()"
-    >
+    <button *hasPermission="'analysis:delete'" mat-flat-button color="warn" (click)="onDeleteClick()" [disabled]="runResource.isLoading() || isDeleting()">
       <mat-icon>delete</mat-icon>
       Delete Analysis
     </button>
@@ -38,12 +32,7 @@
       <mat-panel-title>{{ scriptComparisonTitle() }}</mat-panel-title>
       <mat-panel-description>
         @if (canShowDiff()) {
-          <mat-slide-toggle
-            [checked]="showDiff()"
-            (change)="showDiff.set($event.checked)"
-            (click)="$event.stopPropagation()"
-            color="primary"
-          >
+          <mat-slide-toggle [checked]="showDiff()" (change)="showDiff.set($event.checked)" (click)="$event.stopPropagation()" color="primary">
             Show Diff
           </mat-slide-toggle>
         } @else {
@@ -54,11 +43,7 @@
 
     <div class="editor-container">
       @if (showDiff()) {
-        <ngx-monaco-diff-editor
-          [options]="editorOptions()"
-          [originalModel]="originalModel()"
-          [modifiedModel]="modifiedModel()"
-        />
+        <ngx-monaco-diff-editor [options]="editorOptions()" [originalModel]="originalModel()" [modifiedModel]="modifiedModel()" />
       } @else {
         <ngx-monaco-editor [options]="editorOptions()" [ngModel]="originalModel().code" />
       }

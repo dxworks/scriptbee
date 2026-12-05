@@ -2,11 +2,7 @@
   <div class="parameter-row-fields">
     <mat-form-field appearance="fill">
       <mat-label>Parameter Type</mat-label>
-      <mat-select
-        id="parameter-type"
-        [value]="parameter().type"
-        (valueChange)="onParameterTypeChange($event)"
-      >
+      <mat-select id="parameter-type" [value]="parameter().type" (valueChange)="onParameterTypeChange($event)">
         @for (parameterType of parameterTypes(); track parameterType) {
           <mat-option [value]="parameterType">{{ parameterType }}</mat-option>
         }
@@ -27,10 +23,7 @@
     </mat-form-field>
 
     <div>
-      <app-script-parameter-value
-        [parameter]="parameter()"
-        (valueChange)="onParameterValueChange($event)"
-      />
+      <app-script-parameter-value [parameter]="parameter()" (valueChange)="onParameterValueChange($event)" />
     </div>
   </div>
 

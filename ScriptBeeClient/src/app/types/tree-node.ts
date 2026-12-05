@@ -9,7 +9,7 @@ export interface TreeNode<T> {
   data: T;
 }
 
-export type TreeActionType = "file" | "folder" | "all";
+export type TreeActionType = 'file' | 'folder' | 'all';
 
 export interface TreeAction<T> {
   label: string;

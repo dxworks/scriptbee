@@ -1,10 +1,10 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
 @Component({
-  selector: "app-plugin-details-extensions",
+  selector: 'app-plugin-details-extensions',
   imports: [],
-  templateUrl: "./plugin-details-extensions.component.html",
-  styleUrls: ["./plugin-details-extensions.component.scss"],
+  templateUrl: './plugin-details-extensions.component.html',
+  styleUrls: ['./plugin-details-extensions.component.scss'],
 })
 export class PluginDetailsExtensionsComponent {
   extensions = input.required<{ kind: string; language?: string; extension?: string }[]>();

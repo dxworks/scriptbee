@@ -1,17 +1,17 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from "@angular/core";
-import { MatIcon } from "@angular/material/icon";
-import { MatButtonModule } from "@angular/material/button";
-import { MatListModule } from "@angular/material/list";
-import { FileDropDirective } from "../../directives/file-drop.directive";
+import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatListModule } from '@angular/material/list';
+import { FileDropDirective } from '../../directives/file-drop.directive';
 
 @Component({
-  selector: "app-drag-and-drop-files",
-  templateUrl: "./drag-and-drop-files.component.html",
-  styleUrls: ["./drag-and-drop-files.component.scss"],
+  selector: 'app-drag-and-drop-files',
+  templateUrl: './drag-and-drop-files.component.html',
+  styleUrls: ['./drag-and-drop-files.component.scss'],
   imports: [MatIcon, FileDropDirective, MatButtonModule, MatListModule],
 })
 export class DragAndDropFilesComponent {
-  @ViewChild("modelFileInput") modelFileInput?: ElementRef;
+  @ViewChild('modelFileInput') modelFileInput?: ElementRef;
   @Output() filesChange = new EventEmitter<File[]>();
 
   isHovering = false;
@@ -43,7 +43,7 @@ export class DragAndDropFilesComponent {
       return;
     }
 
-    this.modelFileInput.nativeElement.value = "";
+    this.modelFileInput.nativeElement.value = '';
     this.modelFileInput.nativeElement.click();
   }
 
