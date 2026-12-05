@@ -1,14 +1,14 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
-import { autoPushService } from '../../services/autoPushService';
-import { connectionService } from '../../services/connectionService';
-import { scriptSyncService } from '../../services/scriptSyncService';
+import {autoPushService} from '../../services/autoPushService';
+import {connectionService} from '../../services/connectionService';
+import {scriptSyncService} from '../../services/scriptSyncService';
 import * as workspaceUtils from '../../utils/workspaceUtils';
 
 suite('AutoPushService Tests', () => {
-  let onDidSaveStub: sinon.SinonStub;
-  let getConfigurationStub: sinon.SinonStub;
+  let _onDidSaveStub: sinon.SinonStub;
+  let _getConfigurationStub: sinon.SinonStub;
   let getActiveConnectionIdStub: sinon.SinonStub;
   let getConnectionsStub: sinon.SinonStub;
   let pushFileByUriStub: sinon.SinonStub;
@@ -20,9 +20,9 @@ suite('AutoPushService Tests', () => {
     mockConfig = {
       get: sinon.stub(),
     };
-    getConfigurationStub = sinon.stub(vscode.workspace, 'getConfiguration').returns(mockConfig as unknown as vscode.WorkspaceConfiguration);
+    _getConfigurationStub = sinon.stub(vscode.workspace, 'getConfiguration').returns(mockConfig as unknown as vscode.WorkspaceConfiguration);
 
-    onDidSaveStub = sinon.stub(vscode.workspace, 'onDidSaveTextDocument').callsFake((cb) => {
+    _onDidSaveStub = sinon.stub(vscode.workspace, 'onDidSaveTextDocument').callsFake((cb) => {
       saveCallback = cb as (doc: vscode.TextDocument) => Promise<void>;
       return { dispose: sinon.stub() } as vscode.Disposable;
     });

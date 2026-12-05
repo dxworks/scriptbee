@@ -1,10 +1,10 @@
 import * as vscode from 'vscode';
 import * as signalR from '@microsoft/signalr';
-import { connectionService } from './connectionService';
-import { scriptSyncService } from './scriptSyncService';
-import { ClientIdService } from './clientIdService';
-import { authService } from './authService';
-import { logger } from '../utils/logger';
+import {connectionService} from './connectionService';
+import {scriptSyncService} from './scriptSyncService';
+import {ClientIdService} from './clientIdService';
+import {authService} from './authService';
+import {logger} from '../utils/logger';
 import * as CommandIds from '../commands/commandIds';
 
 export interface ScriptLiveUpdateEvent {
@@ -108,7 +108,9 @@ export class LiveUpdatesService {
       if (this.currentProjectId) {
         try {
           await this.hubConnection.invoke('LeaveChannel', this.currentProjectId, 'scripts');
-        } catch (err) {}
+        } catch (err) {
+          logger.error('Error while leaving SignalR channel', err);
+        }
       }
       await this.hubConnection.stop();
       this.hubConnection = null;
@@ -142,7 +144,9 @@ export class LiveUpdatesService {
               const filePath = metaUri.fsPath.replace('.sb.meta', '');
               this.scriptIdToUriCache.set(meta.id, vscode.Uri.file(filePath));
             }
-          } catch (err) {}
+          } catch (err) {
+            logger.error('Error reading script meta file', err);
+          }
         })
       );
     }

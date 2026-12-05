@@ -32,7 +32,7 @@ export class EchartsChart {
     const input = this.input();
 
     return {
-      ...(input.options ?? {}),
+      ...(input.options),
       series: input.series ?? [],
     };
   });

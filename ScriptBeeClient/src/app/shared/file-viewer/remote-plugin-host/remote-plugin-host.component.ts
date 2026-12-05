@@ -35,7 +35,7 @@ export class RemotePluginHostComponent implements OnInit {
 
       this.loadedComponent.set(loadedComponent);
     } catch (err) {
-      console.log('Failed to load remote module', err);
+      console.error('Failed to load remote module', err);
       this.error.set('Failed to load Plugin');
     } finally {
       this.isLoading.set(false);

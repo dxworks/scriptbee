@@ -34,7 +34,7 @@ export class BubbleChart {
     const input = this.input();
 
     return {
-      ...(input.options ?? {}),
+      ...(input.options),
       series: (input.series ?? []).map((s) => {
         const config = s as typeof s & BubbleSeriesConfig;
         const sizeIndex = config.sizeIndex;

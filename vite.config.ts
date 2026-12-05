@@ -1,4 +1,4 @@
-import { defineConfig } from "vite-plus";
+import {defineConfig} from "vite-plus";
 
 export default defineConfig({
   lint: {
@@ -15,10 +15,23 @@ export default defineConfig({
       "quickstart/**",
     ],
     rules: {
-      "no-unused-vars": "warn",
       "no-debugger": "error",
-      "no-console": "warn",
+      "no-console": ["warn", { "allow": ["warn", "error"] }],
     },
+    overrides: [
+      {
+        files: ["**/*.test.ts", "**/*.spec.ts"],
+        rules: {
+          "no-console": "off",
+        },
+      },
+      {
+        files: ["**/main.ts", "**/bootstrap.ts"],
+        rules: {
+          "no-console": "off",
+        },
+      },
+    ],
   },
 
   fmt: {
