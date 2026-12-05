@@ -24,12 +24,12 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: Plugins/UI/default-scriptbee-charts/package-lock.json
+          cache: true
+          working-directory: ./Plugins/UI/default-scriptbee-charts
 
       - name: Extract version from tag
         id: meta

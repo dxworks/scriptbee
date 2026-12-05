@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: "24"
           cache: true
+          working-directory: ./Integrations/VS-Code
 
       - name: Lint
         run: vp lint

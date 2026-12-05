@@ -25,15 +25,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: ScriptBeeClient/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
+          cache: true
+          working-directory: ./ScriptBeeClient
 
       - name: Get Playwright version
         id: playwright-version
@@ -55,7 +52,10 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Lint
-        run: npm run lint
+        run: vp lint
+
+      - name: Lint templates
+        run: npm run lint:html
 
       - name: Run tests
         run: npm run test:ci
@@ -97,7 +97,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      
+
       # QEMU is needed to emulate ARM instructions on an x86 runner
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
