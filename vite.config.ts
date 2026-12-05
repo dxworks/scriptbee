@@ -17,7 +17,7 @@ export default defineConfig({
     rules: {
       "no-unused-vars": "warn",
       "no-debugger": "error",
-      "no-console": "warn",
+      "no-console": ["warn", { "allow": ["warn", "error"] }],
     },
     overrides: [
       {

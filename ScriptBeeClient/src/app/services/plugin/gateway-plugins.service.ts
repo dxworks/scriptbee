@@ -1,6 +1,6 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { catchError, map, Observable } from 'rxjs';
+import {computed, inject, Injectable, signal} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {catchError, map, Observable} from 'rxjs';
 import {
   FilePreviewExtensionPointOutlet,
   Plugin,
@@ -9,9 +9,9 @@ import {
   TopNavigationBarExtensionPointOutlet,
   UIExtensionPointOutlet,
 } from '../../types/plugin';
-import { WebResponse } from '../../types/web-response';
-import { Router, Routes } from '@angular/router';
-import { loadRemoteModule } from '@angular-architects/native-federation';
+import {WebResponse} from '../../types/web-response';
+import {Router, Routes} from '@angular/router';
+import {loadRemoteModule} from '@angular-architects/native-federation';
 
 export interface RemoteMeta {
   remoteName: string;
@@ -43,7 +43,7 @@ export class GatewayPluginsService {
         this.updateRoutes(plugins);
       }),
       catchError((err) => {
-        console.log('Failed to fetch UI plugins', err);
+        console.error('Failed to fetch UI plugins', err);
         return [];
       })
     );

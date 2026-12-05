@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { AuthService } from './AuthService';
-import { LoginResponse } from 'angular-auth-oidc-client';
+import {Injectable} from '@angular/core';
+import {BehaviorSubject, Observable, of} from 'rxjs';
+import {AuthService} from './AuthService';
+import {LoginResponse} from 'angular-auth-oidc-client';
 
 @Injectable({
   providedIn: 'root',
@@ -21,11 +21,11 @@ export class DevAuthService implements AuthService {
   }
 
   login() {
-    console.log('[Dev Mode] Login skipped.');
+    console.warn('[Dev Mode] Login skipped.');
   }
 
   logout() {
-    console.log('[Dev Mode] Logout clicked.');
+    console.warn('[Dev Mode] Logout clicked.');
     return of();
   }
 }
