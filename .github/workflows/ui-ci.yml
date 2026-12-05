@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: "24"
           cache: true
-          working-directory: ./ScriptBeeClient
+          run-install: |
+            - cwd: .
+            - cwd: ./ScriptBeeClient
 
       - name: Get Playwright version
         id: playwright-version
@@ -53,6 +55,7 @@ jobs:
 
       - name: Lint templates
         run: npm run lint:html
+
       - name: Run Tests
         run: npm run test:ci
 

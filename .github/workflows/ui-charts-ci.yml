@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: "24"
           cache: true
-          working-directory: ./Plugins/UI/default-scriptbee-charts
+          run-install: |
+            - cwd: .
+            - cwd: ./Plugins/UI/default-scriptbee-charts
 
       - name: Get Playwright version
         id: playwright-version

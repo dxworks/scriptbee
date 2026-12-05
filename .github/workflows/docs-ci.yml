@@ -22,7 +22,8 @@ jobs:
         with:
           node-version: '24'
           cache: true
-          working-directory: ./docs
+          run-install: |
+            - cwd: ./docs
 
       - name: Build docs
         run: npm run docs:build
