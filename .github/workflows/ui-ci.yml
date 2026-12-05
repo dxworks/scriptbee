@@ -23,15 +23,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: ScriptBeeClient/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
+          node-version: "24"
+          cache: true
+          run-install: |
+            - cwd: .
+            - cwd: ./ScriptBeeClient
 
       - name: Get Playwright version
         id: playwright-version
@@ -44,8 +43,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: playwright-cache
         with:
-          path: |
-            ~/.cache/ms-playwright
+          path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
 
       - name: Install Playwright Browsers
@@ -53,7 +51,10 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Lint
-        run: npm run lint
+        run: vp lint
+
+      - name: Lint templates
+        run: npm run lint:html
 
       - name: Run Tests
         run: npm run test:ci

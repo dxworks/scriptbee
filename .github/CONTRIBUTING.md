@@ -57,9 +57,12 @@ To help you navigate the project, here is a breakdown of the key directories:
 
 ### Frontend (TypeScript / Angular)
 
-- We use **Prettier** for formatting.
-- We use **ESLint** for linting.
+- We use **Oxfmt** (via [Vite+](https://viteplus.dev)) for formatting.
+- We use **Oxlint** (via Vite+) for linting TypeScript files.
+- We use **ESLint** with `angular-eslint` for linting Angular templates (`.html` files only).
 - Components should follow the Angular Style Guide.
+- Run `vp lint` or `vp fmt` from any JS/TS project directory, or from the repo root to cover all projects at once.
+- For Angular template linting specifically, run `npm run lint:html` inside `ScriptBeeClient` or `Plugins/UI/default-scriptbee-charts`.
 
 ### Documentation
 
@@ -82,7 +85,7 @@ Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 ## Development Setup
 
 - **Backend**: Requires .NET 10 or higher. Open `ScriptBee.slnx` or the individual project folders.
-- **Frontend**: Requires Node.js and npm. Navigate to `ScriptBeeClient` and run `npm install`.
+- **Frontend**: Requires Node.js and npm. Each JS/TS project has its own `package.json`. Install dependencies inside the project you are working on (e.g. `cd ScriptBeeClient && npm install`). To lint or format from the repo root, run `npm install` at the root first, then use `vp lint` / `vp fmt`.
 - **Docker**: Many components rely on Docker for container orchestration during development (e.g., running MongoDB or
   Analysis instances).
 
