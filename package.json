@@ -1,0 +1,15 @@
+{
+  "name": "scriptbee-web-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "format": "vp fmt --check",
+    "format:fix": "vp fmt",
+    "check": "vp check"
+  },
+  "devDependencies": {
+    "vite-plus": "^1.9.0"
+  }
+}

@@ -6,18 +6,29 @@ updates:
       interval: "weekly"
       day: "sunday"
     cooldown:
-      default-days: 7      
+      default-days: 7
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-  
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "sunday"
     cooldown:
-      default-days: 7      
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -28,7 +39,7 @@ updates:
       interval: "weekly"
       day: "sunday"
     cooldown:
-      default-days: 7      
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -76,7 +87,7 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-  
+
   - package-ecosystem: "npm"
     directory: "/ScriptBeeClient"
     schedule:
