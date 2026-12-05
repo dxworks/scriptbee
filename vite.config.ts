@@ -15,7 +15,6 @@ export default defineConfig({
       "quickstart/**",
     ],
     rules: {
-      "no-unused-vars": "warn",
       "no-debugger": "error",
       "no-console": ["warn", { "allow": ["warn", "error"] }],
     },

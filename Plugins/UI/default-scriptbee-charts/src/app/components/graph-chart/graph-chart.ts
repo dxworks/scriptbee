@@ -1,17 +1,17 @@
-import {Component, computed, input, output} from '@angular/core';
-import {EChartsCoreOption} from 'echarts';
-import {provideEchartsCore} from 'ngx-echarts';
+import { Component, computed, input, output } from '@angular/core';
+import { EChartsCoreOption } from 'echarts';
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import * as echarts from 'echarts/core';
-import {GraphChart as EchartsGraphChart} from 'echarts/charts';
-import {GridComponent, LegendComponent, TooltipComponent} from 'echarts/components';
-import {CanvasRenderer} from 'echarts/renderers';
-import {GraphChartInput, Theme} from '../../types/ChartInput';
+import { GraphChart as EchartsGraphChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { GraphChartInput, Theme } from '../../types/ChartInput';
 
 echarts.use([EchartsGraphChart, GridComponent, CanvasRenderer, LegendComponent, TooltipComponent]);
 
 @Component({
   selector: 'app-graph-chart',
-  imports: [],
+  imports: [NgxEchartsDirective],
   templateUrl: './graph-chart.html',
   styleUrl: './graph-chart.scss',
   providers: [provideEchartsCore({ echarts })],

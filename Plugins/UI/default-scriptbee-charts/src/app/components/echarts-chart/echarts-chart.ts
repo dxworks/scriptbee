@@ -1,9 +1,9 @@
-import {Component, computed, input, output} from '@angular/core';
-import {provideEchartsCore} from 'ngx-echarts';
+import { Component, computed, input, output } from '@angular/core';
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import * as echarts from 'echarts';
-import {EChartsCoreOption} from 'echarts';
-import {EChartsChartInput, Theme} from '../../types/ChartInput';
-import {default as ecStat} from 'echarts-stat';
+import { EChartsCoreOption } from 'echarts';
+import { EChartsChartInput, Theme } from '../../types/ChartInput';
+import { default as ecStat } from 'echarts-stat';
 
 type TransformParam = Parameters<typeof echarts.registerTransform>[0];
 interface EcStatModule {
@@ -18,7 +18,7 @@ echarts.registerTransform((ecStat as unknown as EcStatModule).transform.histogra
 
 @Component({
   selector: 'app-echarts-chart',
-  imports: [],
+  imports: [NgxEchartsDirective],
   templateUrl: './echarts-chart.html',
   styleUrl: './echarts-chart.scss',
   providers: [provideEchartsCore({ echarts })],

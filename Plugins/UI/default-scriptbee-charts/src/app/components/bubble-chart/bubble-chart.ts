@@ -1,11 +1,11 @@
-import {Component, computed, input, output} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import * as echarts from 'echarts/core';
-import {ScatterChart} from 'echarts/charts';
-import {GridComponent, LegendComponent, TooltipComponent} from 'echarts/components';
-import {CanvasRenderer} from 'echarts/renderers';
-import {provideEchartsCore} from 'ngx-echarts';
-import {BubbleChartInput, Theme} from '../../types/ChartInput';
-import {EChartsCoreOption} from 'echarts';
+import { ScatterChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+import { BubbleChartInput, Theme } from '../../types/ChartInput';
+import { EChartsCoreOption } from 'echarts';
 
 echarts.use([ScatterChart, GridComponent, CanvasRenderer, LegendComponent, TooltipComponent]);
 
@@ -20,7 +20,7 @@ interface BubbleSeriesConfig {
 
 @Component({
   selector: 'app-bubble-chart',
-  imports: [],
+  imports: [NgxEchartsDirective],
   templateUrl: './bubble-chart.html',
   styleUrl: './bubble-chart.scss',
   providers: [provideEchartsCore({ echarts })],
