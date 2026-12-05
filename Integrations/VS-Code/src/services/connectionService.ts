@@ -1,4 +1,4 @@
-import { Connection, storage } from "../utils/storage";
+import { Connection, storage } from '../utils/storage';
 
 export class ConnectionService {
   public async getConnections(): Promise<Connection[]> {

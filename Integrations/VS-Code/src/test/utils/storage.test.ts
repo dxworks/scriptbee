@@ -1,12 +1,12 @@
-import * as assert from "assert";
-import * as vscode from "vscode";
-import * as sinon from "sinon";
-import * as fs from "fs/promises";
-import * as os from "os";
-import * as path from "path";
-import { storage } from "../../utils/storage";
+import * as assert from 'assert';
+import * as vscode from 'vscode';
+import * as sinon from 'sinon';
+import * as fs from 'fs/promises';
+import * as os from 'os';
+import * as path from 'path';
+import { storage } from '../../utils/storage';
 
-suite("Storage Utils Tests", () => {
+suite('Storage Utils Tests', () => {
   let testRoot: string;
 
   setup(async () => {
@@ -19,9 +19,9 @@ suite("Storage Utils Tests", () => {
     await fs.rm(testRoot, { recursive: true, force: true });
   });
 
-  test("saveScriptMeta constructs adjacent .sb.meta file correctly", async () => {
-    const fileUri = vscode.Uri.file(path.join(testRoot, "my_script.js"));
-    const meta = { id: "test-id", type: "file" as const };
+  test('saveScriptMeta constructs adjacent .sb.meta file correctly', async () => {
+    const fileUri = vscode.Uri.file(path.join(testRoot, 'my_script.js'));
+    const meta = { id: 'test-id', type: 'file' as const };
 
     await storage.saveScriptMeta(fileUri, meta);
 
@@ -32,16 +32,16 @@ suite("Storage Utils Tests", () => {
       .catch(() => false);
     assert.ok(exists);
 
-    const writtenContent = await fs.readFile(expectedMetaPath, "utf8");
+    const writtenContent = await fs.readFile(expectedMetaPath, 'utf8');
     assert.deepStrictEqual(JSON.parse(writtenContent), meta);
   });
 
-  test("getScriptMeta retrieves data from adjacent .sb.meta file", async () => {
-    const fileUri = vscode.Uri.file(path.join(testRoot, "existing.js"));
+  test('getScriptMeta retrieves data from adjacent .sb.meta file', async () => {
+    const fileUri = vscode.Uri.file(path.join(testRoot, 'existing.js'));
     const metaPath = `${fileUri.fsPath}.sb.meta`;
-    const metaData = { id: "existing-id", type: "file" as const };
+    const metaData = { id: 'existing-id', type: 'file' as const };
 
-    await fs.writeFile(metaPath, JSON.stringify(metaData), "utf8");
+    await fs.writeFile(metaPath, JSON.stringify(metaData), 'utf8');
 
     const retrievedMeta = await storage.getScriptMeta(fileUri);
     assert.deepStrictEqual(retrievedMeta, metaData);

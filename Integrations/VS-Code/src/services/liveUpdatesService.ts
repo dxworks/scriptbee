@@ -1,11 +1,11 @@
-import * as vscode from "vscode";
-import * as signalR from "@microsoft/signalr";
-import { connectionService } from "./connectionService";
-import { scriptSyncService } from "./scriptSyncService";
-import { ClientIdService } from "./clientIdService";
-import { authService } from "./authService";
-import { logger } from "../utils/logger";
-import * as CommandIds from "../commands/commandIds";
+import * as vscode from 'vscode';
+import * as signalR from '@microsoft/signalr';
+import { connectionService } from './connectionService';
+import { scriptSyncService } from './scriptSyncService';
+import { ClientIdService } from './clientIdService';
+import { authService } from './authService';
+import { logger } from '../utils/logger';
+import * as CommandIds from '../commands/commandIds';
 
 export interface ScriptLiveUpdateEvent {
   projectId: string;
@@ -28,9 +28,7 @@ export class LiveUpdatesService {
       return;
     }
 
-    const enableLiveUpdates = vscode.workspace
-      .getConfiguration("scriptbee")
-      .get<boolean>("enableLiveUpdates", true);
+    const enableLiveUpdates = vscode.workspace.getConfiguration('scriptbee').get<boolean>('enableLiveUpdates', true);
     if (!enableLiveUpdates) {
       await this.stop();
       return;
@@ -51,16 +49,16 @@ export class LiveUpdatesService {
 
     await this.populateCache();
 
-    const hubUrl = new URL("/api/projectLiveUpdates", connection.url).toString();
+    const hubUrl = new URL('/api/projectLiveUpdates', connection.url).toString();
 
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(hubUrl, {
-        accessTokenFactory: async () => (await authService.getAccessToken(connection)) || "",
+        accessTokenFactory: async () => (await authService.getAccessToken(connection)) || '',
       })
       .withAutomaticReconnect()
       .build();
 
-    this.hubConnection.on("ScriptCreated", async (event: ScriptLiveUpdateEvent) => {
+    this.hubConnection.on('ScriptCreated', async (event: ScriptLiveUpdateEvent) => {
       if (this.shouldIgnore(event)) {
         return;
       }
@@ -68,7 +66,7 @@ export class LiveUpdatesService {
       await vscode.commands.executeCommand(CommandIds.COMMAND_REFRESH_TREE_VIEW, event.parentId);
     });
 
-    this.hubConnection.on("ScriptUpdated", async (event: ScriptLiveUpdateEvent) => {
+    this.hubConnection.on('ScriptUpdated', async (event: ScriptLiveUpdateEvent) => {
       if (this.shouldIgnore(event)) {
         return;
       }
@@ -81,7 +79,7 @@ export class LiveUpdatesService {
       }
     });
 
-    this.hubConnection.on("ScriptDeleted", async (event: ScriptLiveUpdateEvent) => {
+    this.hubConnection.on('ScriptDeleted', async (event: ScriptLiveUpdateEvent) => {
       if (this.shouldIgnore(event)) {
         return;
       }
@@ -98,10 +96,10 @@ export class LiveUpdatesService {
 
     try {
       await this.hubConnection.start();
-      await this.hubConnection.invoke("JoinChannel", this.currentProjectId, "scripts");
+      await this.hubConnection.invoke('JoinChannel', this.currentProjectId, 'scripts');
       logger.log(`SignalR connected to ${hubUrl} for project ${this.currentProjectId}`);
     } catch (err) {
-      logger.error("Error while starting SignalR connection", err);
+      logger.error('Error while starting SignalR connection', err);
     }
   }
 
@@ -109,9 +107,9 @@ export class LiveUpdatesService {
     if (this.hubConnection) {
       if (this.currentProjectId) {
         try {
-          await this.hubConnection.invoke("LeaveChannel", this.currentProjectId, "scripts");
+          await this.hubConnection.invoke('LeaveChannel', this.currentProjectId, 'scripts');
         } catch (err) {
-          logger.error("Error while leaving SignalR channel", err);
+          logger.error('Error while leaving SignalR channel', err);
         }
       }
       await this.hubConnection.stop();
@@ -134,7 +132,7 @@ export class LiveUpdatesService {
     }
 
     for (const folder of workspaceFolders) {
-      const pattern = new vscode.RelativePattern(folder, "**/*.sb.meta");
+      const pattern = new vscode.RelativePattern(folder, '**/*.sb.meta');
       const metas = await vscode.workspace.findFiles(pattern, null);
 
       await Promise.all(
@@ -143,13 +141,13 @@ export class LiveUpdatesService {
             const content = await vscode.workspace.fs.readFile(metaUri);
             const meta = JSON.parse(content.toString());
             if (meta.id) {
-              const filePath = metaUri.fsPath.replace(".sb.meta", "");
+              const filePath = metaUri.fsPath.replace('.sb.meta', '');
               this.scriptIdToUriCache.set(meta.id, vscode.Uri.file(filePath));
             }
           } catch (err) {
-            logger.error("Error reading script meta file", err);
+            logger.error('Error reading script meta file', err);
           }
-        }),
+        })
       );
     }
   }

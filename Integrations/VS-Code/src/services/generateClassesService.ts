@@ -1,16 +1,11 @@
-import * as path from "path";
-import * as fs from "fs/promises";
-import axiosInstance from "../api/axiosInstance";
-import { getProjectGeneratedPath } from "../utils/workspaceUtils";
-import { logger } from "../utils/logger";
+import * as path from 'path';
+import * as fs from 'fs/promises';
+import axiosInstance from '../api/axiosInstance';
+import { getProjectGeneratedPath } from '../utils/workspaceUtils';
+import { logger } from '../utils/logger';
 
 export class GenerateClassesService {
-  public async generate(
-    baseUrl: string,
-    projectId: string,
-    instanceId: string,
-    languages: string[] = [],
-  ): Promise<void> {
+  public async generate(baseUrl: string, projectId: string, instanceId: string, languages: string[] = []): Promise<void> {
     const generatedPath = getProjectGeneratedPath(projectId);
 
     await this.clearGeneratedPath(projectId);
@@ -20,8 +15,8 @@ export class GenerateClassesService {
       { languages },
       {
         baseURL: baseUrl,
-        responseType: "arraybuffer",
-      },
+        responseType: 'arraybuffer',
+      }
     );
 
     logger.log(`Received ${response.data.byteLength} bytes from backend for class generation.`);
@@ -47,7 +42,7 @@ export class GenerateClassesService {
       if (offset + pathLength > data.length) {
         break;
       }
-      const relativePath = data.toString("utf8", offset, offset + pathLength);
+      const relativePath = data.toString('utf8', offset, offset + pathLength);
       offset += pathLength;
 
       if (offset + 8 > data.length) {

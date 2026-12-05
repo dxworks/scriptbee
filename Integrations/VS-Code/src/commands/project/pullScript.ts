@@ -1,14 +1,14 @@
-import * as vscode from "vscode";
-import { scriptSyncService } from "../../services/scriptSyncService";
-import { showErrorWithCopy } from "../../utils/errorUtils";
-import { logger } from "../../utils/logger";
-import * as path from "path";
+import * as vscode from 'vscode';
+import { scriptSyncService } from '../../services/scriptSyncService';
+import { showErrorWithCopy } from '../../utils/errorUtils';
+import { logger } from '../../utils/logger';
+import * as path from 'path';
 
 export async function pullScript(uri?: vscode.Uri) {
   const fileUri = uri || vscode.window.activeTextEditor?.document.uri;
 
   if (!fileUri) {
-    vscode.window.showErrorMessage("No file selected for pull");
+    vscode.window.showErrorMessage('No file selected for pull');
     return;
   }
 
@@ -30,6 +30,6 @@ export async function pullScript(uri?: vscode.Uri) {
         logger.error(`Failed to pull script ${fileName}`, error);
         showErrorWithCopy(`Failed to pull script ${fileName}`, error).catch(logger.error);
       }
-    },
+    }
   );
 }

@@ -1,21 +1,14 @@
-import * as vscode from "vscode";
-import * as path from "path";
-import * as fs from "fs/promises";
-import {
-  createScript,
-  deleteProjectFile,
-  getProjectFiles,
-  getScriptContent,
-  updateScriptContent,
-  WebProjectFileNode,
-} from "../api/projectFiles";
-import { connectionService } from "./connectionService";
-import { getProjectSrcPath } from "../utils/workspaceUtils";
-import { Dirent } from "fs";
-import { storage } from "../utils/storage";
-import { showErrorWithCopy } from "../utils/errorUtils";
-import { logger } from "../utils/logger";
-import { liveUpdatesService } from "./liveUpdatesService";
+import * as vscode from 'vscode';
+import * as path from 'path';
+import * as fs from 'fs/promises';
+import { createScript, deleteProjectFile, getProjectFiles, getScriptContent, updateScriptContent, WebProjectFileNode } from '../api/projectFiles';
+import { connectionService } from './connectionService';
+import { getProjectSrcPath } from '../utils/workspaceUtils';
+import { Dirent } from 'fs';
+import { storage } from '../utils/storage';
+import { showErrorWithCopy } from '../utils/errorUtils';
+import { logger } from '../utils/logger';
+import { liveUpdatesService } from './liveUpdatesService';
 
 export class ScriptSyncService {
   public async sync(connectionId: string): Promise<void> {
@@ -31,17 +24,12 @@ export class ScriptSyncService {
     try {
       await this.pullRecursive(url, projectId!, undefined, srcPath);
     } catch (error) {
-      await showErrorWithCopy("Failed to pull scripts", error);
+      await showErrorWithCopy('Failed to pull scripts', error);
       throw error;
     }
   }
 
-  private async pullRecursive(
-    baseUrl: string,
-    projectId: string,
-    parentId: string | undefined,
-    currentLocalPath: string,
-  ): Promise<void> {
+  private async pullRecursive(baseUrl: string, projectId: string, parentId: string | undefined, currentLocalPath: string): Promise<void> {
     let offset = 0;
     const limit = 50;
     let hasMore = true;
@@ -60,7 +48,7 @@ export class ScriptSyncService {
       await storage.saveScriptMeta(fileUri, { id: node.id, type: node.type });
       liveUpdatesService.updateCacheEntry(node.id, fileUri);
 
-      if (node.type === "folder") {
+      if (node.type === 'folder') {
         await fs.mkdir(localPath, { recursive: true });
         await this.pullRecursive(baseUrl, projectId, node.id, localPath);
       } else {
@@ -71,10 +59,7 @@ export class ScriptSyncService {
     await this.performOrphanCleanup(currentLocalPath, remoteNodes);
   }
 
-  private async performOrphanCleanup(
-    currentLocalPath: string,
-    remoteNodes: WebProjectFileNode[],
-  ): Promise<void> {
+  private async performOrphanCleanup(currentLocalPath: string, remoteNodes: WebProjectFileNode[]): Promise<void> {
     if (!(await this.exists(currentLocalPath))) {
       return;
     }
@@ -83,7 +68,7 @@ export class ScriptSyncService {
     const remoteIds = new Set(remoteNodes.map((n) => n.id));
 
     for (const entry of localEntries) {
-      if (entry.name.endsWith(".sb.meta")) {
+      if (entry.name.endsWith('.sb.meta')) {
         continue;
       }
 
@@ -112,14 +97,10 @@ export class ScriptSyncService {
 
     const meta = await storage.getScriptMeta(uri);
     if (!meta) {
-      throw new Error(
-        "This file is not tracked by ScriptBee. Push it first to server to create a remote counterpart.",
-      );
+      throw new Error('This file is not tracked by ScriptBee. Push it first to server to create a remote counterpart.');
     }
 
-    logger.log(
-      `Pulling single file: ${path.relative(srcPath, localPath)} (ID: ${meta.id}) for project ${projectId}`,
-    );
+    logger.log(`Pulling single file: ${path.relative(srcPath, localPath)} (ID: ${meta.id}) for project ${projectId}`);
 
     await this.pullFileContent(url, projectId!, meta.id, localPath);
   }
@@ -127,7 +108,7 @@ export class ScriptSyncService {
   public async pushFileByUri(uri: vscode.Uri): Promise<void> {
     const { url, projectId, srcPath, localPath } = await this.getConnectionAndPaths(uri);
 
-    const relativePath = path.relative(srcPath, localPath).replace(/\\/g, "/");
+    const relativePath = path.relative(srcPath, localPath).replace(/\\/g, '/');
     const fileName = path.basename(localPath);
 
     logger.log(`Pushing single file: ${relativePath} for project ${projectId}`);
@@ -142,7 +123,7 @@ export class ScriptSyncService {
         type: meta.type,
         path: relativePath,
         absolutePath: localPath,
-        hasChildren: meta.type === "folder",
+        hasChildren: meta.type === 'folder',
       };
     }
 
@@ -162,22 +143,17 @@ export class ScriptSyncService {
     }
 
     try {
-      await this.pushRecursive(url, projectId!, srcPath, "", undefined);
+      await this.pushRecursive(url, projectId!, srcPath, '', undefined);
     } catch (error) {
-      void showErrorWithCopy("Failed to push scripts", error);
+      void showErrorWithCopy('Failed to push scripts', error);
       throw error;
     }
   }
 
-  private async pullFileContent(
-    baseUrl: string,
-    projectId: string,
-    fileId: string,
-    localPath: string,
-  ): Promise<void> {
+  private async pullFileContent(baseUrl: string, projectId: string, fileId: string, localPath: string): Promise<void> {
     try {
       const content = await getScriptContent(baseUrl, projectId, fileId);
-      await fs.writeFile(localPath, content, "utf8");
+      await fs.writeFile(localPath, content, 'utf8');
     } catch (error) {
       logger.error(`Failed to pull script content from ${fileId}`, error);
       throw error;
@@ -187,7 +163,7 @@ export class ScriptSyncService {
   private async getConnectionAndPaths(uri: vscode.Uri) {
     const connectionId = connectionService.getActiveConnectionId();
     if (!connectionId) {
-      throw new Error("No active connection found");
+      throw new Error('No active connection found');
     }
 
     const { url, projectId } = await this.getConnectionOrThrow(connectionId);
@@ -195,22 +171,15 @@ export class ScriptSyncService {
     const localPath = path.normalize(uri.fsPath);
 
     if (!localPath.toLowerCase().startsWith(srcPath.toLowerCase())) {
-      throw new Error("File is not within the current project source folder");
+      throw new Error('File is not within the current project source folder');
     }
     return { url, projectId: projectId!, srcPath, localPath };
   }
 
-  private async pushRecursive(
-    baseUrl: string,
-    projectId: string,
-    srcRoot: string,
-    relativeDirPath: string,
-    folderId: string | undefined,
-  ): Promise<void> {
+  private async pushRecursive(baseUrl: string, projectId: string, srcRoot: string, relativeDirPath: string, folderId: string | undefined): Promise<void> {
     const currentLocalPath = path.join(srcRoot, relativeDirPath);
     const localEntries = await fs.readdir(currentLocalPath, { withFileTypes: true });
-    const parentId =
-      folderId !== undefined ? folderId : await this.getRemoteParentId(srcRoot, relativeDirPath);
+    const parentId = folderId !== undefined ? folderId : await this.getRemoteParentId(srcRoot, relativeDirPath);
 
     let remoteNodes: WebProjectFileNode[] = [];
     try {
@@ -230,24 +199,14 @@ export class ScriptSyncService {
     }
 
     for (const entry of localEntries) {
-      if (!entry.name.endsWith(".sb.meta")) {
-        await this.handlePushEntry(
-          baseUrl,
-          projectId,
-          srcRoot,
-          relativeDirPath,
-          entry,
-          remoteNodes,
-        );
+      if (!entry.name.endsWith('.sb.meta')) {
+        await this.handlePushEntry(baseUrl, projectId, srcRoot, relativeDirPath, entry, remoteNodes);
       }
     }
   }
 
-  private isPushSafetyGuardTriggered(
-    relativeDirPath: string,
-    parentId: string | undefined,
-  ): boolean {
-    return relativeDirPath !== "" && parentId === undefined;
+  private isPushSafetyGuardTriggered(relativeDirPath: string, parentId: string | undefined): boolean {
+    return relativeDirPath !== '' && parentId === undefined;
   }
 
   private async handleDeletions(
@@ -255,7 +214,7 @@ export class ScriptSyncService {
     projectId: string,
     localDir: string,
     localEntries: Dirent[],
-    remoteNodes: WebProjectFileNode[],
+    remoteNodes: WebProjectFileNode[]
   ): Promise<void> {
     const localNames = new Set(localEntries.map((f) => f.name));
     for (const remoteNode of remoteNodes) {
@@ -278,15 +237,13 @@ export class ScriptSyncService {
     srcRoot: string,
     relativeDir: string,
     entry: Dirent,
-    remoteNodes: WebProjectFileNode[],
+    remoteNodes: WebProjectFileNode[]
   ): Promise<void> {
-    const relativePath = path.join(relativeDir, entry.name).replace(/\\/g, "/");
+    const relativePath = path.join(relativeDir, entry.name).replace(/\\/g, '/');
     const localPath = path.join(srcRoot, relativePath);
     const fileUri = vscode.Uri.file(localPath);
     const meta = await storage.getScriptMeta(fileUri);
-    const remoteNode = meta
-      ? remoteNodes.find((n) => n.id === meta.id)
-      : remoteNodes.find((n) => n.name === entry.name);
+    const remoteNode = meta ? remoteNodes.find((n) => n.id === meta.id) : remoteNodes.find((n) => n.name === entry.name);
 
     if (entry.isDirectory()) {
       await this.pushRecursive(baseUrl, projectId, srcRoot, relativePath, remoteNode?.id);
@@ -301,19 +258,19 @@ export class ScriptSyncService {
     srcRoot: string,
     relativePath: string,
     fileName: string,
-    remoteNode?: WebProjectFileNode,
+    remoteNode?: WebProjectFileNode
   ): Promise<void> {
     const localPath = path.join(srcRoot, relativePath);
     const fileUri = vscode.Uri.file(localPath);
     try {
-      const content = await fs.readFile(localPath, "utf8");
+      const content = await fs.readFile(localPath, 'utf8');
       if (remoteNode) {
         await updateScriptContent(baseUrl, projectId, remoteNode.id, content);
-        await this.ensureMeta(fileUri, remoteNode.id, "file");
+        await this.ensureMeta(fileUri, remoteNode.id, 'file');
       } else {
         const lang = this.getLanguage(fileName);
         const script = await createScript(baseUrl, projectId, relativePath, lang);
-        await storage.saveScriptMeta(fileUri, { id: script.id, type: "file" });
+        await storage.saveScriptMeta(fileUri, { id: script.id, type: 'file' });
         liveUpdatesService.updateCacheEntry(script.id, fileUri);
         await updateScriptContent(baseUrl, projectId, script.id, content);
       }
@@ -323,11 +280,8 @@ export class ScriptSyncService {
     }
   }
 
-  private async getRemoteParentId(
-    srcRoot: string,
-    relativeDirPath: string,
-  ): Promise<string | undefined> {
-    if (relativeDirPath === "") {
+  private async getRemoteParentId(srcRoot: string, relativeDirPath: string): Promise<string | undefined> {
+    if (relativeDirPath === '') {
       return undefined;
     }
     const fileUri = vscode.Uri.file(path.join(srcRoot, relativeDirPath));
@@ -335,11 +289,7 @@ export class ScriptSyncService {
     return meta?.id;
   }
 
-  private async ensureMeta(
-    fileUri: vscode.Uri,
-    id: string,
-    type: "file" | "folder",
-  ): Promise<void> {
+  private async ensureMeta(fileUri: vscode.Uri, id: string, type: 'file' | 'folder'): Promise<void> {
     if (!(await storage.getScriptMeta(fileUri))) {
       await storage.saveScriptMeta(fileUri, { id, type });
     }
@@ -349,15 +299,15 @@ export class ScriptSyncService {
     const connections = await connectionService.getConnections();
     const connection = connections.find((c) => c.id === connectionId);
     if (!connection || !connection.projectId) {
-      throw new Error("No project selected");
+      throw new Error('No project selected');
     }
     return connection;
   }
 
   private getLanguage(filename: string): string {
     const ext = path.extname(filename).toLowerCase();
-    const map: Record<string, string> = { ".cs": "csharp", ".py": "python", ".js": "javascript" };
-    return map[ext] || "javascript";
+    const map: Record<string, string> = { '.cs': 'csharp', '.py': 'python', '.js': 'javascript' };
+    return map[ext] || 'javascript';
   }
 
   private async exists(p: string): Promise<boolean> {

@@ -50,18 +50,18 @@ Replace the generated `federation.config.js` at the project root with the follow
 entries for your plugin:
 
 ```js
-const { withNativeFederation, shareAll } = require("@angular-architects/native-federation/config");
+const { withNativeFederation, shareAll } = require('@angular-architects/native-federation/config');
 
 module.exports = withNativeFederation({
-  name: "my-scriptbee-plugin",
+  name: 'my-scriptbee-plugin',
   exposes: {
-    "./Component": "./src/app/my-plugin/my-plugin.ts",
-    "./routes": "./src/app/app.routes.ts",
+    './Component': './src/app/my-plugin/my-plugin.ts',
+    './routes': './src/app/app.routes.ts',
   },
   shared: {
-    ...shareAll({ singleton: true, strictVersion: false, requiredVersion: "auto" }),
+    ...shareAll({ singleton: true, strictVersion: false, requiredVersion: 'auto' }),
   },
-  skip: ["rxjs/ajax", "rxjs/fetch", "rxjs/testing", "rxjs/webSocket"],
+  skip: ['rxjs/ajax', 'rxjs/fetch', 'rxjs/testing', 'rxjs/webSocket'],
   features: {
     ignoreUnusedDeps: true,
   },
@@ -77,20 +77,20 @@ module.exports = withNativeFederation({
 Native Federation requires deferring the application bootstrap:
 
 ```typescript
-import { initFederation } from "@angular-architects/native-federation";
+import { initFederation } from '@angular-architects/native-federation';
 
 initFederation()
   .catch((err) => console.error(err))
-  .then((_) => import("./bootstrap"))
+  .then((_) => import('./bootstrap'))
   .catch((err) => console.error(err));
 ```
 
 Create `src/bootstrap.ts` to bootstrap the application:
 
 ```typescript
-import { bootstrapApplication } from "@angular/platform-browser";
-import { appConfig } from "./app/app.config";
-import { App } from "./app/app";
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
 
 bootstrapApplication(App, appConfig).catch((err) => console.error(err));
 ```
@@ -113,7 +113,7 @@ extensionPoints:
     remoteEntry: remoteEntry.json
     outlets:
       - type: top-navigation-bar
-        exposedModule: "./routes"
+        exposedModule: './routes'
         path: /my-plugin
         label: My Plugin
         nested: true
@@ -146,7 +146,7 @@ standalone features or pages that users need access to from anywhere in the appl
 ```yaml
 outlets:
   - type: top-navigation-bar
-    exposedModule: "./routes"
+    exposedModule: './routes'
     path: /my-plugin
     label: My Plugin
     nested: true
@@ -167,10 +167,10 @@ When `nested: true`, the `exposedModule` must point to a file exporting a `Route
 
 ```typescript
 // src/app/app.routes.ts
-import { Routes } from "@angular/router";
-import { MyPluginComponent } from "./my-plugin/my-plugin";
+import { Routes } from '@angular/router';
+import { MyPluginComponent } from './my-plugin/my-plugin';
 
-export const routes: Routes = [{ path: "", component: MyPluginComponent }];
+export const routes: Routes = [{ path: '', component: MyPluginComponent }];
 ```
 
 When `nested: false`, ScriptBee dynamically loads the component referenced by `componentName` (default `App`)
@@ -178,10 +178,10 @@ from the `exposedModule`. In that case, point `exposedModule` to a file that exp
 
 ```typescript
 // src/app/my-plugin/my-plugin.ts
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
 @Component({
-  selector: "app-my-plugin",
+  selector: 'app-my-plugin',
   imports: [],
   template: `<p>Hello from My Plugin!</p>`,
 })
@@ -200,7 +200,7 @@ navigates to a route or loads a component exposed by the plugin.
 ```yaml
 outlets:
   - type: side-panel
-    exposedModule: "./Component"
+    exposedModule: './Component'
     path: /my-plugin
     label: My Plugin
     icon: favorite
@@ -222,10 +222,10 @@ outlets:
 
 ```typescript
 // src/app/my-plugin/my-plugin.ts
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
 @Component({
-  selector: "app-my-plugin",
+  selector: 'app-my-plugin',
   imports: [],
   template: `<p>Side panel plugin content</p>`,
 })
@@ -253,7 +253,7 @@ to your component via Angular's `inputs` binding.
 ```yaml
 outlets:
   - type: file-previewer
-    exposedModule: "./Component"
+    exposedModule: './Component'
     label: My Plugin Previewer
     icon: preview
     supportedFileExtensions:
@@ -279,7 +279,7 @@ ScriptBee passes data to your component using Angular's `*ngComponentOutlet` `in
 inputs: {
   content: string;
   file: AnalysisFile;
-  theme: "light" | "dark";
+  theme: 'light' | 'dark';
 }
 ```
 
@@ -287,7 +287,7 @@ Your component **must** declare inputs with the same names and compatible types.
 
 ```typescript
 // src/app/my-plugin/my-plugin.ts
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
 interface AnalysisFile {
   id: string;
@@ -296,7 +296,7 @@ interface AnalysisFile {
 }
 
 @Component({
-  selector: "app-my-plugin",
+  selector: 'app-my-plugin',
   imports: [],
   template: `
     <h3>{{ file()?.name }}</h3>

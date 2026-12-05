@@ -1,4 +1,4 @@
-import * as vscode from "vscode";
+import * as vscode from 'vscode';
 
 class Logger {
   private static instance: Logger;
@@ -14,7 +14,7 @@ class Logger {
   }
 
   public init() {
-    this.outputChannel = vscode.window.createOutputChannel("ScriptBee");
+    this.outputChannel = vscode.window.createOutputChannel('ScriptBee');
   }
 
   public log(message: string) {

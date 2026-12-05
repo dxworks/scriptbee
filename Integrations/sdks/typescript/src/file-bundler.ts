@@ -1,4 +1,4 @@
-import type { SampleCodeFile } from "./domain/code-generation.js";
+import type { SampleCodeFile } from './domain/code-generation.js';
 
 export class FileBundler {
   writeToBuffer(files: SampleCodeFile[]): Uint8Array {

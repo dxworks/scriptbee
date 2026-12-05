@@ -1,4 +1,4 @@
-import axiosInstance from "./axiosInstance";
+import axiosInstance from './axiosInstance';
 
 export interface ProjectResponse {
   id: string;
@@ -10,7 +10,7 @@ export interface ProjectListResponse {
 }
 
 export async function getAllProjects(baseUrl: string): Promise<ProjectResponse[]> {
-  const response = await axiosInstance.get<ProjectListResponse>("/api/projects", {
+  const response = await axiosInstance.get<ProjectListResponse>('/api/projects', {
     baseURL: baseUrl,
   });
 

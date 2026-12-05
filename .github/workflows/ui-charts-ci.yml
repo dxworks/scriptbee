@@ -2,14 +2,14 @@ name: UI Charts CI
 
 on:
   push:
-    branches: ["master"]
+    branches: ['master']
     paths:
-      - "Plugins/UI/default-scriptbee-charts/**"
-      - ".github/workflows/ui-charts-ci.yml"
+      - 'Plugins/UI/default-scriptbee-charts/**'
+      - '.github/workflows/ui-charts-ci.yml'
   pull_request:
     paths:
-      - "Plugins/UI/default-scriptbee-charts/**"
-      - ".github/workflows/ui-charts-ci.yml"
+      - 'Plugins/UI/default-scriptbee-charts/**'
+      - '.github/workflows/ui-charts-ci.yml'
 
 jobs:
   build-and-test:
@@ -26,7 +26,7 @@ jobs:
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: "24"
+          node-version: '24'
           cache: true
           run-install: |
             - cwd: .

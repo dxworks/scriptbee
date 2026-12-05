@@ -4,8 +4,8 @@ on:
     branches:
       - master
     paths:
-      - "docs/**"
-      - ".github/workflows/release-docs.yml"
+      - 'docs/**'
+      - '.github/workflows/release-docs.yml'
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: "24"
+          node-version: '24'
           cache: true
           run-install: |
             - cwd: ./docs

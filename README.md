@@ -140,15 +140,7 @@ Add the MCP server to your `.vscode/mcp.json` using one of the two supported tra
   "mcpServers": {
     "scriptbee-docker": {
       "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "GatewayApiUrl=http://host.docker.internal:5117",
-        "scriptbee-mcp",
-        "--stdio"
-      ]
+      "args": ["run", "-i", "--rm", "-e", "GatewayApiUrl=http://host.docker.internal:5117", "scriptbee-mcp", "--stdio"]
     }
   }
 }

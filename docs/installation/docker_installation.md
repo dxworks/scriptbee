@@ -15,7 +15,7 @@ services:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
     ports:
-      - "27017:27017"
+      - '27017:27017'
     volumes:
       - ./database:/data/db
 
@@ -23,7 +23,7 @@ services:
     image: dxworks/scriptbee:latest
     user: root
     ports:
-      - "4201:80"
+      - '4201:80'
     volumes:
       - ./database/scriptbee:/root/.scriptbee
       - scriptbee-plugins:/app/plugins

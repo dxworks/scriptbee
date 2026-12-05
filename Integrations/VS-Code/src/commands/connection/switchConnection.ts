@@ -1,11 +1,7 @@
-import * as vscode from "vscode";
-import { connectionService } from "../../services/connectionService";
-import {
-  COMMAND_ADD_CONNECTION,
-  COMMAND_ON_PROJECT_SELECTED,
-  COMMAND_REFRESH_UI,
-} from "../commandIds";
-import { CommandConnectionArg, getConnectionId } from "../commandUtils";
+import * as vscode from 'vscode';
+import { connectionService } from '../../services/connectionService';
+import { COMMAND_ADD_CONNECTION, COMMAND_ON_PROJECT_SELECTED, COMMAND_REFRESH_UI } from '../commandIds';
+import { CommandConnectionArg, getConnectionId } from '../commandUtils';
 
 export async function switchConnection(connectionArg: CommandConnectionArg) {
   const connectionId = getConnectionId(connectionArg);
@@ -21,8 +17,8 @@ export async function switchConnection(connectionArg: CommandConnectionArg) {
   const activeId = connectionService.getActiveConnectionId();
 
   if (connections.length === 0) {
-    const action = "Add Connection";
-    const result = await vscode.window.showErrorMessage("No connections saved.", action);
+    const action = 'Add Connection';
+    const result = await vscode.window.showErrorMessage('No connections saved.', action);
     if (result === action) {
       vscode.commands.executeCommand(COMMAND_ADD_CONNECTION);
     }
@@ -31,12 +27,12 @@ export async function switchConnection(connectionArg: CommandConnectionArg) {
 
   const items = connections.map((c) => ({
     label: c.name,
-    description: `${c.url}${c.id === activeId ? " (Active)" : ""}`,
+    description: `${c.url}${c.id === activeId ? ' (Active)' : ''}`,
     connectionId: c.id,
   }));
 
   const selected = await vscode.window.showQuickPick(items, {
-    placeHolder: "Select active ScriptBee connection",
+    placeHolder: 'Select active ScriptBee connection',
   });
 
   if (selected) {

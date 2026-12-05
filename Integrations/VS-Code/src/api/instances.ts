@@ -1,4 +1,4 @@
-import axiosInstance from "./axiosInstance";
+import axiosInstance from './axiosInstance';
 
 export interface InstanceResponse {
   id: string;
@@ -10,16 +10,10 @@ export interface WebGetProjectInstancesListResponse {
   data: InstanceResponse[];
 }
 
-export async function getProjectInstances(
-  baseUrl: string,
-  projectId: string,
-): Promise<InstanceResponse[]> {
-  const response = await axiosInstance.get<WebGetProjectInstancesListResponse>(
-    `/api/projects/${projectId}/instances`,
-    {
-      baseURL: baseUrl,
-    },
-  );
+export async function getProjectInstances(baseUrl: string, projectId: string): Promise<InstanceResponse[]> {
+  const response = await axiosInstance.get<WebGetProjectInstancesListResponse>(`/api/projects/${projectId}/instances`, {
+    baseURL: baseUrl,
+  });
 
   return response.data?.data || [];
 }

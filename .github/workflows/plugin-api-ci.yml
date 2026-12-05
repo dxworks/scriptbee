@@ -2,14 +2,14 @@ name: Plugin API CI
 
 on:
   push:
-    branches: ["master"]
+    branches: ['master']
     paths:
-      - "DxWorks.ScriptBee.Plugin.Api/**"
-      - ".github/workflows/plugin-api-ci.yml"
+      - 'DxWorks.ScriptBee.Plugin.Api/**'
+      - '.github/workflows/plugin-api-ci.yml'
   pull_request:
     paths:
-      - "DxWorks.ScriptBee.Plugin.Api/**"
-      - ".github/workflows/plugin-api-ci.yml"
+      - 'DxWorks.ScriptBee.Plugin.Api/**'
+      - '.github/workflows/plugin-api-ci.yml'
 
 jobs:
   build-and-test:
@@ -23,7 +23,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "11.0.x"
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore DxWorks.ScriptBee.Plugin.Api/DxWorks.ScriptBee.Plugin.Api.csproj

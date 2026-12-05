@@ -3,11 +3,11 @@ name: Release MCP
 on:
   push:
     tags:
-      - "mcp@*"
+      - 'mcp@*'
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag (e.g. mcp@1.2.3 or v1.2.3)"
+        description: 'Tag (e.g. mcp@1.2.3 or v1.2.3)'
         required: false
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "11.0.x"
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore ScriptBee.slnx

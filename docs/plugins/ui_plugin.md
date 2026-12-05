@@ -14,7 +14,7 @@ extensionPoints:
     remoteEntry: http://localhost:4201/remoteEntry.js
     outlets:
       - type: top-navigation-bar
-        exposedModule: "./RemoteComponent"
+        exposedModule: './RemoteComponent'
         path: /my-plugin
         label: My Plugin
 ```
@@ -29,7 +29,7 @@ extensionPoints:
     remoteEntry: remoteEntry.js
     outlets:
       - type: top-navigation-bar
-        exposedModule: "./RemoteComponent"
+        exposedModule: './RemoteComponent'
         path: /my-plugin
         label: My Plugin
 ```
@@ -82,7 +82,7 @@ the plugin. This is useful for adding new features that should be easily accessi
 ```yaml
 outlets:
   - type: top-navigation-bar
-    exposedModule: "./routes"
+    exposedModule: './routes'
     path: /my-plugin
     label: My Plugin
     nested: true
@@ -104,7 +104,7 @@ This is useful for displaying additional information or controls that are releva
 ```yaml
 outlets:
   - type: side-panel
-    exposedModule: "./routes"
+    exposedModule: './routes'
     path: /my-plugin
     label: My Plugin
     icon: my-plugin-icon
@@ -135,7 +135,7 @@ an external application.
 ```yaml
 outlets:
   - type: file-previewer
-    exposedModule: "./routes"
+    exposedModule: './routes'
     label: My Plugin
     icon: my-plugin-icon
     supportedFileExtensions:

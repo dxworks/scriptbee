@@ -1,22 +1,15 @@
-import * as vscode from "vscode";
-import * as fs from "fs/promises";
-import { getAllProjects, ProjectResponse } from "../api/projects";
-import { connectionService } from "./connectionService";
-import {
-  getProjectGeneratedPath,
-  getProjectRootPath,
-  getProjectSrcPath,
-} from "../utils/workspaceUtils";
+import * as vscode from 'vscode';
+import * as fs from 'fs/promises';
+import { getAllProjects, ProjectResponse } from '../api/projects';
+import { connectionService } from './connectionService';
+import { getProjectGeneratedPath, getProjectRootPath, getProjectSrcPath } from '../utils/workspaceUtils';
 
 export class ProjectService {
   public async fetchProjects(baseUrl: string): Promise<ProjectResponse[]> {
     return await getAllProjects(baseUrl);
   }
 
-  public async setSelectedProject(
-    connectionId: string,
-    projectId: string | undefined,
-  ): Promise<void> {
+  public async setSelectedProject(connectionId: string, projectId: string | undefined): Promise<void> {
     const connections = await connectionService.getConnections();
     const connection = connections.find((c) => c.id === connectionId);
 
@@ -32,10 +25,7 @@ export class ProjectService {
     return connection?.projectId;
   }
 
-  public async setSelectedInstance(
-    connectionId: string,
-    instanceId: string | undefined,
-  ): Promise<void> {
+  public async setSelectedInstance(connectionId: string, instanceId: string | undefined): Promise<void> {
     const connections = await connectionService.getConnections();
     const connection = connections.find((c) => c.id === connectionId);
 
@@ -63,7 +53,7 @@ export class ProjectService {
         name: `ScriptBee: ${projectId}`,
       });
     } else {
-      await vscode.commands.executeCommand("vscode.openFolder", uri, { forceNewWindow: true });
+      await vscode.commands.executeCommand('vscode.openFolder', uri, { forceNewWindow: true });
     }
   }
 }

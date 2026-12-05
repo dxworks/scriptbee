@@ -1,10 +1,10 @@
-import * as vscode from "vscode";
-import * as http from "node:http";
-import * as net from "node:net";
-import * as crypto from "node:crypto";
-import axios from "axios";
-import { Connection, storage } from "../utils/storage";
-import { logger } from "../utils/logger";
+import * as vscode from 'vscode';
+import * as http from 'node:http';
+import * as net from 'node:net';
+import * as crypto from 'node:crypto';
+import axios from 'axios';
+import { Connection, storage } from '../utils/storage';
+import { logger } from '../utils/logger';
 
 export interface WebAuthConfig {
   authMode?: string;
@@ -35,24 +35,24 @@ interface TokenEndpointResponse {
 }
 
 export class AuthService {
-  private static readonly tokenStoragePrefix = "scriptbee.auth.token.";
+  private static readonly tokenStoragePrefix = 'scriptbee.auth.token.';
   private static readonly configCache: Map<string, WebAuthConfig> = new Map();
 
   public generateCodeVerifier(): string {
-    return crypto.randomBytes(32).toString("base64url");
+    return crypto.randomBytes(32).toString('base64url');
   }
 
   public generateCodeChallenge(verifier: string): string {
-    return crypto.createHash("sha256").update(verifier).digest("base64url");
+    return crypto.createHash('sha256').update(verifier).digest('base64url');
   }
 
   public generateRandomState(): string {
-    return crypto.randomBytes(16).toString("base64url");
+    return crypto.randomBytes(16).toString('base64url');
   }
 
   public async getAuthConfig(serverUrl: string): Promise<WebAuthConfig | null> {
     try {
-      const normalizedUrl = serverUrl.replace(/\/+$/, "");
+      const normalizedUrl = serverUrl.replace(/\/+$/, '');
       const configUrl = `${normalizedUrl}/api/config/auth`;
       const response = await axios.get<WebAuthConfig>(configUrl);
       if (response.data) {
@@ -61,19 +61,14 @@ export class AuthService {
       }
       return null;
     } catch (error) {
-      logger.error("Failed to fetch auth configuration from server", error);
+      logger.error('Failed to fetch auth configuration from server', error);
       return null;
     }
   }
 
-  public async getOpenIdConfiguration(
-    authConfig: WebAuthConfig,
-  ): Promise<OpenIdConfiguration | null> {
+  public async getOpenIdConfiguration(authConfig: WebAuthConfig): Promise<OpenIdConfiguration | null> {
     const discoveryUrl =
-      authConfig.authWellknownEndpointUrl ||
-      (authConfig.authority
-        ? `${authConfig.authority.replace(/\/+$/, "")}/.well-known/openid-configuration`
-        : null);
+      authConfig.authWellknownEndpointUrl || (authConfig.authority ? `${authConfig.authority.replace(/\/+$/, '')}/.well-known/openid-configuration` : null);
 
     if (!discoveryUrl) {
       return null;
@@ -83,9 +78,9 @@ export class AuthService {
       const response = await axios.get<OpenIdConfiguration>(discoveryUrl);
       return response.data;
     } catch (error) {
-      logger.error("Failed to fetch OpenID configuration from discovery endpoint", error);
+      logger.error('Failed to fetch OpenID configuration from discovery endpoint', error);
       if (authConfig.authority) {
-        const authorityUrl = authConfig.authority.replace(/\/+$/, "");
+        const authorityUrl = authConfig.authority.replace(/\/+$/, '');
         return {
           authorization_endpoint: `${authorityUrl}/protocol/openid-connect/auth`,
           token_endpoint: `${authorityUrl}/protocol/openid-connect/token`,
@@ -98,21 +93,21 @@ export class AuthService {
   public async login(connection: Connection): Promise<boolean> {
     const authConfig = await this.getAuthConfig(connection.url);
     if (!authConfig) {
-      throw new Error("Unable to retrieve authentication configuration from the ScriptBee server.");
+      throw new Error('Unable to retrieve authentication configuration from the ScriptBee server.');
     }
 
-    if (authConfig.authMode?.toLowerCase() === "development") {
+    if (authConfig.authMode?.toLowerCase() === 'development') {
       return true;
     }
 
     const openIdConfig = await this.getOpenIdConfiguration(authConfig);
     if (!openIdConfig || !openIdConfig.authorization_endpoint || !openIdConfig.token_endpoint) {
-      throw new Error("Unable to resolve OpenID authorization and token endpoints.");
+      throw new Error('Unable to resolve OpenID authorization and token endpoints.');
     }
 
     const clientId = authConfig.clientId;
     if (!clientId) {
-      throw new Error("Client ID is missing in authentication configuration.");
+      throw new Error('Client ID is missing in authentication configuration.');
     }
 
     const codeVerifier = this.generateCodeVerifier();
@@ -126,24 +121,18 @@ export class AuthService {
       const codePromise = this.waitForAuthCallback(server, state);
 
       const authUrl = new URL(openIdConfig.authorization_endpoint);
-      authUrl.searchParams.set("response_type", "code");
-      authUrl.searchParams.set("client_id", clientId);
-      authUrl.searchParams.set("redirect_uri", redirectUri);
-      authUrl.searchParams.set("scope", authConfig.scope || "openid profile email");
-      authUrl.searchParams.set("state", state);
-      authUrl.searchParams.set("code_challenge", codeChallenge);
-      authUrl.searchParams.set("code_challenge_method", "S256");
+      authUrl.searchParams.set('response_type', 'code');
+      authUrl.searchParams.set('client_id', clientId);
+      authUrl.searchParams.set('redirect_uri', redirectUri);
+      authUrl.searchParams.set('scope', authConfig.scope || 'openid profile email');
+      authUrl.searchParams.set('state', state);
+      authUrl.searchParams.set('code_challenge', codeChallenge);
+      authUrl.searchParams.set('code_challenge_method', 'S256');
 
       await vscode.env.openExternal(vscode.Uri.parse(authUrl.toString()));
 
       const authorizationCode = await codePromise;
-      const tokens = await this.exchangeCodeForTokens(
-        openIdConfig.token_endpoint,
-        clientId,
-        authorizationCode,
-        redirectUri,
-        codeVerifier,
-      );
+      const tokens = await this.exchangeCodeForTokens(openIdConfig.token_endpoint, clientId, authorizationCode, redirectUri, codeVerifier);
 
       await this.saveTokens(connection.id, tokens);
       return true;
@@ -172,7 +161,7 @@ export class AuthService {
           return refreshedTokenData.accessToken;
         }
       } catch (error) {
-        logger.error("Failed to refresh authentication token", error);
+        logger.error('Failed to refresh authentication token', error);
       }
     }
 
@@ -208,21 +197,15 @@ export class AuthService {
     }
   }
 
-  public async saveStoredTokenData(
-    connectionId: string,
-    tokenData: StoredTokenData,
-  ): Promise<void> {
-    await storage.storeSecret(
-      `${AuthService.tokenStoragePrefix}${connectionId}`,
-      JSON.stringify(tokenData),
-    );
+  public async saveStoredTokenData(connectionId: string, tokenData: StoredTokenData): Promise<void> {
+    await storage.storeSecret(`${AuthService.tokenStoragePrefix}${connectionId}`, JSON.stringify(tokenData));
   }
 
   private async startLoopbackServer(): Promise<{ server: http.Server; port: number }> {
     const server = http.createServer();
     await new Promise<void>((resolve, reject) => {
-      server.listen(0, "127.0.0.1", () => resolve());
-      server.on("error", reject);
+      server.listen(0, '127.0.0.1', () => resolve());
+      server.on('error', reject);
     });
 
     const address = server.address() as net.AddressInfo;
@@ -232,46 +215,46 @@ export class AuthService {
   private waitForAuthCallback(server: http.Server, expectedState: string): Promise<string> {
     return new Promise<string>((resolve, reject) => {
       const timeoutId = setTimeout(() => {
-        reject(new Error("Authentication timed out after 2 minutes."));
+        reject(new Error('Authentication timed out after 2 minutes.'));
       }, 120000);
 
-      server.on("request", (req: http.IncomingMessage, res: http.ServerResponse) => {
-        const reqUrl = new URL(req.url || "", "http://127.0.0.1");
-        if (reqUrl.pathname !== "/callback") {
-          res.writeHead(404, { "Content-Type": "text/plain" });
-          res.end("Not Found");
+      server.on('request', (req: http.IncomingMessage, res: http.ServerResponse) => {
+        const reqUrl = new URL(req.url || '', 'http://127.0.0.1');
+        if (reqUrl.pathname !== '/callback') {
+          res.writeHead(404, { 'Content-Type': 'text/plain' });
+          res.end('Not Found');
           return;
         }
 
-        const receivedState = reqUrl.searchParams.get("state");
-        const code = reqUrl.searchParams.get("code");
-        const error = reqUrl.searchParams.get("error");
-        const errorDescription = reqUrl.searchParams.get("error_description");
+        const receivedState = reqUrl.searchParams.get('state');
+        const code = reqUrl.searchParams.get('code');
+        const error = reqUrl.searchParams.get('error');
+        const errorDescription = reqUrl.searchParams.get('error_description');
 
         if (error) {
           clearTimeout(timeoutId);
-          res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
+          res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end(
-            `<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Failed</h2><p>${error}: ${errorDescription || ""}</p></body></html>`,
+            `<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Failed</h2><p>${error}: ${errorDescription || ''}</p></body></html>`
           );
-          reject(new Error(`Authentication failed: ${error} - ${errorDescription || ""}`));
+          reject(new Error(`Authentication failed: ${error} - ${errorDescription || ''}`));
           return;
         }
 
         if (receivedState !== expectedState || !code) {
           clearTimeout(timeoutId);
-          res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
+          res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end(
-            '<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Failed</h2><p>Invalid authorization state or missing code.</p></body></html>',
+            '<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Failed</h2><p>Invalid authorization state or missing code.</p></body></html>'
           );
-          reject(new Error("Invalid authorization state or missing code."));
+          reject(new Error('Invalid authorization state or missing code.'));
           return;
         }
 
         clearTimeout(timeoutId);
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(
-          '<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Successful</h2><p>You can close this tab and return to Visual Studio Code.</p></body></html>',
+          '<html><body style="font-family: sans-serif; text-align: center; padding: 40px;"><h2>Authentication Successful</h2><p>You can close this tab and return to Visual Studio Code.</p></body></html>'
         );
         resolve(code);
       });
@@ -283,18 +266,18 @@ export class AuthService {
     clientId: string,
     code: string,
     redirectUri: string,
-    codeVerifier: string,
+    codeVerifier: string
   ): Promise<StoredTokenData> {
     const params = new URLSearchParams();
-    params.set("grant_type", "authorization_code");
-    params.set("client_id", clientId);
-    params.set("code", code);
-    params.set("redirect_uri", redirectUri);
-    params.set("code_verifier", codeVerifier);
+    params.set('grant_type', 'authorization_code');
+    params.set('client_id', clientId);
+    params.set('code', code);
+    params.set('redirect_uri', redirectUri);
+    params.set('code_verifier', codeVerifier);
 
     const response = await axios.post<TokenEndpointResponse>(tokenEndpoint, params.toString(), {
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
+        'Content-Type': 'application/x-www-form-urlencoded',
       },
     });
 
@@ -305,17 +288,12 @@ export class AuthService {
       accessToken: data.access_token,
       refreshToken: data.refresh_token,
       expiresAt,
-      tokenType: data.token_type || "Bearer",
+      tokenType: data.token_type || 'Bearer',
     };
   }
 
-  private async refreshToken(
-    connection: Connection,
-    refreshTokenValue: string,
-  ): Promise<StoredTokenData | null> {
-    const authConfig =
-      (await this.getAuthConfig(connection.url)) ||
-      AuthService.configCache.get(connection.url.replace(/\/+$/, ""));
+  private async refreshToken(connection: Connection, refreshTokenValue: string): Promise<StoredTokenData | null> {
+    const authConfig = (await this.getAuthConfig(connection.url)) || AuthService.configCache.get(connection.url.replace(/\/+$/, ''));
     if (!authConfig || !authConfig.clientId) {
       return null;
     }
@@ -326,19 +304,15 @@ export class AuthService {
     }
 
     const params = new URLSearchParams();
-    params.set("grant_type", "refresh_token");
-    params.set("client_id", authConfig.clientId);
-    params.set("refresh_token", refreshTokenValue);
+    params.set('grant_type', 'refresh_token');
+    params.set('client_id', authConfig.clientId);
+    params.set('refresh_token', refreshTokenValue);
 
-    const response = await axios.post<TokenEndpointResponse>(
-      openIdConfig.token_endpoint,
-      params.toString(),
-      {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
+    const response = await axios.post<TokenEndpointResponse>(openIdConfig.token_endpoint, params.toString(), {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
       },
-    );
+    });
 
     const data = response.data;
     const expiresAt = data.expires_in ? Date.now() + data.expires_in * 1000 : undefined;
@@ -347,7 +321,7 @@ export class AuthService {
       accessToken: data.access_token,
       refreshToken: data.refresh_token || refreshTokenValue,
       expiresAt,
-      tokenType: data.token_type || "Bearer",
+      tokenType: data.token_type || 'Bearer',
     };
 
     await this.saveTokens(connection.id, refreshedData);

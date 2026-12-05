@@ -75,12 +75,12 @@ metadata:
   name: scriptbee-analysis-manager
   namespace: scriptbee
 rules:
-  - apiGroups: [""]
-    resources: ["pods", "pods/status"]
-    verbs: ["get", "list", "watch", "create", "delete", "update", "patch"]
-  - apiGroups: [""]
-    resources: ["services"]
-    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ['']
+    resources: ['pods', 'pods/status']
+    verbs: ['get', 'list', 'watch', 'create', 'delete', 'update', 'patch']
+  - apiGroups: ['']
+    resources: ['services']
+    verbs: ['get', 'list', 'watch', 'create', 'delete']
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding

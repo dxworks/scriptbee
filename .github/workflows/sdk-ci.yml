@@ -2,18 +2,18 @@ name: SDK CI
 
 on:
   push:
-    branches: ["master"]
+    branches: ['master']
     paths:
-      - "Integrations/sdks/**"
-      - "Directory.Build.props"
-      - "Directory.Packages.props"
-      - ".github/workflows/sdk-ci.yml"
+      - 'Integrations/sdks/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - '.github/workflows/sdk-ci.yml'
   pull_request:
     paths:
-      - "Integrations/sdks/**"
-      - "Directory.Build.props"
-      - "Directory.Packages.props"
-      - ".github/workflows/sdk-ci.yml"
+      - 'Integrations/sdks/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - '.github/workflows/sdk-ci.yml'
 
 jobs:
   csharp-sdk:
@@ -27,7 +27,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "11.0.x"
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore Integrations/sdks/csharp/DxWorks.ScriptBee.Analysis.Sdk.Tests/DxWorks.ScriptBee.Analysis.Sdk.Tests.csproj
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12"]
+        python-version: ['3.12']
 
     steps:
       - name: Checkout code
@@ -52,7 +52,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "latest"
+          version: 'latest'
           python-version: ${{ matrix.python-version }}
           enable-cache: true
 
@@ -86,7 +86,7 @@ jobs:
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
-          node-version: "24"
+          node-version: '24'
           cache: true
           run-install: |
             - cwd: .

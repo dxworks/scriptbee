@@ -1,9 +1,9 @@
-import * as vscode from "vscode";
-import { connectionService } from "../../services/connectionService";
-import { authService } from "../../services/authService";
-import { COMMAND_ADD_CONNECTION, COMMAND_REFRESH_UI } from "../commandIds";
-import { CommandConnectionArg, getConnectionId } from "../commandUtils";
-import { Connection } from "../../utils/storage";
+import * as vscode from 'vscode';
+import { connectionService } from '../../services/connectionService';
+import { authService } from '../../services/authService';
+import { COMMAND_ADD_CONNECTION, COMMAND_REFRESH_UI } from '../commandIds';
+import { CommandConnectionArg, getConnectionId } from '../commandUtils';
+import { Connection } from '../../utils/storage';
 
 export async function login(connectionArg?: CommandConnectionArg): Promise<void> {
   const connection = await resolveConnection(connectionArg);
@@ -20,10 +20,8 @@ export async function login(connectionArg?: CommandConnectionArg): Promise<void>
     async () => {
       try {
         const authConfig = await authService.getAuthConfig(connection.url);
-        if (authConfig?.authMode?.toLowerCase() === "development") {
-          vscode.window.showInformationMessage(
-            `Authentication is not required for ${connection.name} (Development mode).`,
-          );
+        if (authConfig?.authMode?.toLowerCase() === 'development') {
+          vscode.window.showInformationMessage(`Authentication is not required for ${connection.name} (Development mode).`);
           return;
         }
 
@@ -34,19 +32,17 @@ export async function login(connectionArg?: CommandConnectionArg): Promise<void>
         const message = error instanceof Error ? error.message : String(error);
         vscode.window.showErrorMessage(`Login failed for ${connection.name}: ${message}`);
       }
-    },
+    }
   );
 }
 
-async function resolveConnection(
-  connectionArg?: CommandConnectionArg,
-): Promise<Connection | undefined> {
+async function resolveConnection(connectionArg?: CommandConnectionArg): Promise<Connection | undefined> {
   const connectionId = getConnectionId(connectionArg);
   const connections = await connectionService.getConnections();
 
   if (connections.length === 0) {
-    const action = "Add Connection";
-    const result = await vscode.window.showErrorMessage("No connections saved.", action);
+    const action = 'Add Connection';
+    const result = await vscode.window.showErrorMessage('No connections saved.', action);
     if (result === action) {
       await vscode.commands.executeCommand(COMMAND_ADD_CONNECTION);
     }
@@ -69,7 +65,7 @@ async function resolveConnection(
   }));
 
   const selected = await vscode.window.showQuickPick(items, {
-    placeHolder: "Select ScriptBee connection to login",
+    placeHolder: 'Select ScriptBee connection to login',
   });
 
   return selected?.connection;

@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { InstanceIdSchema, ProjectIdSchema, ScriptIdSchema } from "./project.js";
+import { z } from 'zod';
+import { InstanceIdSchema, ProjectIdSchema, ScriptIdSchema } from './project.js';
 
 export const AnalysisIdSchema = z.object({ value: z.string() });
 export type AnalysisId = z.infer<typeof AnalysisIdSchema>;
@@ -11,9 +11,9 @@ export const ResultIdSchema = z.object({ value: z.string() });
 export type ResultId = z.infer<typeof ResultIdSchema>;
 
 export const ResultType = {
-  FILE: "File",
-  CONSOLE: "Console",
-  RUN_ERROR: "RunError",
+  FILE: 'File',
+  CONSOLE: 'Console',
+  RUN_ERROR: 'RunError',
 } as const;
 export type ResultType = (typeof ResultType)[keyof typeof ResultType];
 
@@ -39,5 +39,5 @@ export const AnalysisInfoSchema = z.object({
 export type AnalysisInfo = z.infer<typeof AnalysisInfoSchema>;
 
 export function isRunning(info: AnalysisInfo): boolean {
-  return info.status.value === "Started" || info.status.value === "Running";
+  return info.status.value === 'Started' || info.status.value === 'Running';
 }

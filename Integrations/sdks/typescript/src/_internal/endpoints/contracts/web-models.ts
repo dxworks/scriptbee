@@ -1,7 +1,7 @@
-import { z } from "zod";
-import type { AnalysisInfo } from "../../../domain/analysis.js";
-import type { ContextGraphEdge, ContextGraphNode, ContextSlice } from "../../../domain/context.js";
-import type { Plugin } from "../../../domain/plugins.js";
+import { z } from 'zod';
+import type { AnalysisInfo } from '../../../domain/analysis.js';
+import type { ContextGraphEdge, ContextGraphNode, ContextSlice } from '../../../domain/context.js';
+import type { Plugin } from '../../../domain/plugins.js';
 
 export const WebRunAnalysisCommandSchema = z.object({
   projectId: z.string().min(1),

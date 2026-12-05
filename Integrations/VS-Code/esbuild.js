@@ -1,15 +1,15 @@
-const esbuild = require("esbuild");
+const esbuild = require('esbuild');
 
-const production = process.argv.includes("--production");
+const production = process.argv.includes('--production');
 
 esbuild
   .build({
-    entryPoints: ["src/extension.ts"],
+    entryPoints: ['src/extension.ts'],
     bundle: true,
-    outfile: "out/extension.js",
-    external: ["vscode"],
-    format: "cjs",
-    platform: "node",
+    outfile: 'out/extension.js',
+    external: ['vscode'],
+    format: 'cjs',
+    platform: 'node',
     sourcemap: !production,
     minify: production,
   })
