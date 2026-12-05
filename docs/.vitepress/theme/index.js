@@ -5,7 +5,7 @@ import Redoc from '../../components/Redoc.vue';
 export default {
   ...DefaultTheme,
   // Custom theme integration point
-  enhanceApp({ app, router, siteData }) {
+  enhanceApp({ app }) {
     app.component('Redoc', Redoc);
   },
 };
