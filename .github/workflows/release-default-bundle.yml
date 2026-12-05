@@ -29,7 +29,6 @@ jobs:
         with:
           node-version: '24'
           cache: true
-          working-directory: ./Plugins/UI/default-scriptbee-charts
 
       - name: Extract version from tag
         id: meta
