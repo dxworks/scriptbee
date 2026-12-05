@@ -267,9 +267,11 @@
     "compile": "node esbuild.js",
     "watch": "tsc -watch -p ./",
     "pretest": "tsc -p ./ && npm run lint",
-    "lint": "eslint src",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
     "test": "vscode-test",
-    "prettier:fix": "prettier --write ."
+    "format": "vp fmt --check",
+    "format:fix": "vp fmt"
   },
   "engines": {
     "vscode": "^1.144.0"
