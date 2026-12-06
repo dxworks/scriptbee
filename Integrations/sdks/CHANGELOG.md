@@ -9,8 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- update `@hono/otel` to 1.4.1
 - update `fastapi` to 0.165.0
-- update `hono` to 4.13.20
+- update `hono` to 4.13.23
 - update `Microsoft.AspNetCore.OpenApi` to 11.0.0
 - update `OpenTelemetry.Exporter.Console` to 1.21.0
 - update `OpenTelemetry.Exporter.OpenTelemetryProtocol` to 1.21.0

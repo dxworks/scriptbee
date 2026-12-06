@@ -35,6 +35,14 @@ Most of the variables here are configured automatically by the Gateway Service w
 - **Default:** `/app/plugins`
 - **Description:** The folder inside the analysis instance where plugins are accessed. This folder is typically a read-only view of the central Plugin Cache managed by the Gateway.
 
+## Kestrel
+
+### `SCRIPTBEE__KESTREL__MAXREQUESTBODYSIZEBYTES`
+
+- **Type:** `long | null`
+- **Default:** `null` (unlimited)
+- **Description:** Maximum allowed size in bytes for an HTTP request body. When spawned by the Gateway, this value is automatically forwarded from the Gateway's configuration. Set to a positive integer to cap upload size (e.g. `104857600` for 100 MB).
+
 ## Telemetry
 
 ### `SCRIPTBEE__TELEMETRY__ENABLED`

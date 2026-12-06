@@ -62,7 +62,10 @@ builder.Services.AddEndpointDefinitions(
 
 builder.Services.Configure<KestrelServerOptions>(options =>
 {
-    options.Limits.MaxRequestBodySize = null;
+    var maxRequestBodySizeBytes = builder.Configuration.GetValue<long?>(
+        "ScriptBee:Kestrel:MaxRequestBodySizeBytes"
+    );
+    options.Limits.MaxRequestBodySize = maxRequestBodySizeBytes;
 });
 
 builder.Host.UseSerilog();

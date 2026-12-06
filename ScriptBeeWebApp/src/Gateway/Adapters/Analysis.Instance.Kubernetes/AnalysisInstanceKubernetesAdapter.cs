@@ -252,6 +252,20 @@ public sealed class AnalysisInstanceKubernetesAdapter(
             );
         }
 
+        var maxRequestBodySizeBytes = configuration.GetValue<long?>(
+            "ScriptBee:Kestrel:MaxRequestBodySizeBytes"
+        );
+        if (maxRequestBodySizeBytes.HasValue)
+        {
+            envVars.Add(
+                new V1EnvVar
+                {
+                    Name = "ScriptBee__Kestrel__MaxRequestBodySizeBytes",
+                    Value = maxRequestBodySizeBytes.Value.ToString(),
+                }
+            );
+        }
+
         var telemetrySection = configuration.GetSection("ScriptBee:Telemetry");
         if (bool.TryParse(telemetrySection["Enabled"], out var enabled))
         {

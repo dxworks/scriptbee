@@ -259,6 +259,16 @@ public class AnalysisInstanceDockerAdapter(
             );
         }
 
+        var maxRequestBodySizeBytes = configuration.GetValue<long?>(
+            "ScriptBee:Kestrel:MaxRequestBodySizeBytes"
+        );
+        if (maxRequestBodySizeBytes.HasValue)
+        {
+            environmentVariables.Add(
+                $"ScriptBee__Kestrel__MaxRequestBodySizeBytes={maxRequestBodySizeBytes.Value}"
+            );
+        }
+
         return environmentVariables;
     }
 
