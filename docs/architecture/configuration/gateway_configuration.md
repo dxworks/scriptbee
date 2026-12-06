@@ -305,6 +305,14 @@ SCRIPTBEE__ANALYSIS__KUBERNETES__RESOURCES__LIMITS__MEMORY=1Gi
 - **Default:** `3600`
 - **Description:** The amount of time to cache the user information before loading it from the database.
 
+## Kestrel
+
+### `SCRIPTBEE__KESTREL__MAXREQUESTBODYSIZEBYTES`
+
+- **Type:** `long | null`
+- **Default:** `null` (unlimited)
+- **Description:** Maximum allowed size in bytes for an HTTP request body. Set to a positive integer to cap upload size (e.g. `104857600` for 100 MB). When set on the Gateway, the value is automatically forwarded to spawned Analysis instances. Leave as `null` to impose no limit.
+
 ## Telemetry
 
 ### `SCRIPTBEE__TELEMETRY__ENABLED`
