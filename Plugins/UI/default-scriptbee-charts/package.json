@@ -22,7 +22,7 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
-    "@angular/router": "^22.3.0",
+    "@angular/router": "^22.3.2",
     "echarts": "^6.1.0",
     "echarts-stat": "^1.2.0",
     "ngx-echarts": "^22.0.0",
