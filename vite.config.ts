@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite-plus';
+import {defineConfig} from 'vite-plus';
 
 export default defineConfig({
   lint: {
@@ -29,6 +29,14 @@ export default defineConfig({
         files: ['**/main.ts', '**/bootstrap.ts'],
         rules: {
           'no-console': 'off',
+        },
+      },
+      {
+        files: ['Integrations/VS-Code/**/*.ts'],
+        rules: {
+          curly: 'warn',
+          eqeqeq: 'warn',
+          'typescript/only-throw-error': 'warn',
         },
       },
     ],
