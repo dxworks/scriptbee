@@ -87,6 +87,10 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - 'dependencies'
+    groups:
+      angular:
+        patterns:
+          - '@angular/*'
 
   - package-ecosystem: 'npm'
     directory: '/ScriptBeeClient'
@@ -98,3 +102,7 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - 'dependencies'
+    groups:
+      angular:
+        patterns:
+          - '@angular/*'
