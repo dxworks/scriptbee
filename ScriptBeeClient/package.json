@@ -28,7 +28,7 @@
     "@angular/router": "^22.3.3",
     "@mdi/angular-material": "^7.2.96",
     "@microsoft/signalr": "^11.0.0",
-    "angular-auth-oidc-client": "^22.0.3",
+    "angular-auth-oidc-client": "^22.0.4",
     "angular-split": "^20.0.0",
     "cytoscape": "^3.35.1",
     "monaco-editor": "^0.58.0",
