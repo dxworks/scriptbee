@@ -9,7 +9,7 @@
     "format:fix": "vp fmt"
   },
   "devDependencies": {
-    "redoc": "^3.3.0",
+    "redoc": "^3.4.1",
     "vitepress": "^2.0.0-alpha.21"
   }
 }
